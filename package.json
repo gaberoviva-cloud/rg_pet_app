@@ -1,0 +1,16 @@
+{
+  "name": "rg-do-pet",
+  "version": "1.1.0",
+  "private": true,
+  "description": "RG do Pet - carteirinha digital e calendario vacinal (Capacitor)",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
