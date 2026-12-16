@@ -84,3 +84,4 @@ app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
   formato de currículo do animal. Lembretes de vacina todos os
   dias às 12:30 e às 19:30 quando houver vacina vencendo em até 45 dias,
   atrasada ou sem registro, considerando todos os pets.
+
