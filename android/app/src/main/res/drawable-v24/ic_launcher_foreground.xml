@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- RG Pet: coracao dourado com gato e cachorro de linha sobre verde-petroleo -->
+<!-- RG Pet: primeiro icone do projeto, circulo aberto com cachorro e gato de linha fina dourada -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M44 82 C28 68 19 54 19 40 C19 28 27 20 37 20 C45 20 51 25 54 32" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="4.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M64 82 C80 68 89 54 89 40 C89 28 81 20 71 20 C63 20 57 25 54 32" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="4.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M32 70 C30 60 30 51 33 45 L34 36 L39 41 L44 35 L45 43 C50 46 52 50 51 54 C50 57 47 58 46 61 C48 65 47 71 44 76" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="4.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M74 78 C71 69 70 61 72 54 C68 58 62 58 59 55 C56 52 55 48 57 45 C59 42 62 41 64 38 C68 33 75 31 81 34 C87 37 89 44 87 52 C86 57 82 59 80 56 C78 53 78 46 79 41" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="4.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M41.1,50 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" android:fillColor="#F0BD4F" />
-    <path android:pathData="M66.1,43 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" android:fillColor="#F0BD4F" />
-    <path android:pathData="M54 89 C49 89 44 93 44 96 C44 100 48 101 54 101 C60 101 64 100 64 96 C64 93 59 89 54 89 Z" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="3.7" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M40.5,88 a3,3.8 0 1,0 6,0 a3,3.8 0 1,0 -6,0" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="3.7" />
-    <path android:pathData="M46.5,84 a3,4 0 1,0 6,0 a3,4 0 1,0 -6,0" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="3.7" />
-    <path android:pathData="M55.5,84 a3,4 0 1,0 6,0 a3,4 0 1,0 -6,0" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="3.7" />
-    <path android:pathData="M61.5,88 a3,3.8 0 1,0 6,0 a3,3.8 0 1,0 -6,0" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="3.7" />
+    <path android:pathData="M26.5 36 A34 34 0 1 0 85 45" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M40 40 C36.5 37 36.5 32.5 41 30.5 C49 23.5 60 20 69 22 C78 24 84 31 85 40 C86 48 84 55 80 57" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M72 27 C78 32 80 40 78 48 C77 52 73 53 71 50 C69 44 69 35 72 27" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M40 40 C44 45 50 47 53 52 C57 59 58 72 57 90" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M30 84 C28 72 28 62 31 55 L32 45 L38 50 C41 47 45 46 47 48 L50 42 C51 47 52 50 54 53 C56 56 55 60 52 62 C50 66 49 72 49 90" android:fillColor="#00000000" android:strokeColor="#F0BD4F" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M60.3,33 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0" android:fillColor="#F0BD4F" />
+    <path android:pathData="M43.5,55 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" android:fillColor="#F0BD4F" />
 </vector>

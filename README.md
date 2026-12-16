@@ -1,6 +1,6 @@
 # RG do Pet — app Android (Capacitor)
 
-Mesmo app web (pasta `www/`, v1.6.2) dentro de uma casca nativa
+Mesmo app web (pasta `www/`, v1.6.3) dentro de uma casca nativa
 Android via Capacitor. O APK é compilado na nuvem pelo GitHub Actions —
 não precisa de PC.
 
@@ -31,6 +31,14 @@ app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
   trocar de versão, exporte o backup JSON dentro do próprio app.
 - O service worker do PWA não roda dentro do APK (guard no `index.html`),
   para nunca prender o app numa versão velha.
+- A v1.6.3 corrige a moldura seguindo a referência do Gemini: anel dourado
+  fino, orelhas do gato inteiras fora/acima do elo com a base escondida
+  atrás dele (ponta arredondada, interna rosa, tufo e bigode fino),
+  orelhas do cachorro compridas em gota caindo dos lados do topo com
+  dobra, faixinha rosada e guizo pendurado por argolinha. O ícone volta
+  à composição do primeiro ícone do projeto (círculo aberto, cachorro e
+  gato em linha fina elegante), em dourado sobre verde-petróleo escuro,
+  igual no lançador e no cabeçalho.
 - A v1.6.2 ajusta a moldura: orelhas do cachorro nascendo acima do elo
   dourado e caindo para fora dos lados (guizo mantido), orelhas do gato
   com a ponta mais arredondada. O ícone oficial vira o coração em linha
