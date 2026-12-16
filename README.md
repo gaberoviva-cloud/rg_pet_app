@@ -1,6 +1,6 @@
 # RG do Pet — app Android (Capacitor)
 
-Mesmo app web (pasta `www/`, v1.6.5) dentro de uma casca nativa
+Mesmo app web (pasta `www/`, v1.7.0) dentro de uma casca nativa
 Android via Capacitor. O APK é compilado na nuvem pelo GitHub Actions —
 não precisa de PC.
 
@@ -31,6 +31,17 @@ app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
   trocar de versão, exporte o backup JSON dentro do próprio app.
 - O service worker do PWA não roda dentro do APK (guard no `index.html`),
   para nunca prender o app numa versão velha.
+- A v1.7.0 adiciona foto da carteirinha/etiqueta em cada dose (catálogo
+  e personalizada, comprimida para ~900px, miniatura tocável na lista e
+  no histórico de doses, com editar/excluir dose), peso com evolução por
+  ano (pesagens por pet em Meus Pets, gráfico SVG com seletor de ano,
+  lista editável, peso do cadastro sincronizado com a pesagem mais
+  recente; peso antigo vira a primeira pesagem na migração) e popup
+  interno de acompanhamento a cada 30 dias sem pesagem ("agora não"
+  adia 7 dias, um pet por abertura, o mais atrasado). Backup passa ao
+  formato v4 (foto das doses e pesagens); backups v1–v3 continuam
+  importando. O PDF de uma folha indica doses com foto e a evolução
+  do peso.
 - A v1.6.5 corrige a foto do pet deslocada na captura do cartão
   (PNG/PDF): posição explícita em px, sem `translate(-50%,-50%)`,
   que o html2canvas ignorava. A v1.6.4 trouxe as molduras aprovadas pelo Gabriel (arte em PNG

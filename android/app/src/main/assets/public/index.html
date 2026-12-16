@@ -1038,7 +1038,7 @@ button { -webkit-tap-highlight-color: transparent; }
 @media print {
   #top-bar, #nav, #install-bar, #toast, #onboarding, .btn-row, .pg-title, .pg-sub,
   .rg-flip-hint, .widget-sugestao, .notif-card, .rg-actions, #modal-backup, #modal-pdf, #modal-corte, #modal-nota, #modal-autorizacao, #modal-vacina-personalizada,
-  #screen-pet, #screen-vacinas, #screen-notas, #screen-explorar { display: none !important; }
+  #screen-pet, #screen-vacinas, #screen-notas, #screen-explorar, #modal-dose, #modal-foto-carteirinha, #modal-pesagem, #modal-peso-popup { display: none !important; }
   html, body { overflow: visible; background: #fff; }
   #main { position: static; overflow: visible; }
   #screen-rg { display: block !important; padding: 0; }
@@ -1082,6 +1082,37 @@ button { -webkit-tap-highlight-color: transparent; }
 .rg-footer{margin-top:4px;min-height:14px;flex-shrink:0}
 .rg-front-grid{grid-template-columns:1.15fr 1fr .85fr}
 .rg-field .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* v1.7: foto da carteirinha, peso e popup de acompanhamento */
+.dose-thumb{width:46px;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--border-2);padding:0;background:var(--bg-3);cursor:pointer;flex-shrink:0}
+.dose-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.foto-cart-bloco{border:1.5px dashed var(--border-2);border-radius:var(--radius-sm);padding:12px;margin-bottom:12px;background:var(--bg-3)}
+.foto-cart-titulo{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);margin-bottom:8px}
+.foto-cart-preview{display:none;width:100%;max-height:190px;object-fit:contain;border-radius:10px;background:#fff;margin-bottom:10px}
+.foto-cart-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.foto-cart-acoes .btn{width:auto;flex:1;min-height:44px;padding:10px}
+.foto-cart-nota{font-size:11px;color:var(--text-3);font-weight:500;margin-top:8px;line-height:1.5}
+.viewer-img{width:100%;max-height:68dvh;object-fit:contain;border-radius:14px;background:#fff;display:block;margin-bottom:14px}
+.peso-resumo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.peso-atual{font-size:30px;font-weight:800;color:var(--text);line-height:1}
+.peso-atual small{font-size:14px;color:var(--text-3);font-weight:700}
+.peso-meta{font-size:12px;color:var(--text-2);font-weight:600;line-height:1.55}
+.peso-anos{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.peso-ano-btn{min-height:40px;padding:6px 16px;border-radius:40px;font-size:12px;font-weight:700;border:1.5px solid var(--border-2);background:transparent;color:var(--text-3);cursor:pointer;font-family:var(--font-ui)}
+.peso-ano-btn.active{background:var(--accent-dim);border-color:var(--accent-dim);color:#fff}
+.peso-grafico{width:100%;height:auto;display:block;margin-top:6px}
+.peso-grafico text{font-family:var(--font-ui);font-size:9px;font-weight:600;fill:var(--text-3)}
+.peso-vazio{font-size:13px;color:var(--text-2);font-weight:500;line-height:1.6;padding:10px 0 2px}
+.peso-lista{margin-top:8px}
+.peso-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.peso-row:last-child{border-bottom:none}
+.peso-row-info{flex:1;min-width:0}
+.peso-row-kg{font-size:14px;font-weight:800;color:var(--text)}
+.peso-row-data{font-size:11px;color:var(--text-3);font-weight:600}
+.peso-var{font-size:11px;font-weight:800;white-space:nowrap}
+.peso-var.sobe{color:var(--warn)}.peso-var.desce{color:var(--ok)}.peso-var.igual{color:var(--text-3)}
+.popup-peso-emoji{font-size:40px;text-align:center;margin-bottom:6px}
+.popup-peso-texto{font-size:14px;color:var(--text-2);font-weight:500;line-height:1.6;text-align:center;margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -1275,6 +1306,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
     <button type="button" class="btn btn-primary vac-personalizada-btn" onclick="abrirModalVacinaPersonalizada()">＋ Adicionar vacina fora da lista</button>
     <div id="vac-container"></div>
+    <div id="dose-historico"></div>
   </section>
 
   <!-- ════════════════════════════════
@@ -1404,6 +1436,13 @@ button { -webkit-tap-highlight-color: transparent; }
       </div>
     </div>
 
+    <div class="card" id="card-peso">
+      <div class="card-header"><span class="card-title">⚖️ Peso e evolução</span></div>
+      <div id="peso-conteudo"></div>
+      <button type="button" class="btn btn-primary" style="margin-top:12px" onclick="abrirModalPesagem()">＋ Registrar pesagem</button>
+      <p class="backup-note" style="margin:10px 0 0">A cada 30 dias sem pesagem nova, o app lembra aqui dentro de atualizar. O peso do cadastro acompanha a pesagem mais recente.</p>
+    </div>
+
     <div class="card">
       <div class="card-header"><span class="card-title">Tutor</span></div>
       <div class="fld">
@@ -1453,7 +1492,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
     <div class="card">
       <div class="card-header"><span class="card-title">Dados e backup</span></div>
-      <p class="backup-note">Os dados ficam salvos neste aparelho. O backup JSON guarda todos os pets, vacinas e notas. Toque em Backup e escolha salvar em Downloads ou enviar para outro lugar.</p>
+      <p class="backup-note">Os dados ficam salvos neste aparelho. O backup JSON guarda todos os pets, vacinas (com foto da carteirinha), pesagens e notas. Toque em Backup e escolha salvar em Downloads ou enviar para outro lugar.</p>
       <div class="btn-row" style="margin-top:0">
         <button type="button" class="btn btn-primary" onclick="abrirOpcoesBackup()">💾 Backup</button>
         <button type="button" class="btn btn-ghost" onclick="document.getElementById('input-backup').click()">Importar backup</button>
@@ -1463,7 +1502,7 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="card"><div class="card-header"><span class="card-title">Pet ativo</span></div>
       <p class="backup-note">Excluir remove cadastro, vacinas e notas deste pet. Os outros pets e o tutor ficam.</p>
       <button type="button" class="btn btn-ghost" style="color:var(--late)" onclick="excluirPetAtivo()">Excluir pet ativo</button></div>
-    <p class="version-note">RG do Pet · versão 1.6.5</p>
+    <p class="version-note">RG do Pet · versão 1.7.0</p>
   </section>
 
   <!-- ════════════════════════════════
@@ -1712,7 +1751,7 @@ button { -webkit-tap-highlight-color: transparent; }
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <h2 class="modal-title" id="modal-backup-title">Backup do RG do Pet</h2>
-    <p class="backup-note">O arquivo JSON guarda todos os pets, fotos, vacinas e notas. Salvar grava direto na pasta Downloads.</p>
+    <p class="backup-note">O arquivo JSON guarda todos os pets, fotos, vacinas com foto da carteirinha, pesagens e notas. Salvar grava direto na pasta Downloads.</p>
     <div class="opcoes-sheet">
       <button type="button" class="btn btn-primary" onclick="salvarBackupAparelho()"><span>💾 Salvar em Downloads<small>Grava o JSON na pasta Downloads do celular</small></span></button>
       <button type="button" class="btn btn-ghost" onclick="enviarBackup()"><span>📤 Enviar / compartilhar<small>WhatsApp, e-mail, Drive ou outro app</small></span></button>
@@ -1753,8 +1792,20 @@ button { -webkit-tap-highlight-color: transparent; }
       <label for="m-obs">Observação (opcional)</label>
       <input type="text" id="m-obs" placeholder="Veterinária, lote, local…">
     </div>
+    <div class="foto-cart-bloco">
+      <div class="foto-cart-titulo">📷 Foto da carteirinha / etiqueta (opcional)</div>
+      <img class="foto-cart-preview" id="m-foto-preview" alt="Foto da carteirinha anexada">
+      <div class="foto-cart-acoes">
+        <button type="button" class="btn btn-ghost" id="btn-m-foto" onclick="document.getElementById('m-foto-input').click()">Anexar foto</button>
+        <button type="button" class="btn btn-ghost" id="btn-m-foto-remover" style="display:none;color:var(--late)" onclick="removerFotoDose()">Remover foto</button>
+      </div>
+      <input type="file" id="m-foto-input" accept="image/*" hidden onchange="handleFotoCarteirinha(event,'dose')" aria-label="Selecionar foto da carteirinha">
+      <p class="foto-cart-nota">Foto da carteirinha ou da etiqueta da vacina, como prova da dose. Fica guardada no aparelho e entra no backup.</p>
+    </div>
     <input type="hidden" id="m-vac-id">
+    <input type="hidden" id="m-dose-id">
     <button type="button" class="btn btn-primary" id="btn-confirmar-dose" onclick="confirmarDose()" style="margin-top:6px">Confirmar Registro</button>
+    <button type="button" class="btn btn-ghost" id="btn-excluir-dose" style="margin-top:8px;color:var(--late);display:none" onclick="excluirDose()">Excluir esta dose</button>
     <button type="button" class="btn btn-ghost" onclick="fecharModalDose()" style="margin-top:8px">Cancelar</button>
   </div>
 </div>
@@ -1773,6 +1824,16 @@ button { -webkit-tap-highlight-color: transparent; }
       <div class="fld"><label for="vp-validade">Validade / próxima dose *</label><input type="date" id="vp-validade"></div>
     </div>
     <div class="fld"><label for="vp-obs">Observação (opcional)</label><input type="text" id="vp-obs" maxlength="200" placeholder="Veterinária, lote, local…"></div>
+    <div class="foto-cart-bloco">
+      <div class="foto-cart-titulo">📷 Foto da carteirinha / etiqueta (opcional)</div>
+      <img class="foto-cart-preview" id="vp-foto-preview" alt="Foto da carteirinha anexada">
+      <div class="foto-cart-acoes">
+        <button type="button" class="btn btn-ghost" id="btn-vp-foto" onclick="document.getElementById('vp-foto-input').click()">Anexar foto</button>
+        <button type="button" class="btn btn-ghost" id="btn-vp-foto-remover" style="display:none;color:var(--late)" onclick="removerFotoVp()">Remover foto</button>
+      </div>
+      <input type="file" id="vp-foto-input" accept="image/*" hidden onchange="handleFotoCarteirinha(event,'vp')" aria-label="Selecionar foto da carteirinha">
+      <p class="foto-cart-nota">Foto da carteirinha ou da etiqueta da vacina, como prova da dose. Fica guardada no aparelho e entra no backup.</p>
+    </div>
     <button type="button" class="btn btn-primary" onclick="salvarVacinaPersonalizada()">Salvar vacina</button>
     <button type="button" class="btn btn-ghost" id="btn-excluir-vp" style="margin-top:8px;color:var(--late);display:none" onclick="excluirVacinaPersonalizada()">Excluir esta vacina</button>
     <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="fecharSheet(null,'modal-vacina-personalizada')">Cancelar</button>
@@ -1821,6 +1882,45 @@ button { -webkit-tap-highlight-color: transparent; }
     <label class="partida-check" for="nota-fixada"><input type="checkbox" id="nota-fixada"> Fixar no topo (saúde/alergia pode aparecer no verso do RG)</label>
     <button type="button" class="btn btn-primary" onclick="salvarNota()">Salvar nota</button>
     <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="fecharSheet(null,'modal-nota')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ═══ MODAL: VER FOTO DA CARTEIRINHA ═══ -->
+<div class="modal-bg" id="modal-foto-carteirinha" role="dialog" aria-modal="true" aria-labelledby="modal-foto-carteirinha-title" onclick="fecharSheet(event,'modal-foto-carteirinha')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-foto-carteirinha-title">Foto da carteirinha</h2>
+    <img class="viewer-img" id="foto-carteirinha-grande" alt="Foto da carteirinha ou etiqueta da vacina">
+    <button type="button" class="btn btn-primary" onclick="fecharSheet(null,'modal-foto-carteirinha')">Fechar</button>
+  </div>
+</div>
+
+<!-- ═══ MODAL: PESAGEM ═══ -->
+<div class="modal-bg" id="modal-pesagem" role="dialog" aria-modal="true" aria-labelledby="modal-pesagem-title" onclick="fecharSheet(event,'modal-pesagem')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-pesagem-title">Registrar pesagem</h2>
+    <input type="hidden" id="pesagem-id">
+    <div class="row2">
+      <div class="fld"><label for="pesagem-data">Data</label><input type="date" id="pesagem-data"></div>
+      <div class="fld"><label for="pesagem-kg">Peso (kg)</label><input type="number" id="pesagem-kg" min="0" max="200" step="0.1" inputmode="decimal" placeholder="8,5"></div>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="salvarPesagem()">Salvar pesagem</button>
+    <button type="button" class="btn btn-ghost" id="btn-excluir-pesagem" style="margin-top:8px;color:var(--late);display:none" onclick="excluirPesagem()">Excluir esta pesagem</button>
+    <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="fecharSheet(null,'modal-pesagem')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ═══ MODAL: POPUP DE ACOMPANHAMENTO DO PESO (30 dias) ═══ -->
+<div class="modal-bg" id="modal-peso-popup" role="dialog" aria-modal="true" aria-labelledby="modal-peso-popup-title">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="popup-peso-emoji" aria-hidden="true">⚖️</div>
+    <h2 class="modal-title" id="modal-peso-popup-title" style="text-align:center">Hora de pesar</h2>
+    <p class="popup-peso-texto" id="peso-popup-texto"></p>
+    <div class="fld"><label for="peso-popup-kg">Peso de hoje (kg)</label><input type="number" id="peso-popup-kg" min="0" max="200" step="0.1" inputmode="decimal" placeholder="8,5"></div>
+    <button type="button" class="btn btn-primary" onclick="salvarPesoPopup()">Salvar peso de hoje</button>
+    <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="adiarPesoPopup()">Agora não · lembrar em 7 dias</button>
   </div>
 </div>
 
@@ -1901,7 +2001,9 @@ const CATALOGO = [
 function petPadrao() {
   return {
     id: 1, nome: '', especie: 'cao', especieOutro: '', raca: '', tamanho: 'm',
-    pesoKg: '', dataNascimento: '', nascimentoEstimado: false, foto: '', anotacoes: '', notas: [],
+    pesoKg: '', pesagens: [], cadastroEm: hojeISO(),
+    pesoPopupAdiadoAte: '', pesoPopupUltimaExibicao: '',
+    dataNascimento: '', nascimentoEstimado: false, foto: '', anotacoes: '', notas: [],
     tutorNome: '', tutorTelefone: '', tutorCidade: '',
     sexo: '', cor: '', castrado: '', microchip: '', rgNumero: '',
     partidaPolivalente: false, partidaPolivalenteData: '',
@@ -1995,7 +2097,7 @@ function goScreen(name, btn) {
   document.getElementById('main').scrollTop = 0;
   if (name === 'vacinas') renderVacinas();
   if (name === 'rg')      renderRG();
-  if (name === 'pet')     renderGradePets();
+  if (name === 'pet')     { renderGradePets(); renderPeso(); }
   if (name === 'notas')   renderNotas();
 }
 
@@ -2184,7 +2286,11 @@ function lerFormularioPet() {
   pet.raca           = document.getElementById('in-raca').value.trim().slice(0,60);
   pet.tamanho        = document.getElementById('in-tamanho').value;
   const peso = parseFloat(String(document.getElementById('in-peso').value).replace(',','.'));
-  pet.pesoKg         = Number.isFinite(peso) && peso > 0 && peso <= 200 ? peso : '';
+  const pesoNovo = Number.isFinite(peso) && peso > 0 && peso <= 200 ? peso : '';
+  // Editar o peso no cadastro registra/atualiza a pesagem de hoje,
+  // para a evolução acompanhar sem o tutor precisar lançar duas vezes.
+  if (pesoNovo !== '' && pesoNovo !== Number(pet.pesoKg)) registrarPesagem(pet, hojeISO(), pesoNovo);
+  pet.pesoKg = pesoNovo;
   pet.dataNascimento = document.getElementById('in-nasc').value;
   pet.nascimentoEstimado = document.getElementById('in-nasc-estimado').checked;
   pet.sexo           = document.getElementById('in-sexo').value;
@@ -2215,10 +2321,15 @@ function sincronizarTutorCompartilhado() {
   });
 }
 
+function clonarPet(p) {
+  return { ...p, notas: (p.notas || []).map(n => ({ ...n })),
+    pesagens: (p.pesagens || []).map(x => ({ ...x })) };
+}
+
 function persistPet(pillId) {
   lerFormularioPet();
-  const snapshot = { ...pet, notas: (pet.notas || []).map(n => ({ ...n })) };
-  const outros = pets.filter(o => o !== pet).map(o => ({ ...o, notas: (o.notas || []).map(n => ({ ...n })) }));
+  const snapshot = clonarPet(pet);
+  const outros = pets.filter(o => o !== pet).map(clonarPet);
   saveQueue = saveQueue.then(async () => {
     try {
       await dbPut('pet', snapshot);
@@ -2286,6 +2397,7 @@ function preencherFormularioPet() {
   applyFotoUI();
   updateHeaderChip();
   renderGradePets();
+  renderPeso();
   renderNotas();
 }
 
@@ -2318,6 +2430,18 @@ function normalizarPet(salvo, idPadrao) {
   ['dataNascimento','partidaPolivalenteData','partidaAntirrabicaData','partidaVermifugoData','partidaAntipulgasData']
     .forEach(k => { p[k] = parseLocalDate(p[k]) ? String(p[k]).slice(0,10) : ''; });
   p.onboardingEtapa = Number.isInteger(p.onboardingEtapa) ? Math.min(4, Math.max(0, p.onboardingEtapa)) : 0;
+  p.pesoKg = Number.isFinite(Number(p.pesoKg)) && Number(p.pesoKg) > 0 && Number(p.pesoKg) <= 200 ? Number(p.pesoKg) : '';
+  p.pesagens = normalizarPesagens(p.pesagens);
+  p.cadastroEm = parseLocalDate(p.cadastroEm) ? String(p.cadastroEm).slice(0,10) : hojeISO();
+  p.pesoPopupAdiadoAte = parseLocalDate(p.pesoPopupAdiadoAte) ? String(p.pesoPopupAdiadoAte).slice(0,10) : '';
+  p.pesoPopupUltimaExibicao = parseLocalDate(p.pesoPopupUltimaExibicao) ? String(p.pesoPopupUltimaExibicao).slice(0,10) : '';
+  if (p.pesagens.length) sincronizarPesoAtual(p);
+  else if (p.pesoKg !== '') {
+    // Migração v1.7: o peso que já estava no cadastro vira a primeira
+    // pesagem, com a data de hoje. Só acontece uma vez: depois disso
+    // pesagens existe e esta branch não roda de novo.
+    p.pesagens = [{ id: 'peso-migrado-' + p.id, data: hojeISO(), kg: p.pesoKg }];
+  }
   p.notas = Array.isArray(p.notas) ? p.notas.map(normalizarNota).filter(Boolean) : [];
   // Migração: a anotação única antiga vira a primeira nota, sem perder texto.
   if (!p.notas.length && String(p.anotacoes || '').trim()) {
@@ -2362,7 +2486,7 @@ async function loadPet() {
     if (!pets.some(p => p.id === Number(v.petId))) { v.petId = pets[0].id; migrouVacina = true; }
     else v.petId = Number(v.petId);
   });
-  for (const p of pets) await dbPut('pet', { ...p, notas: p.notas.map(n => ({ ...n })) });
+  for (const p of pets) await dbPut('pet', clonarPet(p));
   if (migrouVacina) for (const v of vacApp) await dbPut('vac_app', { ...v });
   preencherFormularioPet();
 }
@@ -2484,7 +2608,7 @@ async function adicionarPet() {
   pets.push(novo);
   pet = novo;
   try { localStorage.setItem('rgpet_pet_ativo', String(pet.id)); } catch(e) {}
-  await dbPut('pet', { ...pet, notas: [] });
+  await dbPut('pet', clonarPet(pet));
   preencherFormularioPet();
   atualizarAlertaVacinas();
   goScreen('pet');
@@ -2505,7 +2629,7 @@ async function excluirPetAtivo() {
   pets = pets.filter(p => p !== excluido);
   if (!pets.length) {
     pet = petPadrao(); pets = [pet];
-    await dbPut('pet', { ...pet, notas: [] });
+    await dbPut('pet', clonarPet(pet));
     preencherFormularioPet();
     atualizarAlertaVacinas();
     abrirOnboarding(0);
@@ -2516,6 +2640,386 @@ async function excluirPetAtivo() {
     atualizarAlertaVacinas();
   }
   toast(nome + ' excluído.');
+}
+
+/* ──────────────────────────────────────────
+   PESO E EVOLUÇÃO (v1.7)
+   Pesagens ficam dentro do pet: [{ id, data, kg }], uma por dia.
+   pesoKg do cadastro é sempre a pesagem mais recente.
+   ────────────────────────────────────────── */
+function normalizarPesagens(lista) {
+  if (!Array.isArray(lista)) return [];
+  const porData = new Map();
+  lista.slice(0, 2000).forEach((x, i) => {
+    if (!x || typeof x !== 'object') return;
+    const data = parseLocalDate(x.data) ? String(x.data).slice(0,10) : '';
+    const kg = Number(x.kg);
+    if (!data || !Number.isFinite(kg) || kg <= 0 || kg > 200) return;
+    porData.set(data, {
+      id: typeof x.id === 'string' && x.id ? x.id.slice(0, 80) : 'peso-' + data + '-' + i,
+      data, kg: Math.round(kg * 100) / 100
+    });
+  });
+  return [...porData.values()].sort((a, b) => a.data.localeCompare(b.data));
+}
+
+function pesagensOrdenadas(p) {
+  return normalizarPesagens((p || pet).pesagens);
+}
+
+function ultimaPesagem(p) {
+  const lista = pesagensOrdenadas(p);
+  return lista.length ? lista[lista.length - 1] : null;
+}
+
+function sincronizarPesoAtual(p) {
+  const alvo = p || pet;
+  const ultima = ultimaPesagem(alvo);
+  alvo.pesoKg = ultima ? ultima.kg : '';
+  return alvo.pesoKg;
+}
+
+/* Registra ou atualiza a pesagem daquele dia (uma por dia). */
+function registrarPesagem(p, data, kg) {
+  const alvo = p || pet;
+  alvo.pesagens = normalizarPesagens(alvo.pesagens);
+  const existente = alvo.pesagens.find(x => x.data === data);
+  if (existente) existente.kg = Math.round(kg * 100) / 100;
+  else alvo.pesagens.push({ id: uuid(), data, kg: Math.round(kg * 100) / 100 });
+  alvo.pesagens.sort((a, b) => a.data.localeCompare(b.data));
+  sincronizarPesoAtual(alvo);
+  return alvo.pesagens.find(x => x.data === data);
+}
+
+function fmtKg(kg) {
+  const n = Number(kg);
+  if (!Number.isFinite(n)) return '—';
+  return n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function gerarGraficoPesoSVG(pesagens, ano) {
+  const doAno = pesagens.filter(x => Number(x.data.slice(0,4)) === ano);
+  if (!doAno.length) return '';
+  const W = 320, H = 168, mL = 34, mR = 10, mT = 14, mB = 24;
+  const kgs = doAno.map(x => x.kg);
+  let min = Math.min(...kgs), max = Math.max(...kgs);
+  const folga = Math.max(0.5, (max - min) * 0.2);
+  min = Math.max(0, min - folga); max = max + folga;
+  if (max - min < 1) { max += 0.5; min = Math.max(0, min - 0.5); }
+  const datas = doAno.map(x => parseLocalDate(x.data).getTime());
+  let ini = new Date(ano, 0, 1).getTime(), fim = new Date(ano, 11, 31).getTime();
+  // Pesagens concentradas num trecho curto: aproxima o eixo para
+  // a evolução não virar um pontinho no canto do gráfico do ano.
+  if (Math.max(...datas) - Math.min(...datas) < 60 * 86400000) {
+    const centro = (Math.max(...datas) + Math.min(...datas)) / 2;
+    ini = centro - 30 * 86400000; fim = centro + 30 * 86400000;
+  }
+  const X = t => mL + (t - ini) / (fim - ini) * (W - mL - mR);
+  const Y = kg => mT + (1 - (kg - min) / (max - min)) * (H - mT - mB);
+  const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  let svg = '<svg class="peso-grafico" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de evolução do peso em ' + ano + '">';
+  [min, (min + max) / 2, max].forEach(kg => {
+    const y = Y(kg).toFixed(1);
+    svg += '<line x1="' + mL + '" y1="' + y + '" x2="' + (W - mR) + '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>' +
+      '<text x="' + (mL - 4) + '" y="' + (Number(y) + 3) + '" text-anchor="end">' + fmtKg(kg) + '</text>';
+  });
+  for (let m = 0; m < 12; m += 2) {
+    const t = new Date(ano, m, 1).getTime();
+    if (t < ini || t > fim) continue;
+    svg += '<text x="' + X(t).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + meses[m] + '</text>';
+  }
+  const pontos = doAno.map(x => [X(parseLocalDate(x.data).getTime()), Y(x.kg), x]);
+  if (pontos.length > 1) {
+    const linha = pontos.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
+    svg += '<polygon points="' + pontos[0][0].toFixed(1) + ',' + (H - mB) + ' ' + linha + ' ' +
+      pontos[pontos.length - 1][0].toFixed(1) + ',' + (H - mB) + '" fill="var(--accent-glow)"/>' +
+      '<polyline points="' + linha + '" fill="none" stroke="var(--accent-dim)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  pontos.forEach(([x, y, reg]) => {
+    svg += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="var(--accent-dim)" stroke="var(--bg-2)" stroke-width="1.6"><title>' +
+      fmtDate(reg.data) + ' · ' + fmtKg(reg.kg) + ' kg</title></circle>';
+    if (pontos.length <= 8)
+      svg += '<text x="' + x.toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="middle" style="font-weight:800;fill:var(--text-2)">' + fmtKg(reg.kg) + '</text>';
+  });
+  return svg + '</svg>';
+}
+
+let pesoAnoSelecionado = null;
+function selecionarAnoPeso(ano) { pesoAnoSelecionado = ano; renderPeso(); }
+
+function renderPeso() {
+  const cont = document.getElementById('peso-conteudo');
+  if (!cont) return;
+  const lista = pesagensOrdenadas(pet);
+  const nome = pet.nome || 'o pet';
+  if (!lista.length) {
+    cont.innerHTML = '<p class="peso-vazio">Nenhuma pesagem de ' + escapeHTML(nome) +
+      ' ainda. Registre a primeira e acompanhe a evolução ano a ano. ⚖️</p>';
+    return;
+  }
+  const ultima = lista[lista.length - 1];
+  const anterior = lista.length > 1 ? lista[lista.length - 2] : null;
+  const anos = [...new Set(lista.map(x => Number(x.data.slice(0,4))))].sort((a, b) => b - a);
+  if (!anos.includes(pesoAnoSelecionado)) pesoAnoSelecionado = anos[0];
+  const doAno = lista.filter(x => Number(x.data.slice(0,4)) === pesoAnoSelecionado);
+  let variacaoAno = '';
+  if (doAno.length > 1) {
+    const dif = doAno[doAno.length - 1].kg - doAno[0].kg;
+    variacaoAno = ' · em ' + pesoAnoSelecionado + ': ' + (dif > 0 ? '+' : '') + fmtKg(dif) + ' kg';
+  }
+  let html = '<div class="peso-resumo"><span class="peso-atual">' + fmtKg(ultima.kg) + ' <small>kg</small></span>' +
+    '<span class="peso-meta">última pesagem em ' + fmtDate(ultima.data) +
+    (anterior ? ' · anterior ' + fmtKg(anterior.kg) + ' kg em ' + fmtDate(anterior.data) : '') +
+    variacaoAno + '</span></div>';
+  if (anos.length > 1) {
+    html += '<div class="peso-anos" role="group" aria-label="Ano do gráfico">' + anos.map(ano =>
+      '<button type="button" class="peso-ano-btn' + (ano === pesoAnoSelecionado ? ' active' : '') +
+      '" aria-pressed="' + (ano === pesoAnoSelecionado) + '" onclick="selecionarAnoPeso(' + ano + ')">' + ano + '</button>').join('') + '</div>';
+  }
+  html += gerarGraficoPesoSVG(lista, pesoAnoSelecionado);
+  html += '<div class="peso-lista">' + [...lista].reverse().map(reg => {
+    const idx = lista.findIndex(x => x.id === reg.id);
+    const prev = idx > 0 ? lista[idx - 1] : null;
+    let varHtml = '';
+    if (prev) {
+      const dif = Math.round((reg.kg - prev.kg) * 100) / 100;
+      const classe = dif > 0 ? 'sobe' : dif < 0 ? 'desce' : 'igual';
+      const seta = dif > 0 ? '▲ +' : dif < 0 ? '▼ ' : '= ';
+      varHtml = '<span class="peso-var ' + classe + '">' + seta + fmtKg(dif) + ' kg</span>';
+    }
+    return '<div class="peso-row"><div class="peso-row-info">' +
+      '<div class="peso-row-kg">' + fmtKg(reg.kg) + ' kg</div>' +
+      '<div class="peso-row-data">' + fmtDate(reg.data) + '</div></div>' + varHtml +
+      '<button type="button" class="btn-dose" aria-label="Editar pesagem de ' + fmtDate(reg.data) +
+      '" onclick="abrirModalPesagem(\'' + reg.id + '\')">Editar</button></div>';
+  }).join('') + '</div>';
+  cont.innerHTML = html;
+}
+
+function abrirModalPesagem(id) {
+  const existente = id ? pesagensOrdenadas(pet).find(x => x.id === id) : null;
+  document.getElementById('modal-pesagem-title').textContent =
+    existente ? 'Editar pesagem' : 'Registrar pesagem de ' + (pet.nome || 'pet');
+  document.getElementById('pesagem-id').value = existente ? existente.id : '';
+  const campoData = document.getElementById('pesagem-data');
+  campoData.value = existente ? existente.data : hojeISO();
+  campoData.max = hojeISO();
+  document.getElementById('pesagem-kg').value = existente ? existente.kg : (pet.pesoKg || '');
+  document.getElementById('btn-excluir-pesagem').style.display = existente ? 'block' : 'none';
+  abrirSheet('modal-pesagem');
+  document.getElementById('pesagem-kg').focus();
+}
+
+async function salvarPesagem() {
+  const data = document.getElementById('pesagem-data').value;
+  const kg = parseFloat(String(document.getElementById('pesagem-kg').value).replace(',', '.'));
+  if (!parseLocalDate(data)) { toast('Informe a data da pesagem. 📅'); return; }
+  if (parseLocalDate(data) > hojeLocal()) { toast('A pesagem não pode ser no futuro.'); return; }
+  if (!Number.isFinite(kg) || kg <= 0 || kg > 200) { toast('Informe um peso válido em kg. ⚖️'); return; }
+  const id = document.getElementById('pesagem-id').value;
+  pet.pesagens = pesagensOrdenadas(pet);
+  if (id) pet.pesagens = pet.pesagens.filter(x => x.id !== id);
+  const jaTinha = pet.pesagens.some(x => x.data === data);
+  registrarPesagem(pet, data, kg);
+  document.getElementById('in-peso').value = pet.pesoKg || '';
+  await persistPet(null);
+  fecharSheet(null, 'modal-pesagem');
+  renderPeso();
+  renderRG();
+  toast(jaTinha ? 'Pesagem dessa data atualizada! ⚖️' : 'Pesagem registrada! ⚖️');
+}
+
+async function excluirPesagem() {
+  const id = document.getElementById('pesagem-id').value;
+  const existente = pesagensOrdenadas(pet).find(x => x.id === id);
+  if (!existente) return;
+  if (!confirm('Excluir a pesagem de ' + fmtKg(existente.kg) + ' kg em ' + fmtDate(existente.data) + '?')) return;
+  pet.pesagens = pesagensOrdenadas(pet).filter(x => x.id !== id);
+  sincronizarPesoAtual(pet);
+  document.getElementById('in-peso').value = pet.pesoKg || '';
+  await persistPet(null);
+  fecharSheet(null, 'modal-pesagem');
+  renderPeso();
+  renderRG();
+  toast('Pesagem excluída.');
+}
+
+/* ── Popup interno de acompanhamento: 30 dias sem pesagem ── */
+const PESO_POPUP_DIAS = 30;
+const PESO_POPUP_ADIAR_DIAS = 7;
+
+function avaliarPopupPeso(p, hoje) {
+  const referencia = parseLocalDate(hoje) || hojeLocal();
+  if (!p || !p.nome || !p.onboardingConcluido) return { mostrar: false, dias: null, base: null };
+  if (p.pesoPopupUltimaExibicao === hojeISODe(referencia)) return { mostrar: false, dias: null, base: null };
+  const adiado = parseLocalDate(p.pesoPopupAdiadoAte);
+  if (adiado && adiado > referencia) return { mostrar: false, dias: null, base: null };
+  const ultima = ultimaPesagem(p);
+  const base = ultima ? parseLocalDate(ultima.data) : parseLocalDate(p.cadastroEm);
+  if (!base) return { mostrar: false, dias: null, base: null };
+  const dias = Math.round((referencia - base) / 86400000);
+  return { mostrar: dias >= PESO_POPUP_DIAS, dias, base, ultima };
+}
+
+function hojeISODe(data) {
+  const d = parseLocalDate(data) || hojeLocal();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+/* Um popup por abertura: o pet mais atrasado (empate: o ativo). */
+function proximoPopupPeso(lista, hoje, ativoId) {
+  const candidatos = (lista || [])
+    .map(p => ({ pet: p, avaliacao: avaliarPopupPeso(p, hoje) }))
+    .filter(x => x.avaliacao.mostrar)
+    .sort((a, b) => (b.avaliacao.dias - a.avaliacao.dias) ||
+      ((b.pet.id === ativoId) - (a.pet.id === ativoId)));
+  return candidatos.length ? candidatos[0] : null;
+}
+
+let pesoPopupPetId = null;
+async function persistirPetQualquer(p) {
+  if (p === pet) { await persistPet(null); return; }
+  await dbPut('pet', clonarPet(p));
+}
+
+async function verificarPopupPeso() {
+  if (document.getElementById('onboarding').classList.contains('open')) return;
+  if (document.querySelector('.modal-bg.open')) return;
+  const alvo = proximoPopupPeso(pets, hojeLocal(), pet.id);
+  if (!alvo) return;
+  const p = alvo.pet, av = alvo.avaliacao;
+  pesoPopupPetId = p.id;
+  p.pesoPopupUltimaExibicao = hojeISO();
+  try { await persistirPetQualquer(p); } catch(e) {}
+  document.getElementById('modal-peso-popup-title').textContent = 'Hora de pesar ' + (p.nome || 'o pet') + ' 🐾';
+  document.getElementById('peso-popup-texto').textContent = av.ultima
+    ? 'A última pesagem de ' + p.nome + ' foi há ' + av.dias + ' dias (' + fmtKg(av.ultima.kg) +
+      ' kg em ' + fmtDate(av.ultima.data) + '). Atualizar leva 10 segundos e mantém a evolução em dia.'
+    : 'Faz ' + av.dias + ' dias que ' + p.nome + ' foi cadastrado(a) e ainda não tem pesagem registrada. ' +
+      'Que tal registrar a primeira e acompanhar a evolução?';
+  document.getElementById('peso-popup-kg').value = av.ultima ? av.ultima.kg : (p.pesoKg || '');
+  abrirSheet('modal-peso-popup');
+}
+
+async function salvarPesoPopup() {
+  const p = pets.find(x => x.id === pesoPopupPetId);
+  if (!p) { fecharSheet(null, 'modal-peso-popup'); return; }
+  const kg = parseFloat(String(document.getElementById('peso-popup-kg').value).replace(',', '.'));
+  if (!Number.isFinite(kg) || kg <= 0 || kg > 200) { toast('Informe um peso válido em kg. ⚖️'); return; }
+  registrarPesagem(p, hojeISO(), kg);
+  p.pesoPopupAdiadoAte = '';
+  if (p === pet) document.getElementById('in-peso').value = pet.pesoKg || '';
+  try { await persistirPetQualquer(p); }
+  catch(e) { toast('Não foi possível salvar a pesagem.'); return; }
+  fecharSheet(null, 'modal-peso-popup');
+  pesoPopupPetId = null;
+  renderPeso();
+  renderRG();
+  toast('Peso de ' + (p.nome || 'pet') + ' atualizado: ' + fmtKg(kg) + ' kg ⚖️');
+}
+
+async function adiarPesoPopup() {
+  const p = pets.find(x => x.id === pesoPopupPetId);
+  fecharSheet(null, 'modal-peso-popup');
+  pesoPopupPetId = null;
+  if (!p) return;
+  const ate = new Date(hojeLocal().getTime() + PESO_POPUP_ADIAR_DIAS * 86400000);
+  p.pesoPopupAdiadoAte = hojeISODe(ate);
+  try { await persistirPetQualquer(p); } catch(e) {}
+  toast('Beleza, lembro de novo em 7 dias. 🐾');
+}
+
+/* ──────────────────────────────────────────
+   FOTO DA CARTEIRINHA / ETIQUETA NA DOSE (v1.7)
+   Comprimida para ~900px, guardada na dose (base64),
+   entra no backup. Miniatura tocável abre o visualizador.
+   ────────────────────────────────────────── */
+let fotoDosePendente = '';
+let fotoVpPendente = '';
+
+function atualizarFotoCartUI(prefixo, foto) {
+  const img = document.getElementById(prefixo + '-foto-preview');
+  const btn = document.getElementById('btn-' + prefixo + '-foto');
+  const remover = document.getElementById('btn-' + prefixo + '-foto-remover');
+  if (foto) { img.src = foto; img.style.display = 'block'; }
+  else { img.removeAttribute('src'); img.style.display = 'none'; }
+  btn.textContent = foto ? 'Trocar foto' : 'Anexar foto';
+  remover.style.display = foto ? '' : 'none';
+}
+function removerFotoDose() { fotoDosePendente = ''; atualizarFotoCartUI('m', ''); }
+function removerFotoVp() { fotoVpPendente = ''; atualizarFotoCartUI('vp', ''); }
+
+async function comprimirFotoCarteirinha(file) {
+  let fonte = null, largura = 0, altura = 0, url = '';
+  if (window.createImageBitmap) {
+    try {
+      fonte = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      largura = fonte.width; altura = fonte.height;
+    } catch(e) { fonte = null; }
+  }
+  if (!fonte) {
+    url = URL.createObjectURL(file);
+    fonte = await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('imagem inválida'));
+      img.src = url;
+    });
+    largura = fonte.naturalWidth; altura = fonte.naturalHeight;
+  }
+  try {
+    let maiorLado = 900, qualidade = 0.82, saida = '';
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      const escala = Math.min(1, maiorLado / Math.max(largura, altura));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(largura * escala));
+      canvas.height = Math.max(1, Math.round(altura * escala));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(fonte, 0, 0, canvas.width, canvas.height);
+      saida = canvas.toDataURL('image/jpeg', qualidade);
+      if (saida.length <= 700000) break;
+      maiorLado = 720; qualidade = 0.72;
+    }
+    return saida;
+  } finally {
+    if (url) URL.revokeObjectURL(url);
+    if (fonte && fonte.close) fonte.close();
+  }
+}
+
+async function handleFotoCarteirinha(e, destino) {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (!f.type.startsWith('image/')) { toast('Selecione uma imagem válida.'); return; }
+  try {
+    const foto = await comprimirFotoCarteirinha(f);
+    if (destino === 'vp') { fotoVpPendente = foto; atualizarFotoCartUI('vp', foto); }
+    else { fotoDosePendente = foto; atualizarFotoCartUI('m', foto); }
+    toast('Foto da carteirinha anexada! 📷');
+  } catch(err) {
+    toast('Não foi possível carregar essa foto. Tente outra imagem.');
+  }
+}
+
+function thumbFotoCarteirinhaHTML(dose, rotulo) {
+  if (!dose || !dose.fotoCarteirinha) return '';
+  return '<button type="button" class="dose-thumb" aria-label="Ver foto da carteirinha de ' +
+    escapeHTML(rotulo || 'vacina') + '" onclick="abrirFotoCarteirinha(\'' + dose.id + '\')">' +
+    '<img src="' + dose.fotoCarteirinha + '" alt=""></button>';
+}
+
+function abrirFotoCarteirinha(doseId) {
+  const dose = vacApp.find(v => v.id === doseId);
+  if (!dose || !dose.fotoCarteirinha) return;
+  const nomeVacina = ehVacinaPersonalizada(dose)
+    ? (dose.nome || 'Vacina personalizada')
+    : ((CATALOGO.find(v => v.id === dose.vacinaId) || {}).nome || 'Vacina');
+  document.getElementById('modal-foto-carteirinha-title').textContent =
+    'Carteirinha · ' + nomeVacina + ' · ' + fmtDate(dose.data);
+  document.getElementById('foto-carteirinha-grande').src = dose.fotoCarteirinha;
+  abrirSheet('modal-foto-carteirinha');
 }
 
 /* ── Notas múltiplas por pet ── */
@@ -2714,6 +3218,7 @@ async function renderVacinas() {
   if (!pet.dataNascimento && !pet.nome) {
     cont.innerHTML  = `<div class="empty"><div class="e-icon">🐾</div><p>Cadastre o seu pet primeiro para ver o calendário vacinal.</p></div>`;
     alert.innerHTML = '';
+    document.getElementById('dose-historico').innerHTML = '';
     return;
   }
 
@@ -2753,6 +3258,9 @@ async function renderVacinas() {
     lista.forEach(vac => {
       const r     = calcStatus(vac, vacApp);
       const prox  = r.status === 'ok' ? 'Próximo reforço: ' + fmtDate(r.proxima) : r.msg;
+      const ultimaComFoto = vacApp
+        .filter(a => Number(a.petId) === pet.id && a.vacinaId === vac.id && a.fotoCarteirinha && parseLocalDate(a.data))
+        .sort((a, b) => parseLocalDate(b.data) - parseLocalDate(a.data))[0];
       html += `
       <div class="vac-row">
         <div class="vac-dot ${dotMap[r.status]}"></div>
@@ -2760,6 +3268,7 @@ async function renderVacinas() {
           <div class="vac-name">${vac.nome}</div>
           <div class="vac-date">${prox}</div>
         </div>
+        ${thumbFotoCarteirinhaHTML(ultimaComFoto, vac.nome)}
         <span class="vac-badge ${badgeMap[r.status]}">${labelMap[r.status]}</span>
         <button type="button" class="btn-dose" aria-label="Registrar dose de ${vac.nome}" onclick="openModal('${vac.id}')">+ Dose</button>
       </div>`;
@@ -2779,6 +3288,7 @@ async function renderVacinas() {
           <div class="vac-name">${escapeHTML(v.nome || 'Vacina personalizada')}</div>
           <div class="vac-date">${escapeHTML(detalhe)}</div>
         </div>
+        ${thumbFotoCarteirinhaHTML(v, v.nome || 'vacina personalizada')}
         <span class="vac-badge ${badgeMap[r.status]}">${labelMap[r.status]}</span>
         <button type="button" class="btn-dose" aria-label="Editar ${escapeHTML(v.nome || 'vacina personalizada')}" onclick="abrirModalVacinaPersonalizada('${v.id}')">Editar</button>
       </div>`;
@@ -2793,6 +3303,31 @@ async function renderVacinas() {
       : '<div class="empty"><p>Nenhuma vacina nesta categoria para a espécie selecionada.</p></div>';
   }
   cont.innerHTML = html;
+  renderHistoricoDoses();
+}
+
+/* Histórico das doses do catálogo: miniatura da carteirinha,
+   editar data/observação/foto e excluir. Personalizadas ficam
+   na seção própria acima, com o mesmo botão Editar. */
+function renderHistoricoDoses() {
+  const cont = document.getElementById('dose-historico');
+  if (!cont) return;
+  const doses = vacApp
+    .filter(a => Number(a.petId) === pet.id && !ehVacinaPersonalizada(a) && parseLocalDate(a.data))
+    .sort((a, b) => parseLocalDate(b.data) - parseLocalDate(a.data));
+  if (!doses.length) { cont.innerHTML = ''; return; }
+  cont.innerHTML = '<div class="card"><div class="card-header"><span class="card-title">Histórico de doses</span></div>' +
+    doses.map(dose => {
+      const vac = CATALOGO.find(v => v.id === dose.vacinaId);
+      const nome = vac ? vac.nome : 'Vacina';
+      const detalhe = fmtDate(dose.data) + (dose.dose ? ' · ' + dose.dose + 'ª dose' : '') +
+        (dose.obs ? ' · ' + dose.obs : '') + (dose.fotoCarteirinha ? ' · 📷 com foto da carteirinha' : '');
+      return '<div class="vac-row">' + thumbFotoCarteirinhaHTML(dose, nome) +
+        '<div class="vac-info"><div class="vac-name">' + escapeHTML(nome) + '</div>' +
+        '<div class="vac-date">' + escapeHTML(detalhe) + '</div></div>' +
+        '<button type="button" class="btn-dose" aria-label="Editar dose de ' + escapeHTML(nome) +
+        ' em ' + fmtDate(dose.data) + '" onclick="editarDose(\'' + dose.id + '\')">Editar</button></div>';
+    }).join('') + '</div>';
 }
 
 /* ── Vacina personalizada (fora da lista, com validade) ── */
@@ -2807,6 +3342,8 @@ function abrirModalVacinaPersonalizada(id) {
   campoData.max = hojeISO();
   document.getElementById('vp-validade').value = existente ? (existente.validade || '') : '';
   document.getElementById('vp-obs').value = existente ? (existente.obs || '') : '';
+  fotoVpPendente = existente ? (existente.fotoCarteirinha || '') : '';
+  atualizarFotoCartUI('vp', fotoVpPendente);
   document.getElementById('btn-excluir-vp').style.display = existente ? 'block' : 'none';
   abrirSheet('modal-vacina-personalizada');
   document.getElementById('vp-nome').focus();
@@ -2828,7 +3365,8 @@ async function salvarVacinaPersonalizada() {
   try {
     await dbPut('vac_app', {
       id: id || uuid(), petId: pet.id, vacinaId: 'personalizada', personalizada: true,
-      nome, data, validade, dose: 1, obs
+      nome, data, validade, dose: 1, obs,
+      fotoCarteirinha: fotoVpPendente || ''
     });
   } catch(err) { toast('Não foi possível salvar a vacina.'); return; }
   fecharSheet(null, 'modal-vacina-personalizada');
@@ -2858,14 +3396,73 @@ async function excluirVacinaPersonalizada() {
 let ultimoFoco = null;
 function openModal(id, nome) {
   ultimoFoco = document.activeElement;
+  document.getElementById('modal-dose-title').textContent = 'Registrar Dose';
   document.getElementById('m-vac-id').value   = id;
+  document.getElementById('m-dose-id').value  = '';
   document.getElementById('m-vac-nome').value = nome || (CATALOGO.find(v => v.id === id) || {}).nome || '';
   const campoData = document.getElementById('m-data');
   campoData.value = hojeISO();
   campoData.max = hojeISO();
   document.getElementById('m-obs').value      = '';
+  fotoDosePendente = '';
+  atualizarFotoCartUI('m', '');
+  document.getElementById('btn-confirmar-dose').textContent = 'Confirmar Registro';
+  document.getElementById('btn-excluir-dose').style.display = 'none';
   document.getElementById('modal-dose').classList.add('open');
   campoData.focus();
+}
+
+function editarDose(doseId) {
+  const dose = vacApp.find(v => v.id === doseId && !ehVacinaPersonalizada(v));
+  if (!dose) return;
+  ultimoFoco = document.activeElement;
+  document.getElementById('modal-dose-title').textContent = 'Editar Dose';
+  document.getElementById('m-vac-id').value   = dose.vacinaId;
+  document.getElementById('m-dose-id').value  = dose.id;
+  document.getElementById('m-vac-nome').value = (CATALOGO.find(v => v.id === dose.vacinaId) || {}).nome || 'Vacina';
+  const campoData = document.getElementById('m-data');
+  campoData.value = dose.data;
+  campoData.max = hojeISO();
+  document.getElementById('m-obs').value = dose.obs || '';
+  fotoDosePendente = dose.fotoCarteirinha || '';
+  atualizarFotoCartUI('m', fotoDosePendente);
+  document.getElementById('btn-confirmar-dose').textContent = 'Salvar alterações';
+  document.getElementById('btn-excluir-dose').style.display = 'block';
+  document.getElementById('modal-dose').classList.add('open');
+  campoData.focus();
+}
+
+/* Numeração das doses em ordem cronológica, depois de registrar
+   com data antiga, editar ou excluir. */
+async function renumerarDoses(vacinaId, petId) {
+  vacApp = await dbGetAll('vac_app');
+  const doses = vacApp
+    .filter(a => Number(a.petId) === petId && a.vacinaId === vacinaId && parseLocalDate(a.data))
+    .sort((a, b) => parseLocalDate(a.data) - parseLocalDate(b.data));
+  for (let i = 0; i < doses.length; i++) {
+    if (doses[i].dose !== i + 1) {
+      doses[i].dose = i + 1;
+      await dbPut('vac_app', { ...doses[i] });
+    }
+  }
+  vacApp = await dbGetAll('vac_app');
+}
+
+async function excluirDose() {
+  const doseId = document.getElementById('m-dose-id').value;
+  const dose = vacApp.find(v => v.id === doseId);
+  if (!dose) return;
+  const nome = (CATALOGO.find(v => v.id === dose.vacinaId) || {}).nome || 'vacina';
+  if (!confirm('Excluir a dose de ' + nome + ' em ' + fmtDate(dose.data) + '?' +
+    (dose.fotoCarteirinha ? ' A foto da carteirinha dela também é apagada.' : ''))) return;
+  try {
+    await dbDelete('vac_app', doseId);
+    await renumerarDoses(dose.vacinaId, pet.id);
+  } catch(err) { toast('Não foi possível excluir a dose.'); return; }
+  fecharModalDose();
+  toast('Dose excluída.');
+  renderVacinas();
+  atualizarAlertaVacinas();
 }
 
 function fecharModalDose() {
@@ -2880,7 +3477,8 @@ function closeModal(e) {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (document.getElementById('modal-dose').classList.contains('open')) fecharModalDose();
-  ['modal-backup', 'modal-pdf', 'modal-nota', 'modal-vacina-personalizada'].forEach(id => fecharSheet(null, id));
+  ['modal-backup', 'modal-pdf', 'modal-nota', 'modal-vacina-personalizada', 'modal-foto-carteirinha', 'modal-pesagem'].forEach(id => fecharSheet(null, id));
+  if (document.getElementById('modal-peso-popup').classList.contains('open')) adiarPesoPopup();
   if (document.getElementById('modal-corte').classList.contains('open')) cancelarCorteFoto();
 });
 
@@ -2892,16 +3490,20 @@ async function confirmarDose() {
   const nasc = parseLocalDate(pet.dataNascimento);
   if (nasc && parseLocalDate(data) < nasc) { toast('A dose está antes do nascimento do pet.'); return; }
   vacApp = await dbGetAll('vac_app');
+  const doseId = document.getElementById('m-dose-id').value;
+  const editando = doseId ? vacApp.find(a => a.id === doseId) : null;
   const existentes = vacApp.filter(a => Number(a.petId) === pet.id && a.vacinaId === id).length;
   try {
     await dbPut('vac_app', {
-      id: uuid(), petId: pet.id, vacinaId: id,
-      data, dose: existentes + 1,
-      obs: document.getElementById('m-obs').value.trim().slice(0,200)
+      id: editando ? editando.id : uuid(), petId: pet.id, vacinaId: id,
+      data, dose: editando ? editando.dose : existentes + 1,
+      obs: document.getElementById('m-obs').value.trim().slice(0,200),
+      fotoCarteirinha: fotoDosePendente || ''
     });
+    await renumerarDoses(id, pet.id);
   } catch(err) { toast('Não foi possível registrar a dose.'); return; }
   fecharModalDose();
-  toast('Dose registrada! 💉');
+  toast(editando ? 'Dose atualizada! 💉' : 'Dose registrada! 💉');
   renderVacinas();
   atualizarAlertaVacinas();
 }
@@ -3394,6 +3996,16 @@ function montarDocumentoPDF(jsPDF, imagens) {
     ['Número do RG', pet.rgNumero]
   ]);
 
+  const pesagensPdf = pesagensOrdenadas(pet);
+  if (pesagensPdf.length > 1) {
+    const primeira = pesagensPdf[0], ultimaP = pesagensPdf[pesagensPdf.length - 1];
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...cinza);
+    doc.text(truncar('Evolução do peso: ' + fmtKg(primeira.kg) + ' kg em ' + fmtDate(primeira.data) +
+      ' para ' + fmtKg(ultimaP.kg) + ' kg em ' + fmtDate(ultimaP.data) +
+      ' · ' + pesagensPdf.length + ' pesagens registradas no app.', W - 4), L + 2, y);
+    y += 5;
+  }
+
   tituloSecao('Tutor e contato de emergência');
   linhasDados([
     ['Tutor', pet.tutorNome],
@@ -3420,7 +4032,9 @@ function montarDocumentoPDF(jsPDF, imagens) {
       r: calcStatus(vac, vacApp), ultima: ultimaDose(vac.id) }))
   ];
   /* Teto de linhas para a folha continuar sendo uma só. */
-  const maxLinhasVacina = (pet.notas || []).length ? 7 : 9;
+  const dosesComFoto = vacinasDoPet(pet).filter(v => v.fotoCarteirinha).length;
+  const maxLinhasVacina = Math.max(5,
+    ((pet.notas || []).length ? 7 : 9) - (pesagensPdf.length > 1 ? 1 : 0) - (dosesComFoto ? 1 : 0));
   const linhasExibidas = linhasVacina.slice(0, maxLinhasVacina);
   if (!linhasExibidas.length) {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...cinza);
@@ -3447,7 +4061,11 @@ function montarDocumentoPDF(jsPDF, imagens) {
   y += 2;
   doc.setFontSize(8); doc.setTextColor(...cinza);
   doc.text('Datas calculadas pelo app a partir dos registros informados. Confirme sempre o esquema vacinal com o médico-veterinário.', L, y);
-  y += 5;
+  y += 4.4;
+  if (dosesComFoto) {
+    doc.text(dosesComFoto + ' dose(s) com foto da carteirinha/etiqueta guardada(s) no app como prova.', L, y);
+    y += 4.4;
+  }
 
   /* Notas resumidas para caber na folha: no máximo 3, até 2 linhas cada. */
   const notasPdf = (pet.notas || []).filter(n => String(n.texto || '').trim() || String(n.titulo || '').trim());
@@ -3548,7 +4166,7 @@ async function enviarPDF() {
    BACKUP JSON (exportar / importar)
    ────────────────────────────────────────── */
 const BACKUP_APP = 'rg-do-pet';
-const BACKUP_VERSION = 3;
+const BACKUP_VERSION = 4;
 
 function montarBackup() {
   return {
@@ -3556,7 +4174,7 @@ function montarBackup() {
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
     petAtivoId: pet.id,
-    pets: pets.map(p => ({ ...p, notas: (p.notas || []).map(n => ({ ...n })) })),
+    pets: pets.map(clonarPet),
     vacinas: vacApp.map(v => ({ ...v }))
   };
 }
@@ -3596,8 +4214,18 @@ function validarPetBackup(p, idPadrao) {
     partidaNaoSei: p.partidaNaoSei === true,
     onboardingIniciado: p.onboardingIniciado === true,
     onboardingConcluido: p.onboardingConcluido === true,
-    onboardingEtapa: Number.isInteger(p.onboardingEtapa) ? Math.min(4, Math.max(0, p.onboardingEtapa)) : 0
+    onboardingEtapa: Number.isInteger(p.onboardingEtapa) ? Math.min(4, Math.max(0, p.onboardingEtapa)) : 0,
+    pesagens: normalizarPesagens(p.pesagens),
+    cadastroEm: parseLocalDate(p.cadastroEm) ? String(p.cadastroEm).slice(0,10) : hojeISO(),
+    pesoPopupAdiadoAte: parseLocalDate(p.pesoPopupAdiadoAte) ? String(p.pesoPopupAdiadoAte).slice(0,10) : '',
+    pesoPopupUltimaExibicao: parseLocalDate(p.pesoPopupUltimaExibicao) ? String(p.pesoPopupUltimaExibicao).slice(0,10) : ''
   };
+  // Backup antigo (v1–v3) sem pesagens: peso do cadastro vira a
+  // primeira pesagem, com a data de hoje. Com pesagens, peso atual
+  // é a mais recente.
+  if (limpo.pesagens.length) sincronizarPesoAtual(limpo);
+  else if (limpo.pesoKg !== '')
+    limpo.pesagens = [{ id: 'peso-migrado-' + limpo.id, data: hojeISO(), kg: limpo.pesoKg }];
   if (!limpo.notas.length && limpo.anotacoes.trim()) {
     limpo.notas = [{ id: 'nota-migrada-' + limpo.id, titulo: 'Anotação', texto: limpo.anotacoes,
       categoria: 'geral', fixada: false, criadaEm: '', atualizadaEm: '' }];
@@ -3607,7 +4235,7 @@ function validarPetBackup(p, idPadrao) {
 }
 
 function validarBackup(dados) {
-  if (!dados || typeof dados !== 'object' || dados.app !== BACKUP_APP || ![1, 2, 3].includes(dados.version))
+  if (!dados || typeof dados !== 'object' || dados.app !== BACKUP_APP || ![1, 2, 3, 4].includes(dados.version))
     throw new Error('Arquivo de backup não reconhecido.');
   const texto = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
   // v1: um pet só em dados.pet. v2: lista em dados.pets.
@@ -3631,7 +4259,10 @@ function validarBackup(dados) {
       petId,
       data: String(v.data).slice(0,10),
       dose: Number.isInteger(v.dose) && v.dose > 0 ? v.dose : 1,
-      obs: texto(v.obs, 200)
+      obs: texto(v.obs, 200),
+      fotoCarteirinha: typeof v.fotoCarteirinha === 'string' &&
+        v.fotoCarteirinha.startsWith('data:image/') && v.fotoCarteirinha.length <= 2500000
+        ? v.fotoCarteirinha : ''
     };
     if (v.personalizada === true || v.vacinaId === 'personalizada') {
       const nome = texto(v.nome, 80).trim();
@@ -3712,17 +4343,17 @@ async function importarBackup(e) {
   e.target.value = '';
   if (!f) return;
   try {
-    if (f.size > 20000000) throw new Error('Arquivo de backup muito grande.');
+    if (f.size > 60000000) throw new Error('Arquivo de backup muito grande.');
     const dados = validarBackup(JSON.parse(await f.text()));
     const nomes = dados.pets.map(p => p.nome || 'pet sem nome').join(', ');
-    if (!confirm('Importar o backup de "' + nomes + '"? Isso substitui todos os pets, vacinas e notas salvos neste aparelho.')) return;
+    if (!confirm('Importar o backup de "' + nomes + '"? Isso substitui todos os pets, vacinas, pesagens e notas salvos neste aparelho.')) return;
     dados.pets.forEach(p => {
       if (p.nome) { p.onboardingIniciado = true; p.onboardingConcluido = true; }
     });
     const antigos = await dbGetAll('pet');
     for (const antigo of antigos) await dbDelete('pet', antigo.id);
     await dbReplaceVacinas(dados.vacinas);
-    for (const p of dados.pets) await dbPut('pet', { ...p, notas: p.notas.map(n => ({ ...n })) });
+    for (const p of dados.pets) await dbPut('pet', clonarPet(p));
     try { localStorage.setItem('rgpet_pet_ativo', String(dados.petAtivoId)); } catch(e2) {}
     await loadPet();
     vacApp = dados.vacinas;
@@ -3915,6 +4546,8 @@ function sincronizarOnboarding() {
   pet.microchip = document.getElementById('ob-microchip').value.trim().slice(0,30);
   const peso = parseFloat(String(document.getElementById('ob-peso').value).replace(',','.'));
   pet.pesoKg = Number.isFinite(peso) && peso > 0 && peso <= 200 ? peso : '';
+  if (pet.pesoKg !== '') registrarPesagem(pet, hojeISO(), pet.pesoKg);
+  else pet.pesagens = (pet.pesagens || []).filter(x => x.data !== hojeISO());
   const nasc = document.getElementById('ob-nasc').value;
   const idade = parseFloat(String(document.getElementById('ob-idade-aprox').value).replace(',','.'));
   if (nasc) {
@@ -4510,12 +5143,13 @@ async function init() {
     vacApp = await dbGetAll('vac_app');
     let gerouNumero = false;
     pets.forEach(p => { if (p.nome && !p.rgNumero) { p.rgNumero = gerarNumeroRGUnico(); gerouNumero = true; } });
-    if (gerouNumero) for (const p of pets) await dbPut('pet', { ...p, notas: p.notas.map(n => ({ ...n })) });
+    if (gerouNumero) for (const p of pets) await dbPut('pet', clonarPet(p));
     atualizarAlertaVacinas();
     renderSugestaoWidget();
     renderCardNotificacoes();
     goScreen('rg');
     if (deveMostrarOnboarding(pet)) abrirOnboarding(pet.onboardingEtapa || 0);
+    else setTimeout(verificarPopupPeso, 700);
   } catch(err) {
     toast('Não foi possível abrir os dados salvos neste aparelho.');
   }
