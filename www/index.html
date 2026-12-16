@@ -957,8 +957,55 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+/* Onboarding v1.2 */
+#onboarding { display:none; position:fixed; inset:0; z-index:90; background:var(--bg); }
+#onboarding.open { display:block; }
+.ob-shell { height:100dvh; max-width:560px; margin:0 auto; display:flex; flex-direction:column; }
+.ob-head { padding:calc(14px + var(--safe-top)) 16px 10px; border-bottom:1px solid var(--border); background:var(--bg); }
+.ob-progress { height:8px; border-radius:99px; background:var(--bg-3); overflow:hidden; }
+.ob-progress-bar { height:100%; width:20%; border-radius:99px; background:var(--accent-dim); transition:width .25s ease; }
+.ob-step-label { font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:var(--text-3); margin-top:8px; }
+.ob-scroll { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 16px 24px; }
+.ob-mini { display:flex; gap:12px; align-items:center; background:linear-gradient(145deg,#1a0e2e,#0d1b2a); color:#fff; border:1px solid rgba(167,139,250,.25); border-radius:var(--radius); padding:14px; margin-bottom:18px; box-shadow:0 0 32px rgba(124,92,191,.14); }
+.ob-mini-photo { width:58px; height:58px; border-radius:50%; overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.16); font-size:26px; }
+.ob-mini-photo img { width:100%; height:100%; object-fit:cover; display:none; }
+.ob-mini-kicker { font-size:9px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:rgba(255,255,255,.42); }
+.ob-mini-name { font-size:20px; font-weight:800; line-height:1.15; overflow-wrap:anywhere; }
+.ob-mini-sub,.ob-mini-tutor { font-size:12px; font-weight:600; color:var(--accent); overflow-wrap:anywhere; }
+.ob-mini-tutor { color:rgba(255,255,255,.68); }
+.ob-step { display:none; animation:scr-in .2s ease; }
+.ob-step.active { display:block; }
+.ob-title { font-size:25px; line-height:1.15; letter-spacing:-.5px; margin-bottom:8px; outline:none; }
+.ob-text { color:var(--text-2); font-size:14px; margin-bottom:18px; }
+.ob-example { margin:8px 0 18px; transform:rotate(-1deg); }
+.ob-promises { display:grid; gap:10px; margin-bottom:18px; }
+.ob-promise { display:flex; gap:12px; align-items:flex-start; background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:13px 14px; }
+.ob-promise span { font-size:20px; }
+.ob-promise strong { display:block; font-size:14px; }
+.ob-promise small { color:var(--text-3); font-weight:500; }
+.ob-link { display:block; margin:14px auto 0; min-height:44px; padding:8px 14px; background:none; border:none; color:var(--accent); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.ob-photo-btn { width:100%; min-height:52px; margin-bottom:14px; }
+.ob-health { display:grid; gap:10px; }
+.ob-health-item { background:var(--bg-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px; }
+.ob-health-chip { width:100%; min-height:48px; text-align:left; white-space:normal; border-radius:var(--radius-xs); }
+.ob-health-date { display:none; margin-top:10px; }
+.ob-health-item.sel .ob-health-date { display:block; }
+.ob-footer { display:flex; gap:10px; align-items:center; padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--border); background:var(--bg-2); }
+.ob-footer .btn { width:auto; min-height:50px; }
+.ob-footer #btn-ob-continuar { flex:1; }
+.ob-footer button:disabled { opacity:.38; cursor:default; }
+.ob-final-actions { display:grid; gap:10px; margin-top:14px; }
+.rg-detail-list { display:flex; flex-direction:column; gap:6px; }
+.rg-detail-row { display:flex; justify-content:space-between; gap:14px; background:rgba(255,255,255,.05); border-radius:var(--radius-xs); padding:7px 11px; font-size:11px; }
+.rg-detail-row .l { color:rgba(255,255,255,.45); font-weight:700; text-transform:uppercase; letter-spacing:.6px; }
+.rg-detail-row .v { color:rgba(255,255,255,.9); font-weight:700; text-align:right; overflow-wrap:anywhere; }
+.partida-row { display:grid; grid-template-columns:1fr 150px; gap:10px; align-items:end; padding:10px 0; border-bottom:1px solid var(--border); }
+.partida-row:last-child { border-bottom:none; }
+.partida-check { display:flex; gap:9px; align-items:center; min-height:44px; font-size:13px; font-weight:700; color:var(--text-2); }
+.partida-check input { width:20px; height:20px; accent-color:var(--accent-dim); }
+@media (max-width:420px) { .partida-row { grid-template-columns:1fr; } }
 @media print {
-  #top-bar, #nav, #install-bar, #toast, .btn-row, .pg-title, .pg-sub,
+  #top-bar, #nav, #install-bar, #toast, #onboarding, .btn-row, .pg-title, .pg-sub,
   #screen-pet, #screen-vacinas, #screen-notas, #screen-explorar { display: none !important; }
   html, body { overflow: visible; background: #fff; }
   #main { position: static; overflow: visible; }
@@ -989,7 +1036,7 @@ button { -webkit-tap-highlight-color: transparent; }
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
         <path d="M4.5 11c1.38 0 2.5-1.34 2.5-3S5.88 5 4.5 5 2 6.34 2 8s1.12 3 2.5 3zm0 2C2.99 13 0 13.75 0 15.25V17h9v-1.75C9 13.75 6.01 13 4.5 13zm15-2c1.38 0 2.5-1.34 2.5-3S20.88 5 19.5 5 17 6.34 17 8s1.12 3 2.5 3zm0 2c-1.51 0-4.5.75-4.5 2.25V17h9v-1.75c0-1.5-2.99-2.25-4.5-2.25zM12 11c1.93 0 3.5-1.57 3.5-3.5S13.93 4 12 4 8.5 5.57 8.5 7.5 10.07 11 12 11zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
       </svg>
-      <span id="chip-name">Meu Pet</span>
+      <span id="chip-name">Meus Pets</span>
     </div>
     <button type="button" class="icon-btn" id="btn-theme" onclick="toggleTheme()" title="Alternar tema" aria-label="Alternar tema claro e escuro" aria-pressed="false">
       <span id="theme-icon">🌙</span>
@@ -1008,11 +1055,103 @@ button { -webkit-tap-highlight-color: transparent; }
 <main id="main">
 
   <!-- ════════════════════════════════
-       SCREEN: MEU PET
+       SCREEN: RG
        ════════════════════════════════ -->
-  <section class="screen active" id="screen-pet">
-    <h1 class="pg-title">Meu Pet</h1>
-    <div class="pg-sub">Informações e perfil</div>
+  <section class="screen active" id="screen-rg">
+    <h1 class="pg-title">RG</h1>
+    <div class="pg-sub">Documento digital do pet</div>
+
+    <div class="rg-card" id="rg-card">
+      <div class="rg-topbar">
+        <span class="rg-brand">🐾 RG Pet</span>
+        <span class="rg-type">Carteirinha Digital</span>
+      </div>
+
+      <div class="rg-main">
+        <div class="rg-photo" id="rg-photo-wrap">
+          <img id="rg-photo-img" alt="Foto do pet">
+          <!-- Paw SVG placeholder -->
+          <svg id="rg-photo-svg" viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="42" rx="12" ry="10" fill="white"/>
+            <ellipse cx="16" cy="34" rx="5.5" ry="7" fill="white"/>
+            <ellipse cx="48" cy="34" rx="5.5" ry="7" fill="white"/>
+            <ellipse cx="22" cy="24" rx="5" ry="6" fill="white"/>
+            <ellipse cx="42" cy="24" rx="5" ry="6" fill="white"/>
+          </svg>
+        </div>
+        <div class="rg-info">
+          <div class="rg-pet-name" id="rg-nome">—</div>
+          <div class="rg-especie" id="rg-especie">—</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px" id="rg-tags"></div>
+        </div>
+      </div>
+
+      <div class="rg-sep"></div>
+
+      <div class="rg-grid">
+        <div class="rg-field"><div class="l">Raça</div><div class="v" id="rg-raca">—</div></div>
+        <div class="rg-field"><div class="l">Tamanho</div><div class="v" id="rg-tamanho">—</div></div>
+        <div class="rg-field"><div class="l">Peso</div><div class="v" id="rg-peso">—</div></div>
+        <div class="rg-field"><div class="l">Nascimento</div><div class="v" id="rg-nasc">—</div></div>
+        <div class="rg-field"><div class="l">Idade</div><div class="v" id="rg-idade">—</div></div>
+      </div>
+
+      <div class="rg-sep" id="rg-detalhes-sep" style="display:none"></div>
+      <div id="rg-detalhes" style="display:none">
+        <div class="rg-vac-title">Tutor e detalhes</div>
+        <div class="rg-detail-list" id="rg-detalhes-lista"></div>
+      </div>
+
+      <div class="rg-sep"></div>
+
+      <div class="rg-vac-title">Vacinas Essenciais</div>
+      <div class="rg-vac-list" id="rg-vac-list"></div>
+
+      <div class="rg-footer">
+        <span class="rg-footer-issue" id="rg-emissao">—</span>
+        <span class="rg-footer-logo">🐾 RG Pet</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-ghost" onclick="window.print()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+        Imprimir
+      </button>
+      <button type="button" class="btn btn-primary" id="btn-salvar-rg" onclick="salvarRG()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Salvar PNG
+      </button>
+      <button type="button" class="btn btn-ghost" id="btn-compartilhar-rg" onclick="compartilharRG()">Compartilhar</button>
+    </div>
+    <p style="text-align:center;font-size:11px;font-weight:500;color:var(--text-3);margin-top:10px">
+      💡 "Imprimir" salva como PDF no celular
+    </p>
+  </section>
+
+  <!-- ════════════════════════════════
+       SCREEN: VACINAS
+       ════════════════════════════════ -->
+  <section class="screen" id="screen-vacinas">
+    <h2 class="pg-title">Vacinas</h2>
+    <div class="pg-sub">Calendário vacinal completo</div>
+
+    <div id="alert-area" aria-live="polite"></div>
+
+    <div class="section-tabs">
+      <button type="button" class="sec-tab active" aria-pressed="true" onclick="switchVacTab('essencial', this)">Essenciais</button>
+      <button type="button" class="sec-tab" aria-pressed="false" onclick="switchVacTab('opcional', this)">Opcionais</button>
+    </div>
+
+    <div id="vac-container"></div>
+  </section>
+
+  <!-- ════════════════════════════════
+       SCREEN: MEUS PETS
+       ════════════════════════════════ -->
+  <section class="screen" id="screen-pet">
+    <h1 class="pg-title">Meus Pets</h1>
+    <div class="pg-sub">Perfil do pet e do tutor</div>
 
     <div class="card">
       <!-- Foto -->
@@ -1090,10 +1229,82 @@ button { -webkit-tap-highlight-color: transparent; }
         </div>
       </div>
 
+      <div class="row2">
+        <div class="fld">
+          <label for="in-sexo">Sexo</label>
+          <select id="in-sexo" onchange="autoSave()">
+            <option value="">Não informado</option>
+            <option value="macho">Macho</option>
+            <option value="femea">Fêmea</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="in-cor">Cor</label>
+          <input type="text" autocomplete="off" maxlength="40" id="in-cor" placeholder="Ex: caramelo" oninput="autoSave()">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="fld">
+          <label for="in-castrado">Castrado</label>
+          <select id="in-castrado" onchange="autoSave()">
+            <option value="">Não informado</option>
+            <option value="sim">Sim</option>
+            <option value="nao">Não</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="in-microchip">Microchip (opcional)</label>
+          <input type="text" autocomplete="off" maxlength="30" id="in-microchip" placeholder="Número do chip" oninput="autoSave()">
+        </div>
+      </div>
+      <label class="partida-check" for="in-nasc-estimado">
+        <input type="checkbox" id="in-nasc-estimado" onchange="autoSave()"> Nascimento estimado pela idade aproximada
+      </label>
+
       <div class="saved-pill" id="saved-pet">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--ok)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
         Salvo
       </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Tutor</span></div>
+      <div class="fld">
+        <label for="in-tutor-nome">Nome do tutor</label>
+        <input type="text" autocomplete="name" maxlength="80" id="in-tutor-nome" placeholder="Seu nome" oninput="autoSave()">
+      </div>
+      <div class="row2">
+        <div class="fld">
+          <label for="in-tutor-telefone">Telefone / WhatsApp</label>
+          <input type="tel" autocomplete="tel" inputmode="tel" maxlength="20" id="in-tutor-telefone" placeholder="(00) 00000-0000" oninput="autoSave()">
+        </div>
+        <div class="fld">
+          <label for="in-tutor-cidade">Cidade</label>
+          <input type="text" autocomplete="address-level2" maxlength="60" id="in-tutor-cidade" placeholder="Sua cidade" oninput="autoSave()">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Saúde de partida</span></div>
+      <p class="backup-note">O que foi informado no cadastro inicial. Datas de vacina aqui atualizam o registro correspondente em Vacinas.</p>
+      <div class="partida-row">
+        <label class="partida-check" for="in-partida-polivalente"><input type="checkbox" id="in-partida-polivalente" onchange="autoSavePartida()"> Polivalente</label>
+        <div class="fld" style="margin:0"><label for="in-partida-polivalente-data">Data aproximada</label><input type="date" id="in-partida-polivalente-data" onchange="autoSavePartida()"></div>
+      </div>
+      <div class="partida-row">
+        <label class="partida-check" for="in-partida-antirrabica"><input type="checkbox" id="in-partida-antirrabica" onchange="autoSavePartida()"> Antirrábica</label>
+        <div class="fld" style="margin:0"><label for="in-partida-antirrabica-data">Data aproximada</label><input type="date" id="in-partida-antirrabica-data" onchange="autoSavePartida()"></div>
+      </div>
+      <div class="partida-row">
+        <label class="partida-check" for="in-partida-vermifugo"><input type="checkbox" id="in-partida-vermifugo" onchange="autoSave()"> Vermífugo</label>
+        <div class="fld" style="margin:0"><label for="in-partida-vermifugo-data">Data aproximada</label><input type="date" id="in-partida-vermifugo-data" onchange="autoSave()"></div>
+      </div>
+      <div class="partida-row">
+        <label class="partida-check" for="in-partida-antipulgas"><input type="checkbox" id="in-partida-antipulgas" onchange="autoSave()"> Antipulgas</label>
+        <div class="fld" style="margin:0"><label for="in-partida-antipulgas-data">Data aproximada</label><input type="date" id="in-partida-antipulgas-data" onchange="autoSave()"></div>
+      </div>
+      <label class="partida-check" for="in-partida-nao-sei"><input type="checkbox" id="in-partida-nao-sei" onchange="autoSave()"> Não sei / não lembro</label>
     </div>
 
     <div class="card">
@@ -1105,93 +1316,7 @@ button { -webkit-tap-highlight-color: transparent; }
       </div>
       <input type="file" id="input-backup" accept="application/json,.json" hidden onchange="importarBackup(event)" aria-label="Selecionar arquivo de backup">
     </div>
-    <p class="version-note">RG do Pet · versão lapidada 1.1.0</p>
-  </section>
-
-  <!-- ════════════════════════════════
-       SCREEN: VACINAS
-       ════════════════════════════════ -->
-  <section class="screen" id="screen-vacinas">
-    <h2 class="pg-title">Vacinas</h2>
-    <div class="pg-sub">Calendário vacinal completo</div>
-
-    <div id="alert-area" aria-live="polite"></div>
-
-    <div class="section-tabs">
-      <button type="button" class="sec-tab active" aria-pressed="true" onclick="switchVacTab('essencial', this)">Essenciais</button>
-      <button type="button" class="sec-tab" aria-pressed="false" onclick="switchVacTab('opcional', this)">Opcionais</button>
-    </div>
-
-    <div id="vac-container"></div>
-  </section>
-
-  <!-- ════════════════════════════════
-       SCREEN: RG
-       ════════════════════════════════ -->
-  <section class="screen" id="screen-rg">
-    <h2 class="pg-title">Carteirinha</h2>
-    <div class="pg-sub">Documento digital do pet</div>
-
-    <div class="rg-card" id="rg-card">
-      <div class="rg-topbar">
-        <span class="rg-brand">🐾 RG Pet</span>
-        <span class="rg-type">Carteirinha Digital</span>
-      </div>
-
-      <div class="rg-main">
-        <div class="rg-photo" id="rg-photo-wrap">
-          <img id="rg-photo-img" alt="Foto do pet">
-          <!-- Paw SVG placeholder -->
-          <svg id="rg-photo-svg" viewBox="0 0 64 64" fill="none">
-            <ellipse cx="32" cy="42" rx="12" ry="10" fill="white"/>
-            <ellipse cx="16" cy="34" rx="5.5" ry="7" fill="white"/>
-            <ellipse cx="48" cy="34" rx="5.5" ry="7" fill="white"/>
-            <ellipse cx="22" cy="24" rx="5" ry="6" fill="white"/>
-            <ellipse cx="42" cy="24" rx="5" ry="6" fill="white"/>
-          </svg>
-        </div>
-        <div class="rg-info">
-          <div class="rg-pet-name" id="rg-nome">—</div>
-          <div class="rg-especie" id="rg-especie">—</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px" id="rg-tags"></div>
-        </div>
-      </div>
-
-      <div class="rg-sep"></div>
-
-      <div class="rg-grid">
-        <div class="rg-field"><div class="l">Raça</div><div class="v" id="rg-raca">—</div></div>
-        <div class="rg-field"><div class="l">Tamanho</div><div class="v" id="rg-tamanho">—</div></div>
-        <div class="rg-field"><div class="l">Peso</div><div class="v" id="rg-peso">—</div></div>
-        <div class="rg-field"><div class="l">Nascimento</div><div class="v" id="rg-nasc">—</div></div>
-        <div class="rg-field"><div class="l">Idade</div><div class="v" id="rg-idade">—</div></div>
-      </div>
-
-      <div class="rg-sep"></div>
-
-      <div class="rg-vac-title">Vacinas Essenciais</div>
-      <div class="rg-vac-list" id="rg-vac-list"></div>
-
-      <div class="rg-footer">
-        <span class="rg-footer-issue" id="rg-emissao">—</span>
-        <span class="rg-footer-logo">🐾 RG Pet</span>
-      </div>
-    </div>
-
-    <div class="btn-row">
-      <button type="button" class="btn btn-ghost" onclick="window.print()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-        Imprimir
-      </button>
-      <button type="button" class="btn btn-primary" id="btn-salvar-rg" onclick="salvarRG()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        Salvar PNG
-      </button>
-      <button type="button" class="btn btn-ghost" id="btn-compartilhar-rg" onclick="compartilharRG()">Compartilhar</button>
-    </div>
-    <p style="text-align:center;font-size:11px;font-weight:500;color:var(--text-3);margin-top:10px">
-      💡 "Imprimir" salva como PDF no celular
-    </p>
+    <p class="version-note">RG do Pet · versão 1.2.0</p>
   </section>
 
   <!-- ════════════════════════════════
@@ -1260,16 +1385,16 @@ button { -webkit-tap-highlight-color: transparent; }
 
 <!-- ═══ BOTTOM NAV ═══ -->
 <nav id="nav" aria-label="Navegação principal">
-  <!-- Pet -->
-  <button type="button" class="nav-item active" aria-label="Meu Pet" aria-current="page" onclick="goScreen('pet',this)">
+  <!-- RG -->
+  <button type="button" class="nav-item active" data-screen="rg" aria-label="RG" aria-current="page" onclick="goScreen('rg',this)">
     <div class="nav-icon">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 11c1.38 0 2.5-1.34 2.5-3S5.88 5 4.5 5 2 6.34 2 8s1.12 3 2.5 3zm15 0c1.38 0 2.5-1.34 2.5-3S20.88 5 19.5 5 17 6.34 17 8s1.12 3 2.5 3zM12 11c1.93 0 3.5-1.57 3.5-3.5S13.93 4 12 4 8.5 5.57 8.5 7.5 10.07 11 12 11zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm-7.5-1C2.99 12 0 12.75 0 14.25V16h4.5v-1.75c0-.71.3-1.37.77-1.92C4.91 12.13 4.71 12 4.5 12zm15 0c-.21 0-.41.13-.77.33.47.55.77 1.21.77 1.92V16H24v-1.75c0-1.5-2.99-2.25-4.5-2.25z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
     </div>
-    <span class="nav-label">Meu Pet</span>
+    <span class="nav-label">RG</span>
   </button>
 
   <!-- Vacinas -->
-  <button type="button" class="nav-item" aria-label="Vacinas" onclick="goScreen('vacinas',this)">
+  <button type="button" class="nav-item" data-screen="vacinas" aria-label="Vacinas" onclick="goScreen('vacinas',this)">
     <div class="nav-icon">
       <div class="nav-dot" id="nav-dot-vac" aria-hidden="true"></div>
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 10h-2v5h2v-5zm4 0h-2v5h2v-5zm8.5 7H4v2h15v-2zm0-7h-2v5h2v-5zm-7.5-9L2 6v2h19V6l-8.5-5z"/></svg>
@@ -1277,16 +1402,16 @@ button { -webkit-tap-highlight-color: transparent; }
     <span class="nav-label">Vacinas</span>
   </button>
 
-  <!-- RG -->
-  <button type="button" class="nav-item" aria-label="RG" onclick="goScreen('rg',this)">
+  <!-- Pet -->
+  <button type="button" class="nav-item" data-screen="pet" aria-label="Meus Pets" onclick="goScreen('pet',this)">
     <div class="nav-icon">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 11c1.38 0 2.5-1.34 2.5-3S5.88 5 4.5 5 2 6.34 2 8s1.12 3 2.5 3zm15 0c1.38 0 2.5-1.34 2.5-3S20.88 5 19.5 5 17 6.34 17 8s1.12 3 2.5 3zM12 11c1.93 0 3.5-1.57 3.5-3.5S13.93 4 12 4 8.5 5.57 8.5 7.5 10.07 11 12 11zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm-7.5-1C2.99 12 0 12.75 0 14.25V16h4.5v-1.75c0-.71.3-1.37.77-1.92C4.91 12.13 4.71 12 4.5 12zm15 0c-.21 0-.41.13-.77.33.47.55.77 1.21.77 1.92V16H24v-1.75c0-1.5-2.99-2.25-4.5-2.25z"/></svg>
     </div>
-    <span class="nav-label">RG</span>
+    <span class="nav-label">Meus Pets</span>
   </button>
 
   <!-- Notas -->
-  <button type="button" class="nav-item" aria-label="Notas" onclick="goScreen('notas',this)">
+  <button type="button" class="nav-item" data-screen="notas" aria-label="Notas" onclick="goScreen('notas',this)">
     <div class="nav-icon">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h12v-2H3v2zm0-5h12v-2H3v2zm0-7v2h12V6H3zm14 9.5c0 2.49 2.01 4.5 4.5 4.5S26 17.99 26 15.5 23.99 11 21.5 11 17 13.01 17 15.5zm5.5-3v3.25l2.6 1.55-.75 1.3-3.35-2.05V12.5h1.5z"/></svg>
     </div>
@@ -1294,13 +1419,135 @@ button { -webkit-tap-highlight-color: transparent; }
   </button>
 
   <!-- Explorar -->
-  <button type="button" class="nav-item" aria-label="Explorar" onclick="goScreen('explorar',this)">
+  <button type="button" class="nav-item" data-screen="explorar" aria-label="Explorar" onclick="goScreen('explorar',this)">
     <div class="nav-icon">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
     </div>
     <span class="nav-label">Explorar</span>
   </button>
 </nav>
+
+
+<!-- ═══ ONBOARDING: PRIMEIRO USO ═══ -->
+<div id="onboarding" role="dialog" aria-modal="true" aria-labelledby="ob-title-0" hidden>
+  <div class="ob-shell">
+    <div class="ob-head">
+      <div class="ob-progress" aria-hidden="true"><div class="ob-progress-bar" id="ob-progress-bar"></div></div>
+      <div class="ob-step-label" id="ob-step-label">Etapa 1 de 5 · Bem-vindo</div>
+    </div>
+    <div class="ob-scroll" id="ob-scroll">
+      <div class="ob-mini" id="ob-mini" hidden>
+        <div class="ob-mini-photo"><img id="ob-mini-foto" alt="Foto do pet"><span id="ob-mini-paw" aria-hidden="true">🐾</span></div>
+        <div>
+          <div class="ob-mini-kicker">RG do Pet · montando ao vivo</div>
+          <div class="ob-mini-name" id="ob-mini-nome">Seu pet</div>
+          <div class="ob-mini-sub" id="ob-mini-sub">Espécie e raça</div>
+          <div class="ob-mini-tutor" id="ob-mini-tutor">Tutor</div>
+        </div>
+      </div>
+
+      <section class="ob-step active" data-ob-step="0">
+        <h1 class="ob-title" id="ob-title-0" tabindex="-1">Bem-vindo ao RG do Pet</h1>
+        <p class="ob-text"><strong>Seu pet com identidade, vacinas em dia e tudo num lugar só.</strong></p>
+        <div class="rg-card ob-example" aria-label="Exemplo de RG de pet">
+          <div class="rg-topbar"><span class="rg-brand">🐾 RG Pet</span><span class="rg-type">Exemplo</span></div>
+          <div class="rg-main">
+            <div class="rg-photo"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="42" rx="12" ry="10" fill="white"/><ellipse cx="16" cy="34" rx="5.5" ry="7" fill="white"/><ellipse cx="48" cy="34" rx="5.5" ry="7" fill="white"/><ellipse cx="22" cy="24" rx="5" ry="6" fill="white"/><ellipse cx="42" cy="24" rx="5" ry="6" fill="white"/></svg></div>
+            <div class="rg-info"><div class="rg-pet-name">Mel</div><div class="rg-especie">🐕 Cão · SRD</div></div>
+          </div>
+          <div class="rg-detail-list">
+            <div class="rg-detail-row"><span class="l">Tutor</span><span class="v">Ana · São Paulo</span></div>
+            <div class="rg-detail-row"><span class="l">Vacinas</span><span class="v">Em dia ✅</span></div>
+          </div>
+        </div>
+        <div class="ob-promises">
+          <div class="ob-promise"><span aria-hidden="true">🪪</span><div><strong>Identidade digital compartilhável</strong><small>Foto, dados do pet e contato do tutor num RG bonito.</small></div></div>
+          <div class="ob-promise"><span aria-hidden="true">💉</span><div><strong>Vacinas organizadas</strong><small>Veja o que já tomou e o que vem a seguir.</small></div></div>
+          <div class="ob-promise"><span aria-hidden="true">📍</span><div><strong>Serviços perto de você</strong><small>Clínicas, pet shops, banho e tosa e mais.</small></div></div>
+        </div>
+        <button type="button" class="ob-link" onclick="document.getElementById('input-backup').click()">Já tenho backup</button>
+      </section>
+
+      <section class="ob-step" data-ob-step="1">
+        <h2 class="ob-title" id="ob-title-1" tabindex="-1">Quem é você?</h2>
+        <p class="ob-text">Esses dados entram no RG como contato do tutor. Pode pular e completar depois em Meus Pets.</p>
+        <div class="fld"><label for="ob-tutor-nome">Nome do tutor</label><input type="text" autocomplete="name" maxlength="80" id="ob-tutor-nome" placeholder="Seu nome" oninput="obSalvar()"></div>
+        <div class="fld"><label for="ob-tutor-telefone">Telefone / WhatsApp (opcional)</label><input type="tel" autocomplete="tel" inputmode="tel" maxlength="20" id="ob-tutor-telefone" placeholder="(00) 00000-0000" oninput="obSalvar()"></div>
+        <div class="fld"><label for="ob-tutor-cidade">Cidade</label><input type="text" autocomplete="address-level2" maxlength="60" id="ob-tutor-cidade" placeholder="Sua cidade" oninput="obSalvar()"></div>
+      </section>
+
+      <section class="ob-step" data-ob-step="2">
+        <h2 class="ob-title" id="ob-title-2" tabindex="-1">Quem é o pet?</h2>
+        <p class="ob-text">Só o nome é obrigatório. O resto pode completar depois.</p>
+        <button type="button" class="btn btn-ghost ob-photo-btn" onclick="obEscolherFoto()">📷 Adicionar foto do pet</button>
+        <div class="fld"><label for="ob-nome">Nome do pet *</label><input type="text" autocomplete="off" maxlength="60" id="ob-nome" placeholder="Ex: Rex, Mel, Bolinha…" oninput="obSalvar()"></div>
+        <div class="fld">
+          <label id="ob-label-especie">Espécie</label>
+          <div class="chips" role="group" aria-labelledby="ob-label-especie">
+            <button type="button" class="chip sel" data-ob-especie="cao" aria-pressed="true" onclick="obPickEspecie(this)">🐕 Cão</button>
+            <button type="button" class="chip" data-ob-especie="gato" aria-pressed="false" onclick="obPickEspecie(this)">🐱 Gato</button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="ob-raca">Raça</label><input type="text" autocomplete="off" maxlength="60" id="ob-raca" placeholder="Ex: Labrador" oninput="obSalvar()"></div>
+          <div class="fld"><label for="ob-sexo">Sexo</label><select id="ob-sexo" onchange="obSalvar()"><option value="">Não informado</option><option value="macho">Macho</option><option value="femea">Fêmea</option></select></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="ob-nasc">Nascimento</label><input type="date" id="ob-nasc" onchange="obSalvar()"></div>
+          <div class="fld"><label for="ob-idade-aprox">Ou idade aproximada (anos)</label><input type="number" id="ob-idade-aprox" min="0" max="40" step="0.5" inputmode="decimal" placeholder="Ex: 2,5" oninput="obSalvar()"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="ob-peso">Peso (kg)</label><input type="number" id="ob-peso" min="0" max="200" step="0.1" inputmode="decimal" placeholder="8,5" oninput="obSalvar()"></div>
+          <div class="fld"><label for="ob-cor">Cor</label><input type="text" autocomplete="off" maxlength="40" id="ob-cor" placeholder="Ex: caramelo" oninput="obSalvar()"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="ob-castrado">Castrado</label><select id="ob-castrado" onchange="obSalvar()"><option value="">Não informado</option><option value="sim">Sim</option><option value="nao">Não</option></select></div>
+          <div class="fld"><label for="ob-microchip">Microchip (opcional)</label><input type="text" autocomplete="off" maxlength="30" id="ob-microchip" placeholder="Número do chip" oninput="obSalvar()"></div>
+        </div>
+      </section>
+
+      <section class="ob-step" data-ob-step="3">
+        <h2 class="ob-title" id="ob-title-3" tabindex="-1">Saúde de partida</h2>
+        <p class="ob-text">O que você lembra que ele já tomou? Marque e, se souber, informe a data aproximada. Sem data, fica só anotado no cadastro.</p>
+        <div class="ob-health">
+          <div class="ob-health-item" id="ob-item-polivalente">
+            <button type="button" class="chip ob-health-chip" id="ob-chip-polivalente" aria-pressed="false" onclick="obToggleSaude('polivalente')">💉 Polivalente</button>
+            <div class="fld ob-health-date"><label for="ob-data-polivalente">Data aproximada</label><input type="date" id="ob-data-polivalente" onchange="obSalvar()"></div>
+          </div>
+          <div class="ob-health-item" id="ob-item-antirrabica">
+            <button type="button" class="chip ob-health-chip" id="ob-chip-antirrabica" aria-pressed="false" onclick="obToggleSaude('antirrabica')">🛡️ Antirrábica</button>
+            <div class="fld ob-health-date"><label for="ob-data-antirrabica">Data aproximada</label><input type="date" id="ob-data-antirrabica" onchange="obSalvar()"></div>
+          </div>
+          <div class="ob-health-item" id="ob-item-vermifugo">
+            <button type="button" class="chip ob-health-chip" id="ob-chip-vermifugo" aria-pressed="false" onclick="obToggleSaude('vermifugo')">🪱 Vermífugo</button>
+            <div class="fld ob-health-date"><label for="ob-data-vermifugo">Data aproximada</label><input type="date" id="ob-data-vermifugo" onchange="obSalvar()"></div>
+          </div>
+          <div class="ob-health-item" id="ob-item-antipulgas">
+            <button type="button" class="chip ob-health-chip" id="ob-chip-antipulgas" aria-pressed="false" onclick="obToggleSaude('antipulgas')">✨ Antipulgas</button>
+            <div class="fld ob-health-date"><label for="ob-data-antipulgas">Data aproximada</label><input type="date" id="ob-data-antipulgas" onchange="obSalvar()"></div>
+          </div>
+          <div class="ob-health-item" id="ob-item-nao-sei">
+            <button type="button" class="chip ob-health-chip" id="ob-chip-nao-sei" aria-pressed="false" onclick="obToggleSaude('naoSei')">🤷 Não sei / não lembro</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ob-step" data-ob-step="4">
+        <h2 class="ob-title" id="ob-title-4" tabindex="-1">RG pronto! 🎉</h2>
+        <p class="ob-text" id="ob-final-text">A identidade do seu pet foi emitida. Você pode editar tudo depois em Meus Pets.</p>
+        <div class="ob-final-actions">
+          <button type="button" class="btn btn-ghost" onclick="obCompartilhar()">Compartilhar RG</button>
+          <button type="button" class="btn btn-ghost" onclick="obEntrar('vacinas')">Ver minhas vacinas</button>
+        </div>
+      </section>
+    </div>
+    <div class="ob-footer">
+      <button type="button" class="btn btn-ghost" id="btn-ob-voltar" onclick="obVoltar()">Voltar</button>
+      <button type="button" class="btn btn-ghost" id="btn-ob-pular" onclick="obPular()">Pular</button>
+      <button type="button" class="btn btn-primary" id="btn-ob-continuar" onclick="obContinuar()">Criar o RG do meu pet</button>
+    </div>
+  </div>
+</div>
 
 <!-- ═══ MODAL: REGISTRAR DOSE ═══ -->
 <div class="modal-bg" id="modal-dose" role="dialog" aria-modal="true" aria-labelledby="modal-dose-title" onclick="closeModal(event)">
@@ -1399,10 +1646,21 @@ const CATALOGO = [
 /* ──────────────────────────────────────────
    ESTADO
    ────────────────────────────────────────── */
-let pet = {
-  id: 1, nome: '', especie: 'cao', raca: '', tamanho: 'm',
-  pesoKg: '', dataNascimento: '', foto: '', anotacoes: ''
-};
+function petPadrao() {
+  return {
+    id: 1, nome: '', especie: 'cao', raca: '', tamanho: 'm',
+    pesoKg: '', dataNascimento: '', nascimentoEstimado: false, foto: '', anotacoes: '',
+    tutorNome: '', tutorTelefone: '', tutorCidade: '',
+    sexo: '', cor: '', castrado: '', microchip: '', rgNumero: '',
+    partidaPolivalente: false, partidaPolivalenteData: '',
+    partidaAntirrabica: false, partidaAntirrabicaData: '',
+    partidaVermifugo: false, partidaVermifugoData: '',
+    partidaAntipulgas: false, partidaAntipulgasData: '',
+    partidaNaoSei: false,
+    onboardingIniciado: false, onboardingConcluido: false, onboardingEtapa: 0
+  };
+}
+let pet = petPadrao();
 let vacApp = [];
 let db = null;
 let vacTab = 'essencial';
@@ -1438,6 +1696,7 @@ const dbReplaceVacinas = (lista) => new Promise((r,e) => {
   lista.forEach(v => store.put(v));
   t.oncomplete=()=>r(); t.onerror=()=>e(t.error); t.onabort=()=>e(t.error);
 });
+const dbDelete = (store, key)  => new Promise((r,e) => { const t=db.transaction(store,'readwrite'); t.objectStore(store).delete(key); t.oncomplete=()=>r(); t.onerror=()=>e(t.error); t.onabort=()=>e(t.error); });
 const uuid     = () => crypto.randomUUID?.() || Math.random().toString(36).slice(2)+Date.now().toString(36);
 
 /* ──────────────────────────────────────────
@@ -1447,6 +1706,7 @@ function goScreen(name, btn) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
   document.getElementById('screen-' + name).classList.add('active');
+  if (!btn) btn = document.querySelector('.nav-item[data-screen="' + name + '"]');
   if (btn) { btn.classList.add('active'); btn.setAttribute('aria-current','page'); }
   document.getElementById('main').scrollTop = 0;
   if (name === 'vacinas') renderVacinas();
@@ -1485,6 +1745,7 @@ async function handleFoto(e) {
   try {
     pet.foto = await comprimirFoto(f);
     applyFotoUI();
+    atualizarMiniRG();
     autoSave();
   } catch(err) {
     toast('Não foi possível carregar essa foto.');
@@ -1532,7 +1793,10 @@ function pickChip(el, field) {
   el.closest('.chips').querySelectorAll('.chip').forEach(c => { c.classList.remove('sel'); c.setAttribute('aria-pressed','false'); });
   el.classList.add('sel');
   el.setAttribute('aria-pressed','true');
-  if (field === 'especie') { pet.especie = el.dataset.val; autoSave(); }
+  if (field === 'especie') {
+    pet.especie = el.dataset.val; atualizarRotuloPolivalente(); atualizarMiniRG();
+    if (pet.partidaPolivalente || pet.partidaAntirrabica) autoSavePartida(); else autoSave();
+  }
 }
 
 /* ──────────────────────────────────────────
@@ -1552,6 +1816,23 @@ function lerFormularioPet() {
   const peso = parseFloat(String(document.getElementById('in-peso').value).replace(',','.'));
   pet.pesoKg         = Number.isFinite(peso) && peso > 0 && peso <= 200 ? peso : '';
   pet.dataNascimento = document.getElementById('in-nasc').value;
+  pet.nascimentoEstimado = document.getElementById('in-nasc-estimado').checked;
+  pet.sexo           = document.getElementById('in-sexo').value;
+  pet.cor            = document.getElementById('in-cor').value.trim().slice(0,40);
+  pet.castrado       = document.getElementById('in-castrado').value;
+  pet.microchip      = document.getElementById('in-microchip').value.trim().slice(0,30);
+  pet.tutorNome      = document.getElementById('in-tutor-nome').value.trim().slice(0,80);
+  pet.tutorTelefone  = document.getElementById('in-tutor-telefone').value.trim().slice(0,20);
+  pet.tutorCidade    = document.getElementById('in-tutor-cidade').value.trim().slice(0,60);
+  pet.partidaPolivalente     = document.getElementById('in-partida-polivalente').checked;
+  pet.partidaPolivalenteData = document.getElementById('in-partida-polivalente-data').value;
+  pet.partidaAntirrabica     = document.getElementById('in-partida-antirrabica').checked;
+  pet.partidaAntirrabicaData = document.getElementById('in-partida-antirrabica-data').value;
+  pet.partidaVermifugo       = document.getElementById('in-partida-vermifugo').checked;
+  pet.partidaVermifugoData   = document.getElementById('in-partida-vermifugo-data').value;
+  pet.partidaAntipulgas      = document.getElementById('in-partida-antipulgas').checked;
+  pet.partidaAntipulgasData  = document.getElementById('in-partida-antipulgas-data').value;
+  pet.partidaNaoSei          = document.getElementById('in-partida-nao-sei').checked;
   pet.anotacoes      = document.getElementById('ta-notas').value;
 }
 
@@ -1597,24 +1878,55 @@ async function doNotasSave() { return persistPet('saved-notas'); }
 /* ──────────────────────────────────────────
    LOAD PET
    ────────────────────────────────────────── */
+function preencherFormularioPet() {
+  document.getElementById('in-nome').value  = pet.nome    || '';
+  document.getElementById('in-raca').value  = pet.raca    || '';
+  document.getElementById('in-peso').value  = pet.pesoKg  || '';
+  document.getElementById('in-nasc').value  = pet.dataNascimento || '';
+  document.getElementById('in-nasc-estimado').checked = !!pet.nascimentoEstimado;
+  document.getElementById('in-tamanho').value = pet.tamanho || 'm';
+  document.getElementById('in-sexo').value = pet.sexo || '';
+  document.getElementById('in-cor').value = pet.cor || '';
+  document.getElementById('in-castrado').value = pet.castrado || '';
+  document.getElementById('in-microchip').value = pet.microchip || '';
+  document.getElementById('in-tutor-nome').value = pet.tutorNome || '';
+  document.getElementById('in-tutor-telefone').value = pet.tutorTelefone || '';
+  document.getElementById('in-tutor-cidade').value = pet.tutorCidade || '';
+  document.getElementById('in-partida-polivalente').checked = !!pet.partidaPolivalente;
+  document.getElementById('in-partida-polivalente-data').value = pet.partidaPolivalenteData || '';
+  document.getElementById('in-partida-antirrabica').checked = !!pet.partidaAntirrabica;
+  document.getElementById('in-partida-antirrabica-data').value = pet.partidaAntirrabicaData || '';
+  document.getElementById('in-partida-vermifugo').checked = !!pet.partidaVermifugo;
+  document.getElementById('in-partida-vermifugo-data').value = pet.partidaVermifugoData || '';
+  document.getElementById('in-partida-antipulgas').checked = !!pet.partidaAntipulgas;
+  document.getElementById('in-partida-antipulgas-data').value = pet.partidaAntipulgasData || '';
+  document.getElementById('in-partida-nao-sei').checked = !!pet.partidaNaoSei;
+  document.getElementById('ta-notas').value = pet.anotacoes || '';
+  document.querySelectorAll('#screen-pet .chips .chip').forEach(c =>
+    { const sel = c.dataset.val === pet.especie; c.classList.toggle('sel', sel); c.setAttribute('aria-pressed', sel ? 'true' : 'false'); }
+  );
+  applyFotoUI();
+  updateHeaderChip();
+}
+
+function normalizarPet(salvo) {
+  const p = { ...petPadrao(), ...(salvo || {}), id: 1 };
+  if (!['cao','gato'].includes(p.especie)) p.especie = 'cao';
+  if (!TAM[p.tamanho]) p.tamanho = 'm';
+  if (!['','macho','femea'].includes(p.sexo)) p.sexo = '';
+  if (!['','sim','nao'].includes(p.castrado)) p.castrado = '';
+  ['nascimentoEstimado','partidaPolivalente','partidaAntirrabica','partidaVermifugo','partidaAntipulgas','partidaNaoSei','onboardingIniciado','onboardingConcluido']
+    .forEach(k => { p[k] = p[k] === true; });
+  ['dataNascimento','partidaPolivalenteData','partidaAntirrabicaData','partidaVermifugoData','partidaAntipulgasData']
+    .forEach(k => { p[k] = parseLocalDate(p[k]) ? String(p[k]).slice(0,10) : ''; });
+  p.onboardingEtapa = Number.isInteger(p.onboardingEtapa) ? Math.min(4, Math.max(0, p.onboardingEtapa)) : 0;
+  return p;
+}
+
 async function loadPet() {
   const saved = await dbGet('pet', 1);
-  if (saved) {
-    pet = { id:1, nome:'', especie:'cao', raca:'', tamanho:'m', pesoKg:'', dataNascimento:'', foto:'', anotacoes:'', ...saved, id:1 };
-    if (!['cao','gato'].includes(pet.especie)) pet.especie = 'cao';
-    if (!TAM[pet.tamanho]) pet.tamanho = 'm';
-    document.getElementById('in-nome').value  = pet.nome    || '';
-    document.getElementById('in-raca').value  = pet.raca    || '';
-    document.getElementById('in-peso').value  = pet.pesoKg  || '';
-    document.getElementById('in-nasc').value  = pet.dataNascimento || '';
-    document.getElementById('in-tamanho').value = pet.tamanho || 'm';
-    document.getElementById('ta-notas').value = pet.anotacoes || '';
-    document.querySelectorAll('#screen-pet .chips .chip').forEach(c =>
-      { const sel = c.dataset.val === pet.especie; c.classList.toggle('sel', sel); c.setAttribute('aria-pressed', sel ? 'true' : 'false'); }
-    );
-    applyFotoUI();
-    updateHeaderChip();
-  }
+  pet = normalizarPet(saved);
+  preencherFormularioPet();
 }
 
 /* ──────────────────────────────────────────
@@ -1836,9 +2148,27 @@ async function renderRG() {
   document.getElementById('rg-raca').textContent    = pet.raca            || '—';
   document.getElementById('rg-tamanho').textContent = TAM[pet.tamanho]   || '—';
   document.getElementById('rg-peso').textContent    = pet.pesoKg ? pet.pesoKg + ' kg' : '—';
-  document.getElementById('rg-nasc').textContent    = fmtDate(pet.dataNascimento);
+  document.getElementById('rg-nasc').textContent    = fmtDate(pet.dataNascimento) + (pet.dataNascimento && pet.nascimentoEstimado ? ' (estimado)' : '');
   document.getElementById('rg-idade').textContent   = calcAge(pet.dataNascimento);
-  document.getElementById('rg-emissao').textContent = 'Emitido em ' + new Date().toLocaleDateString('pt-BR');
+  document.getElementById('rg-emissao').textContent = 'Emitido em ' + new Date().toLocaleDateString('pt-BR') + (pet.rgNumero ? ' · Nº ' + pet.rgNumero : '');
+  const detalhes = [];
+  if (pet.sexo) detalhes.push(['Sexo', pet.sexo === 'macho' ? 'Macho' : 'Fêmea']);
+  if (pet.cor) detalhes.push(['Cor', pet.cor]);
+  if (pet.castrado) detalhes.push(['Castrado', pet.castrado === 'sim' ? 'Sim' : 'Não']);
+  if (pet.microchip) detalhes.push(['Microchip', pet.microchip]);
+  if (pet.tutorNome) detalhes.push(['Tutor', pet.tutorNome]);
+  if (pet.tutorTelefone) detalhes.push(['Contato', pet.tutorTelefone]);
+  if (pet.tutorCidade) detalhes.push(['Cidade', pet.tutorCidade]);
+  const detWrap = document.getElementById('rg-detalhes');
+  const detSep = document.getElementById('rg-detalhes-sep');
+  detWrap.style.display = detalhes.length ? 'block' : 'none';
+  detSep.style.display = detalhes.length ? 'block' : 'none';
+  document.getElementById('rg-detalhes-lista').innerHTML = detalhes.map(([l,v]) => {
+    const row = document.createElement('div'); row.className = 'rg-detail-row';
+    const lab = document.createElement('span'); lab.className = 'l'; lab.textContent = l;
+    const val = document.createElement('span'); val.className = 'v'; val.textContent = v;
+    row.append(lab, val); return row.outerHTML;
+  }).join('');
 
   // Foto no RG
   const img = document.getElementById('rg-photo-img');
@@ -1954,7 +2284,28 @@ function validarBackup(dados) {
     pesoKg: Number.isFinite(Number(p.pesoKg)) && Number(p.pesoKg) > 0 && Number(p.pesoKg) <= 200 ? Number(p.pesoKg) : '',
     dataNascimento: parseLocalDate(p.dataNascimento) ? String(p.dataNascimento).slice(0,10) : '',
     foto: typeof p.foto === 'string' && p.foto.startsWith('data:image/') && p.foto.length <= 3000000 ? p.foto : '',
-    anotacoes: texto(p.anotacoes, 20000)
+    anotacoes: texto(p.anotacoes, 20000),
+    nascimentoEstimado: p.nascimentoEstimado === true,
+    tutorNome: texto(p.tutorNome, 80),
+    tutorTelefone: texto(p.tutorTelefone, 20),
+    tutorCidade: texto(p.tutorCidade, 60),
+    sexo: ['macho','femea'].includes(p.sexo) ? p.sexo : '',
+    cor: texto(p.cor, 40),
+    castrado: ['sim','nao'].includes(p.castrado) ? p.castrado : '',
+    microchip: texto(p.microchip, 30),
+    rgNumero: texto(p.rgNumero, 30),
+    partidaPolivalente: p.partidaPolivalente === true,
+    partidaPolivalenteData: parseLocalDate(p.partidaPolivalenteData) ? String(p.partidaPolivalenteData).slice(0,10) : '',
+    partidaAntirrabica: p.partidaAntirrabica === true,
+    partidaAntirrabicaData: parseLocalDate(p.partidaAntirrabicaData) ? String(p.partidaAntirrabicaData).slice(0,10) : '',
+    partidaVermifugo: p.partidaVermifugo === true,
+    partidaVermifugoData: parseLocalDate(p.partidaVermifugoData) ? String(p.partidaVermifugoData).slice(0,10) : '',
+    partidaAntipulgas: p.partidaAntipulgas === true,
+    partidaAntipulgasData: parseLocalDate(p.partidaAntipulgasData) ? String(p.partidaAntipulgasData).slice(0,10) : '',
+    partidaNaoSei: p.partidaNaoSei === true,
+    onboardingIniciado: p.onboardingIniciado === true,
+    onboardingConcluido: p.onboardingConcluido === true,
+    onboardingEtapa: Number.isInteger(p.onboardingEtapa) ? Math.min(4, Math.max(0, p.onboardingEtapa)) : 0
   };
   if (!Array.isArray(dados.vacinas) || dados.vacinas.length > 1000) throw new Error('Backup com vacinas inválidas.');
   const idsValidos = new Set(CATALOGO.map(v => v.id));
@@ -1994,12 +2345,15 @@ async function importarBackup(e) {
     const dados = validarBackup(JSON.parse(await f.text()));
     const nome = dados.pet.nome || 'pet sem nome';
     if (!confirm('Importar o backup de "' + nome + '"? Isso substitui o cadastro e as vacinas salvos neste aparelho.')) return;
+    if (dados.pet.nome) { dados.pet.onboardingIniciado = true; dados.pet.onboardingConcluido = true; }
     await dbReplaceVacinas(dados.vacinas);
     await dbPut('pet', dados.pet);
     pet = dados.pet;
     vacApp = dados.vacinas;
     await loadPet();
     atualizarAlertaVacinas();
+    fecharOnboarding();
+    goScreen('rg');
     toast('Backup importado! 🐾');
   } catch(err) {
     toast(err && err.message ? err.message : 'Não foi possível importar o backup.');
@@ -2091,6 +2445,327 @@ if ('serviceWorker' in navigator && !(window.Capacitor && window.Capacitor.isNat
   });
 }
 
+
+/* ──────────────────────────────────────────
+   ONBOARDING — PRIMEIRO USO (v1.2 etapa 1)
+   Só aparece para quem ainda não concluiu e não tem
+   cadastro antigo com nome. Quem já usa nunca vê.
+   ────────────────────────────────────────── */
+let obEtapa = 0;
+const OB_ROTULOS = ['Bem-vindo','Quem é você','Quem é o pet','Saúde de partida','RG pronto'];
+const OB_OBS_PARTIDA = 'Informado no cadastro inicial';
+
+function deveMostrarOnboarding(p) {
+  if (!p || p.onboardingConcluido) return false;
+  return !String(p.nome || '').trim() || p.onboardingIniciado === true;
+}
+
+function gerarNumeroRG() {
+  if (!pet.rgNumero) pet.rgNumero = 'RGP-' + Math.random().toString(36).slice(2,8).toUpperCase();
+  return pet.rgNumero;
+}
+
+function atualizarRotuloPolivalente() {
+  const chip = document.getElementById('ob-chip-polivalente');
+  if (chip) chip.textContent = pet.especie === 'gato' ? '💉 V3/V4/V5 polivalente' : '💉 V8/V10 polivalente';
+}
+
+function atualizarMiniRG() {
+  const nome = document.getElementById('ob-mini-nome');
+  if (!nome) return;
+  nome.textContent = pet.nome || 'Seu pet';
+  const especie = pet.especie === 'gato' ? '🐱 Gato' : '🐕 Cão';
+  document.getElementById('ob-mini-sub').textContent = especie + (pet.raca ? ' · ' + pet.raca : '') + (pet.cor ? ' · ' + pet.cor : '');
+  document.getElementById('ob-mini-tutor').textContent =
+    [pet.tutorNome, pet.tutorCidade].filter(Boolean).join(' · ') || 'Tutor';
+  const img = document.getElementById('ob-mini-foto');
+  const paw = document.getElementById('ob-mini-paw');
+  if (pet.foto) { img.src = pet.foto; img.style.display = 'block'; paw.style.display = 'none'; }
+  else { img.removeAttribute('src'); img.style.display = 'none'; paw.style.display = 'block'; }
+  atualizarRotuloPolivalente();
+}
+
+function preencherOnboarding() {
+  document.getElementById('ob-tutor-nome').value = pet.tutorNome || '';
+  document.getElementById('ob-tutor-telefone').value = pet.tutorTelefone || '';
+  document.getElementById('ob-tutor-cidade').value = pet.tutorCidade || '';
+  document.getElementById('ob-nome').value = pet.nome || '';
+  document.getElementById('ob-raca').value = pet.raca || '';
+  document.getElementById('ob-sexo').value = pet.sexo || '';
+  document.getElementById('ob-peso').value = pet.pesoKg || '';
+  document.getElementById('ob-cor').value = pet.cor || '';
+  document.getElementById('ob-castrado').value = pet.castrado || '';
+  document.getElementById('ob-microchip').value = pet.microchip || '';
+  document.getElementById('ob-nasc').value = pet.nascimentoEstimado ? '' : (pet.dataNascimento || '');
+  const nasc = parseLocalDate(pet.dataNascimento);
+  document.getElementById('ob-idade-aprox').value =
+    pet.nascimentoEstimado && nasc ? Math.max(0, Math.round(((hojeLocal() - nasc) / (365.25 * 86400000)) * 2) / 2) : '';
+  document.querySelectorAll('[data-ob-especie]').forEach(c => {
+    const sel = c.dataset.obEspecie === pet.especie;
+    c.classList.toggle('sel', sel); c.setAttribute('aria-pressed', sel ? 'true' : 'false');
+  });
+  document.getElementById('ob-data-polivalente').value = pet.partidaPolivalenteData || '';
+  document.getElementById('ob-data-antirrabica').value = pet.partidaAntirrabicaData || '';
+  document.getElementById('ob-data-vermifugo').value = pet.partidaVermifugoData || '';
+  document.getElementById('ob-data-antipulgas').value = pet.partidaAntipulgasData || '';
+  atualizarSaudeUI();
+  atualizarMiniRG();
+}
+
+function atualizarSaudeUI() {
+  const mapa = [
+    ['polivalente', pet.partidaPolivalente], ['antirrabica', pet.partidaAntirrabica],
+    ['vermifugo', pet.partidaVermifugo], ['antipulgas', pet.partidaAntipulgas],
+    ['nao-sei', pet.partidaNaoSei]
+  ];
+  mapa.forEach(([chave, marcado]) => {
+    document.getElementById('ob-item-' + chave).classList.toggle('sel', !!marcado);
+    document.getElementById('ob-chip-' + chave).classList.toggle('sel', !!marcado);
+    document.getElementById('ob-chip-' + chave).setAttribute('aria-pressed', marcado ? 'true' : 'false');
+  });
+  atualizarRotuloPolivalente();
+}
+
+/* Copia o onboarding para o pet e para o formulário principal,
+   para o auto-save existente nunca apagar o que foi respondido. */
+function sincronizarOnboarding() {
+  pet.tutorNome = document.getElementById('ob-tutor-nome').value.trim().slice(0,80);
+  pet.tutorTelefone = document.getElementById('ob-tutor-telefone').value.trim().slice(0,20);
+  pet.tutorCidade = document.getElementById('ob-tutor-cidade').value.trim().slice(0,60);
+  pet.nome = document.getElementById('ob-nome').value.trim().slice(0,60);
+  pet.raca = document.getElementById('ob-raca').value.trim().slice(0,60);
+  pet.sexo = document.getElementById('ob-sexo').value;
+  pet.cor = document.getElementById('ob-cor').value.trim().slice(0,40);
+  pet.castrado = document.getElementById('ob-castrado').value;
+  pet.microchip = document.getElementById('ob-microchip').value.trim().slice(0,30);
+  const peso = parseFloat(String(document.getElementById('ob-peso').value).replace(',','.'));
+  pet.pesoKg = Number.isFinite(peso) && peso > 0 && peso <= 200 ? peso : '';
+  const nasc = document.getElementById('ob-nasc').value;
+  const idade = parseFloat(String(document.getElementById('ob-idade-aprox').value).replace(',','.'));
+  if (nasc) {
+    pet.dataNascimento = nasc;
+    pet.nascimentoEstimado = false;
+  } else if (Number.isFinite(idade) && idade >= 0 && idade <= 40) {
+    const estimado = new Date(hojeLocal().getTime() - Math.round(idade * 365.25) * 86400000);
+    pet.dataNascimento = estimado.getFullYear() + '-' + String(estimado.getMonth()+1).padStart(2,'0') + '-' + String(estimado.getDate()).padStart(2,'0');
+    pet.nascimentoEstimado = true;
+  } else {
+    pet.dataNascimento = '';
+    pet.nascimentoEstimado = false;
+  }
+  pet.partidaPolivalenteData = document.getElementById('ob-data-polivalente').value;
+  pet.partidaAntirrabicaData = document.getElementById('ob-data-antirrabica').value;
+  pet.partidaVermifugoData = document.getElementById('ob-data-vermifugo').value;
+  pet.partidaAntipulgasData = document.getElementById('ob-data-antipulgas').value;
+  pet.onboardingIniciado = true;
+  pet.onboardingEtapa = obEtapa;
+  preencherFormularioPet();
+  atualizarMiniRG();
+}
+
+let obSaveTimer = null;
+function obSalvar() {
+  sincronizarOnboarding();
+  clearTimeout(obSaveTimer);
+  obSaveTimer = setTimeout(() => persistPet(null), 500);
+}
+
+function mostrarEtapaOnboarding(n) {
+  obEtapa = Math.min(4, Math.max(0, n));
+  pet.onboardingEtapa = obEtapa;
+  document.querySelectorAll('[data-ob-step]').forEach(sec =>
+    sec.classList.toggle('active', Number(sec.dataset.obStep) === obEtapa));
+  document.getElementById('ob-progress-bar').style.width = ((obEtapa + 1) * 20) + '%';
+  document.getElementById('ob-step-label').textContent =
+    'Etapa ' + (obEtapa + 1) + ' de 5 · ' + OB_ROTULOS[obEtapa];
+  document.getElementById('onboarding').setAttribute('aria-labelledby', 'ob-title-' + obEtapa);
+  document.getElementById('ob-mini').hidden = obEtapa === 0;
+  const voltar = document.getElementById('btn-ob-voltar');
+  const pular = document.getElementById('btn-ob-pular');
+  const continuar = document.getElementById('btn-ob-continuar');
+  voltar.disabled = obEtapa === 0;
+  pular.style.display = (obEtapa === 1 || obEtapa === 3) ? '' : 'none';
+  continuar.textContent = obEtapa === 0 ? 'Criar o RG do meu pet'
+    : obEtapa === 4 ? 'Entrar no app' : 'Continuar';
+  if (obEtapa === 4) {
+    gerarNumeroRG();
+    document.getElementById('ob-final-text').textContent =
+      'A identidade de ' + (pet.nome || 'seu pet') + ' foi emitida · Nº ' + pet.rgNumero +
+      '. Você pode editar tudo depois em Meus Pets.';
+    atualizarMiniRG();
+  }
+  document.getElementById('ob-scroll').scrollTop = 0;
+  const titulo = document.getElementById('ob-title-' + obEtapa);
+  if (titulo) titulo.focus({ preventScroll: true });
+}
+
+function abrirOnboarding(etapa) {
+  preencherOnboarding();
+  const el = document.getElementById('onboarding');
+  el.hidden = false;
+  el.classList.add('open');
+  mostrarEtapaOnboarding(etapa || 0);
+}
+
+function fecharOnboarding() {
+  const el = document.getElementById('onboarding');
+  el.classList.remove('open');
+  el.hidden = true;
+}
+
+function obEscolherFoto() {
+  sincronizarOnboarding();
+  document.getElementById('input-foto').click();
+}
+
+function obPickEspecie(el) {
+  pet.especie = el.dataset.obEspecie;
+  document.querySelectorAll('[data-ob-especie]').forEach(c => {
+    const sel = c === el;
+    c.classList.toggle('sel', sel); c.setAttribute('aria-pressed', sel ? 'true' : 'false');
+  });
+  obSalvar();
+}
+
+function obToggleSaude(chave) {
+  if (chave === 'naoSei') {
+    pet.partidaNaoSei = !pet.partidaNaoSei;
+    if (pet.partidaNaoSei) {
+      pet.partidaPolivalente = pet.partidaAntirrabica = pet.partidaVermifugo = pet.partidaAntipulgas = false;
+    }
+  } else {
+    const campo = { polivalente:'partidaPolivalente', antirrabica:'partidaAntirrabica',
+      vermifugo:'partidaVermifugo', antipulgas:'partidaAntipulgas' }[chave];
+    pet[campo] = !pet[campo];
+    if (pet[campo]) pet.partidaNaoSei = false;
+  }
+  atualizarSaudeUI();
+  obSalvar();
+}
+
+/* Chips de vacina com data viram registro real em vac_app.
+   Idempotente: voltar e mudar a data atualiza o mesmo registro;
+   desmarcar remove só o registro criado no cadastro inicial. */
+async function sincronizarVacinasPartida() {
+  const itens = [
+    { marcada: pet.partidaPolivalente, data: pet.partidaPolivalenteData,
+      vacinaId: pet.especie === 'gato' ? 'v3felina' : 'v10', rotulo: 'polivalente' },
+    { marcada: pet.partidaAntirrabica, data: pet.partidaAntirrabicaData,
+      vacinaId: pet.especie === 'gato' ? 'antirrab_g' : 'antirrab_c', rotulo: 'antirrábica' }
+  ];
+  for (const item of itens) {
+    if (item.marcada && item.data) {
+      if (!parseLocalDate(item.data) || parseLocalDate(item.data) > hojeLocal()) {
+        toast('A data da ' + item.rotulo + ' não pode ser no futuro.'); return false;
+      }
+      const nasc = parseLocalDate(pet.dataNascimento);
+      if (nasc && !pet.nascimentoEstimado && parseLocalDate(item.data) < nasc) {
+        toast('A data da ' + item.rotulo + ' está antes do nascimento.'); return false;
+      }
+    }
+  }
+  vacApp = await dbGetAll('vac_app');
+  for (const antigo of vacApp.filter(v => v.obs === OB_OBS_PARTIDA && !itens.some(i => i.vacinaId === v.vacinaId)))
+    await dbDelete('vac_app', antigo.id);
+  vacApp = await dbGetAll('vac_app');
+  for (const item of itens) {
+    const existente = vacApp.find(v => v.vacinaId === item.vacinaId && v.obs === OB_OBS_PARTIDA);
+    if (item.marcada && item.data) {
+      const dose = existente ? existente.dose
+        : vacApp.filter(v => v.vacinaId === item.vacinaId).length + 1;
+      await dbPut('vac_app', { id: existente ? existente.id : uuid(),
+        vacinaId: item.vacinaId, data: item.data, dose, obs: OB_OBS_PARTIDA });
+    } else if (existente) {
+      await dbDelete('vac_app', existente.id);
+    }
+  }
+  vacApp = await dbGetAll('vac_app');
+  return true;
+}
+
+async function autoSavePartida() {
+  lerFormularioPet();
+  try {
+    if (await sincronizarVacinasPartida()) {
+      await persistPet('saved-pet');
+      atualizarAlertaVacinas();
+    }
+  } catch(err) {
+    toast('Não foi possível salvar a saúde de partida.');
+  }
+}
+
+async function obContinuar() {
+  if (obEtapa === 0) {
+    pet.onboardingIniciado = true;
+    mostrarEtapaOnboarding(1);
+    await persistPet(null);
+    return;
+  }
+  sincronizarOnboarding();
+  if (obEtapa === 2 && !pet.nome) {
+    toast('Informe o nome do pet para criar o RG. 🐾');
+    document.getElementById('ob-nome').focus();
+    return;
+  }
+  if (obEtapa === 3) {
+    try {
+      if (!(await sincronizarVacinasPartida())) return;
+    } catch(err) {
+      toast('Não foi possível registrar as vacinas informadas.'); return;
+    }
+    gerarNumeroRG();
+  }
+  if (obEtapa === 4) { await obEntrar('rg'); return; }
+  mostrarEtapaOnboarding(obEtapa + 1);
+  sincronizarOnboarding();
+  await persistPet(null);
+}
+
+async function obVoltar() {
+  if (obEtapa === 0) return;
+  sincronizarOnboarding();
+  mostrarEtapaOnboarding(obEtapa - 1);
+  sincronizarOnboarding();
+  await persistPet(null);
+}
+
+async function obPular() {
+  sincronizarOnboarding();
+  if (obEtapa === 3) {
+    if (!pet.partidaPolivalente && !pet.partidaAntirrabica && !pet.partidaVermifugo && !pet.partidaAntipulgas)
+      pet.partidaNaoSei = true;
+    try {
+      if (!(await sincronizarVacinasPartida())) return;
+    } catch(err) {
+      toast('Não foi possível registrar as vacinas informadas.'); return;
+    }
+    gerarNumeroRG();
+    atualizarSaudeUI();
+  }
+  mostrarEtapaOnboarding(obEtapa + 1);
+  sincronizarOnboarding();
+  await persistPet(null);
+}
+
+async function obEntrar(destino) {
+  sincronizarOnboarding();
+  gerarNumeroRG();
+  pet.onboardingIniciado = true;
+  pet.onboardingConcluido = true;
+  pet.onboardingEtapa = 4;
+  preencherFormularioPet();
+  await persistPet(null);
+  fecharOnboarding();
+  atualizarAlertaVacinas();
+  goScreen(destino || 'rg');
+}
+
+async function obCompartilhar() {
+  await obEntrar('rg');
+  compartilharRG();
+}
+
 /* ──────────────────────────────────────────
    INIT
    ────────────────────────────────────────── */
@@ -2109,7 +2784,13 @@ async function init() {
     await openDB();
     await loadPet();
     vacApp = await dbGetAll('vac_app');
+    if (pet.nome && !pet.rgNumero) {
+      gerarNumeroRG();
+      await dbPut('pet', { ...pet });
+    }
     atualizarAlertaVacinas();
+    goScreen('rg');
+    if (deveMostrarOnboarding(pet)) abrirOnboarding(pet.onboardingEtapa || 0);
   } catch(err) {
     toast('Não foi possível abrir os dados salvos neste aparelho.');
   }
