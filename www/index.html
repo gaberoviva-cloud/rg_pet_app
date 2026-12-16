@@ -714,7 +714,10 @@ svg.rg-moldura-outro { inset:0; width:148px; height:131px; overflow:visible; }
 }
 .rg-main { display: flex; gap: 8px; align-items: center; flex: 1; min-height: 0; min-width:0; }
 .rg-photo {
-  position:absolute; z-index:1; left:50%; top:50.4%; transform:translate(-50%,-50%);
+  /* Posicao explicita em px (sem translate %): o html2canvas ignora o
+     translate(-50%,-50%) e a foto saia deslocada na captura/PDF.
+     Frame 148x131, foto 88x83, centro do elo em (74, 66). */
+  position:absolute; z-index:1; left:30px; top:24.5px;
   width: 88px; height: 83px; border-radius: 50%;
   background: rgba(255,255,255,0.10);
   overflow: hidden; display: flex; align-items: center; justify-content: center;
@@ -983,7 +986,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .ob-scroll { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 16px 24px; }
 .ob-mini { display:flex; gap:12px; align-items:center; background:linear-gradient(145deg,#1a0e2e,#0d1b2a); color:#fff; border:1px solid rgba(167,139,250,.25); border-radius:var(--radius); padding:14px; margin-bottom:18px; box-shadow:0 0 32px rgba(124,92,191,.14); }
 .ob-mini-frame { position:relative; width:76px; height:68px; flex-shrink:0; }
-.ob-mini-photo { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:45px; height:43px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.08); font-size:20px; overflow:hidden; }
+.ob-mini-photo { position:absolute; left:15.5px; top:12.5px; /* px explicito, sem translate % (html2canvas) */ width:45px; height:43px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.08); font-size:20px; overflow:hidden; }
 .ob-mini-frame.outro .ob-mini-photo { border:3px solid #f0bd4f; box-shadow:0 0 0 2px #a8741a; }
 .ob-mini-photo img { width:100%; height:100%; object-fit:cover; display:none; }
 .ob-mini-moldura { position:absolute; z-index:2; pointer-events:none; }
@@ -1460,7 +1463,7 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="card"><div class="card-header"><span class="card-title">Pet ativo</span></div>
       <p class="backup-note">Excluir remove cadastro, vacinas e notas deste pet. Os outros pets e o tutor ficam.</p>
       <button type="button" class="btn btn-ghost" style="color:var(--late)" onclick="excluirPetAtivo()">Excluir pet ativo</button></div>
-    <p class="version-note">RG do Pet · versão 1.6.4</p>
+    <p class="version-note">RG do Pet · versão 1.6.5</p>
   </section>
 
   <!-- ════════════════════════════════
