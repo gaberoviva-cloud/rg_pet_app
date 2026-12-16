@@ -692,9 +692,12 @@ img, svg { max-width: 100%; }
 }
 .rg-photo-frame { position: relative; flex-shrink: 0; width: 104px; height: 104px; display:flex; align-items:center; justify-content:center; }
 .rg-ears { position:absolute; inset:-4px -8px auto -8px; width:120px; height:104px; z-index:0; pointer-events:none; overflow:visible; }
-.rg-ears-cat { display:none; }
-.rg-flip-wrap.gato .rg-ears-dog { display:none; }
+.rg-ears-cat, .rg-ears-outro { display:none; }
+.rg-flip-wrap.gato .rg-ears-dog, .rg-flip-wrap.outro .rg-ears-dog { display:none; }
 .rg-flip-wrap.gato .rg-ears-cat { display:block; }
+.rg-flip-wrap.outro .rg-ears-outro { display:block; }
+.rg-ears-fundo { z-index:0 !important; }
+.rg-ears-frente { z-index:2 !important; }
 .rg-topbar {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 8px;
@@ -1023,7 +1026,7 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-width:420px) { .partida-row { grid-template-columns:1fr; } }
 @media print {
   #top-bar, #nav, #install-bar, #toast, #onboarding, .btn-row, .pg-title, .pg-sub,
-  .rg-flip-hint, .widget-sugestao, .notif-card, .rg-actions, #modal-backup, #modal-pdf, #modal-corte, #modal-nota, #modal-autorizacao,
+  .rg-flip-hint, .widget-sugestao, .notif-card, .rg-actions, #modal-backup, #modal-pdf, #modal-corte, #modal-nota, #modal-autorizacao, #modal-vacina-personalizada,
   #screen-pet, #screen-vacinas, #screen-notas, #screen-explorar { display: none !important; }
   html, body { overflow: visible; background: #fff; }
   #main { position: static; overflow: visible; }
@@ -1057,7 +1060,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .crop-circulo{position:absolute;inset:7%;border:3px solid rgba(255,255,255,.92);border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.42);pointer-events:none}
 .crop-zoom{width:100%;accent-color:var(--accent-dim);height:44px}
 .rg-photo-frame{width:118px;height:112px}
-.rg-ears{inset:-10px -16px auto -16px;width:150px;height:128px;z-index:2;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.rg-ears{inset:-10px -16px auto -16px;width:150px;height:128px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.vac-personalizada-btn{margin-bottom:12px}
+.vac-acoes{display:flex;gap:6px;flex-shrink:0}
+.campo-outro{display:none}
+.campo-outro.visivel{display:block}
 .rg-face{padding:11px 14px 13px}
 .rg-back-main{gap:5px}
 .rg-vac-row{padding:5px 7px}.rg-detail-list{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1128,34 +1135,57 @@ button { -webkit-tap-highlight-color: transparent; }
           </div>
           <div class="rg-main">
             <div class="rg-photo-frame">
-              <svg class="rg-ears rg-ears-dog" viewBox="0 0 150 128" aria-hidden="true">
-                <!-- Orelhas marrons caídas, simétricas em relação ao centro (x=75) do círculo -->
-                <path d="M50 22 C34 10 14 16 7 36 C0 58 7 90 22 103 C33 112 44 103 45 84 C46 62 45 38 50 22 Z" fill="#7c4a2d" stroke="#f3d2ae" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M45 29 C34 22 21 27 17 40 C25 34 36 36 44 44 C44 38 44 33 45 29 Z" fill="#5d3520"/>
-                <path d="M20 54 C15 70 19 90 28 96 C34 99 39 92 38 79 C37 65 30 55 20 54 Z" fill="#c98a5a"/>
-                <path d="M100 22 C116 10 136 16 143 36 C150 58 143 90 128 103 C117 112 106 103 105 84 C104 62 105 38 100 22 Z" fill="#7c4a2d" stroke="#f3d2ae" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M105 29 C116 22 129 27 133 40 C125 34 114 36 106 44 C106 38 106 33 105 29 Z" fill="#5d3520"/>
-                <path d="M130 54 C135 70 131 90 122 96 C116 99 111 92 112 79 C113 65 120 55 130 54 Z" fill="#c98a5a"/>
-                <!-- Coleira teal na base do círculo, com plaquinha dourada em losango -->
+              <!-- Orelhas ATRÁS do círculo (z-index 0): só a parte externa aparece.
+                   Centro do círculo em x=75; cada forma da direita é o espelho
+                   exato da esquerda (x -> 150-x), conferido por coordenadas. -->
+              <svg class="rg-ears rg-ears-dog rg-ears-fundo" viewBox="0 0 150 128" aria-hidden="true">
+                <!-- Cachorro: orelhas marrons caídas ancoradas no topo dos lados,
+                     pendendo por fora das laterais, como a arte de referência -->
+                <path d="M54 26 C40 12 16 14 9 34 C2 54 6 88 20 100 C31 109 42 101 43 82 C44 60 46 40 54 26 Z" fill="#7c4a2d" stroke="#f3d2ae" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M48 30 C38 21 23 23 17 34 C26 28 38 31 46 40 C46 36 47 33 48 30 Z" fill="#5d3520"/>
+                <path d="M18 52 C13 68 16 88 25 94 C31 97 36 90 35 77 C34 63 28 53 18 52 Z" fill="#c98a5a"/>
+                <path d="M96 26 C110 12 134 14 141 34 C148 54 144 88 130 100 C119 109 108 101 107 82 C106 60 104 40 96 26 Z" fill="#7c4a2d" stroke="#f3d2ae" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M102 30 C112 21 127 23 133 34 C124 28 112 31 104 40 C104 36 103 33 102 30 Z" fill="#5d3520"/>
+                <path d="M132 52 C137 68 134 88 125 94 C119 97 114 90 115 77 C116 63 122 53 132 52 Z" fill="#c98a5a"/>
+              </svg>
+              <svg class="rg-ears rg-ears-cat rg-ears-fundo" viewBox="0 0 150 128" aria-hidden="true">
+                <!-- Gato: orelhas pontudas saindo dos cantos superiores, atrás do círculo -->
+                <path d="M16 62 C18 38 22 16 28 4 C40 16 52 26 60 34 C45 41 29 49 16 62 Z" fill="#fff7ed" stroke="#8a5a33" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M25 50 C26 34 28 21 30 14 C38 22 45 28 50 32 C41 37 32 42 25 50 Z" fill="#f9a8c9"/>
+                <path d="M32 33 l7 -2 M33 40 l7 -1" stroke="#8a5a33" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M134 62 C132 38 128 16 122 4 C110 16 98 26 90 34 C105 41 121 49 134 62 Z" fill="#fff7ed" stroke="#8a5a33" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M125 50 C124 34 122 21 120 14 C112 22 105 28 100 32 C109 37 118 42 125 50 Z" fill="#f9a8c9"/>
+                <path d="M118 33 l-7 -2 M117 40 l-7 -1" stroke="#8a5a33" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+              <svg class="rg-ears rg-ears-outro rg-ears-fundo" viewBox="0 0 150 128" aria-hidden="true">
+                <!-- Outro animal: orelhinhas redondas e neutras, atrás do círculo -->
+                <circle cx="34" cy="30" r="17" fill="#c4b5fd" stroke="#fff7ed" stroke-width="3"/>
+                <circle cx="34" cy="30" r="8.5" fill="#f9a8c9"/>
+                <circle cx="116" cy="30" r="17" fill="#c4b5fd" stroke="#fff7ed" stroke-width="3"/>
+                <circle cx="116" cy="30" r="8.5" fill="#f9a8c9"/>
+              </svg>
+              <!-- Detalhes NA FRENTE, só na base do círculo: coleira, bigode/focinho, patinha -->
+              <svg class="rg-ears rg-ears-dog rg-ears-frente" viewBox="0 0 150 128" aria-hidden="true">
                 <path d="M37 94 A49 49 0 0 0 113 94 L106 104 A40 40 0 0 1 44 104 Z" fill="#0e7c86" stroke="#083f46" stroke-width="2" stroke-linejoin="round"/>
                 <polygon points="75,103 83,112 75,121 67,112" fill="#f5c542" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>
                 <circle cx="75" cy="108" r="1.8" fill="#8a5a00"/>
               </svg>
-              <svg class="rg-ears rg-ears-cat" viewBox="0 0 150 128" aria-hidden="true">
-                <!-- Orelhas pontudas simétricas (centro x=75), interna rosa com risquinhos -->
-                <path d="M14 58 C16 34 20 14 26 4 C38 16 50 26 58 34 C44 40 28 46 14 58 Z" fill="#fff7ed" stroke="#8a5a33" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M24 48 C25 32 27 20 29 14 C37 22 44 28 49 32 C40 36 31 41 24 48 Z" fill="#f9a8c9"/>
-                <path d="M31 33 l7 -2 M32 40 l7 -1" stroke="#8a5a33" stroke-width="2" stroke-linecap="round" fill="none"/>
-                <path d="M136 58 C134 34 130 14 124 4 C112 16 100 26 92 34 C106 40 122 46 136 58 Z" fill="#fff7ed" stroke="#8a5a33" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M126 48 C125 32 123 20 121 14 C113 22 106 28 101 32 C110 36 119 41 126 48 Z" fill="#f9a8c9"/>
-                <path d="M119 33 l-7 -2 M118 40 l-7 -1" stroke="#8a5a33" stroke-width="2" stroke-linecap="round" fill="none"/>
-                <!-- Bigode: 3 fios de cada lado, abaixo do círculo -->
+              <svg class="rg-ears rg-ears-cat rg-ears-frente" viewBox="0 0 150 128" aria-hidden="true">
                 <g stroke="#fff7ed" stroke-width="2.6" stroke-linecap="round" fill="none">
                   <path d="M38 104 L8 98"/><path d="M38 109 L6 109"/><path d="M40 114 L10 120"/>
                   <path d="M112 104 L142 98"/><path d="M112 109 L144 109"/><path d="M110 114 L140 120"/>
                 </g>
                 <ellipse cx="75" cy="116" rx="4" ry="2.6" fill="#f28bb4" stroke="#8a5a33" stroke-width="1.4"/>
                 <path d="M75 119 q0 3 -4 3 M75 119 q0 3 4 3" stroke="#fff7ed" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+              <svg class="rg-ears rg-ears-outro rg-ears-frente" viewBox="0 0 150 128" aria-hidden="true">
+                <g fill="#f5c542" stroke="#b8860b" stroke-width="1.4">
+                  <ellipse cx="75" cy="118" rx="9" ry="6.5"/>
+                  <ellipse cx="61" cy="109" rx="3.6" ry="4.8"/>
+                  <ellipse cx="89" cy="109" rx="3.6" ry="4.8"/>
+                  <ellipse cx="68" cy="103" rx="3.2" ry="4.2"/>
+                  <ellipse cx="82" cy="103" rx="3.2" ry="4.2"/>
+                </g>
               </svg>
               <div class="rg-photo" id="rg-photo-wrap">
               <img id="rg-photo-img" alt="Foto do pet">
@@ -1257,7 +1287,7 @@ button { -webkit-tap-highlight-color: transparent; }
         <div class="notif-texto">
           <div class="card-title">🔔 Lembretes de vacina</div>
           <p style="font-size:13px;font-weight:500;color:var(--text-2);margin-top:6px;line-height:1.55">
-            Se alguma vacina essencial estiver vencendo em até 45 dias, atrasada ou sem registro,
+            Se alguma vacina estiver vencendo em até 45 dias, atrasada ou sem registro,
             o app lembra <strong>todos os dias às 12:30 e às 19:30</strong> — horários em que você
             provavelmente está com o celular na mão.
           </p>
@@ -1276,6 +1306,7 @@ button { -webkit-tap-highlight-color: transparent; }
       <button type="button" class="sec-tab" aria-pressed="false" onclick="switchVacTab('opcional', this)">Opcionais</button>
     </div>
 
+    <button type="button" class="btn btn-primary vac-personalizada-btn" onclick="abrirModalVacinaPersonalizada()">＋ Adicionar vacina fora da lista</button>
     <div id="vac-container"></div>
   </section>
 
@@ -1332,7 +1363,12 @@ button { -webkit-tap-highlight-color: transparent; }
         <div class="chips" style="margin-top:2px" role="group" aria-labelledby="label-especie">
           <button type="button" class="chip sel" data-val="cao" aria-pressed="true" onclick="pickChip(this,'especie')">🐕 Cão</button>
           <button type="button" class="chip" data-val="gato" aria-pressed="false" onclick="pickChip(this,'especie')">🐱 Gato</button>
+          <button type="button" class="chip" data-val="outro" aria-pressed="false" onclick="pickChip(this,'especie')">🐾 Outro</button>
         </div>
+      </div>
+      <div class="fld campo-outro" id="fld-especie-outro">
+        <label for="in-especie-outro">Qual animal é?</label>
+        <input type="text" autocomplete="off" maxlength="40" id="in-especie-outro" placeholder="Ex: coelho, calopsita, tartaruga…" oninput="autoSave()">
       </div>
 
       <div class="row2">
@@ -1422,11 +1458,11 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="card">
       <div class="card-header"><span class="card-title">Saúde de partida</span></div>
       <p class="backup-note">O que foi informado no cadastro inicial. Datas de vacina aqui atualizam o registro correspondente em Vacinas.</p>
-      <div class="partida-row">
+      <div class="partida-row" id="partida-row-polivalente">
         <label class="partida-check" for="in-partida-polivalente"><input type="checkbox" id="in-partida-polivalente" onchange="autoSavePartida()"> Polivalente</label>
         <div class="fld" style="margin:0"><label for="in-partida-polivalente-data">Data aproximada</label><input type="date" id="in-partida-polivalente-data" onchange="autoSavePartida()"></div>
       </div>
-      <div class="partida-row">
+      <div class="partida-row" id="partida-row-antirrabica">
         <label class="partida-check" for="in-partida-antirrabica"><input type="checkbox" id="in-partida-antirrabica" onchange="autoSavePartida()"> Antirrábica</label>
         <div class="fld" style="margin:0"><label for="in-partida-antirrabica-data">Data aproximada</label><input type="date" id="in-partida-antirrabica-data" onchange="autoSavePartida()"></div>
       </div>
@@ -1443,7 +1479,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
     <div class="card">
       <div class="card-header"><span class="card-title">Widget de vacinas</span></div>
-      <p class="backup-note">Widget na tela inicial avisando se está tudo em dia ou se alguma vacina essencial vence nos próximos 45 dias.</p>
+      <p class="backup-note">Widget na tela inicial avisando se está tudo em dia ou se alguma vacina vence nos próximos 45 dias.</p>
       <button type="button" class="btn btn-ghost" onclick="adicionarWidget()">Adicionar widget à tela inicial</button>
       <p class="widget-instrucao" id="widget-instrucao-pet"></p>
     </div>
@@ -1460,7 +1496,7 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="card"><div class="card-header"><span class="card-title">Pet ativo</span></div>
       <p class="backup-note">Excluir remove cadastro, vacinas e notas deste pet. Os outros pets e o tutor ficam.</p>
       <button type="button" class="btn btn-ghost" style="color:var(--late)" onclick="excluirPetAtivo()">Excluir pet ativo</button></div>
-    <p class="version-note">RG do Pet · versão 1.5.1</p>
+    <p class="version-note">RG do Pet · versão 1.6.0</p>
   </section>
 
   <!-- ════════════════════════════════
@@ -1636,7 +1672,12 @@ button { -webkit-tap-highlight-color: transparent; }
           <div class="chips" role="group" aria-labelledby="ob-label-especie">
             <button type="button" class="chip sel" data-ob-especie="cao" aria-pressed="true" onclick="obPickEspecie(this)">🐕 Cão</button>
             <button type="button" class="chip" data-ob-especie="gato" aria-pressed="false" onclick="obPickEspecie(this)">🐱 Gato</button>
+            <button type="button" class="chip" data-ob-especie="outro" aria-pressed="false" onclick="obPickEspecie(this)">🐾 Outro</button>
           </div>
+        </div>
+        <div class="fld campo-outro" id="fld-ob-especie-outro">
+          <label for="ob-especie-outro">Qual animal é?</label>
+          <input type="text" autocomplete="off" maxlength="40" id="ob-especie-outro" placeholder="Ex: coelho, calopsita, tartaruga…" oninput="obSalvar()">
         </div>
         <div class="row2">
           <div class="fld"><label for="ob-raca">Raça</label><input type="text" autocomplete="off" maxlength="60" id="ob-raca" placeholder="Ex: Labrador" oninput="obSalvar()"></div>
@@ -1751,6 +1792,25 @@ button { -webkit-tap-highlight-color: transparent; }
   </div>
 </div>
 
+
+<!-- ═══ MODAL: VACINA PERSONALIZADA ═══ -->
+<div class="modal-bg" id="modal-vacina-personalizada" role="dialog" aria-modal="true" aria-labelledby="modal-vacina-personalizada-title" onclick="fecharSheet(event,'modal-vacina-personalizada')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-vacina-personalizada-title">Vacina fora da lista</h2>
+    <p class="backup-note">Para qualquer vacina que não está no catálogo: informe o nome, quando foi aplicada e até quando vale. O app avisa quando estiver vencendo.</p>
+    <input type="hidden" id="vp-id">
+    <div class="fld"><label for="vp-nome">Nome da vacina *</label><input type="text" id="vp-nome" maxlength="80" placeholder="Ex: Antirrábica, vacina do criador…"></div>
+    <div class="row2">
+      <div class="fld"><label for="vp-data">Data da aplicação *</label><input type="date" id="vp-data"></div>
+      <div class="fld"><label for="vp-validade">Validade / próxima dose *</label><input type="date" id="vp-validade"></div>
+    </div>
+    <div class="fld"><label for="vp-obs">Observação (opcional)</label><input type="text" id="vp-obs" maxlength="200" placeholder="Veterinária, lote, local…"></div>
+    <button type="button" class="btn btn-primary" onclick="salvarVacinaPersonalizada()">Salvar vacina</button>
+    <button type="button" class="btn btn-ghost" id="btn-excluir-vp" style="margin-top:8px;color:var(--late);display:none" onclick="excluirVacinaPersonalizada()">Excluir esta vacina</button>
+    <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="fecharSheet(null,'modal-vacina-personalizada')">Cancelar</button>
+  </div>
+</div>
 
 <!-- ═══ MODAL: AUTORIZAÇÃO PARA SALVAR ═══ -->
 <div class="modal-bg" id="modal-autorizacao" role="dialog" aria-modal="true" aria-labelledby="modal-autorizacao-title">
@@ -1873,7 +1933,7 @@ const CATALOGO = [
    ────────────────────────────────────────── */
 function petPadrao() {
   return {
-    id: 1, nome: '', especie: 'cao', raca: '', tamanho: 'm',
+    id: 1, nome: '', especie: 'cao', especieOutro: '', raca: '', tamanho: 'm',
     pesoKg: '', dataNascimento: '', nascimentoEstimado: false, foto: '', anotacoes: '', notas: [],
     tutorNome: '', tutorTelefone: '', tutorCidade: '',
     sexo: '', cor: '', castrado: '', microchip: '', rgNumero: '',
@@ -1887,6 +1947,37 @@ function petPadrao() {
 }
 let pet = petPadrao();
 let pets = [pet];
+
+/* Espécie: cão, gato ou outro animal informado pelo tutor. */
+function especieRotulo(p) {
+  const alvo = p || pet;
+  if (alvo.especie === 'gato') return 'Gato';
+  if (alvo.especie === 'outro') {
+    const nome = String(alvo.especieOutro || '').trim();
+    return nome ? nome.charAt(0).toUpperCase() + nome.slice(1) : 'Outro animal';
+  }
+  return 'Cão';
+}
+function especieEmoji(p) {
+  const alvo = p || pet;
+  return alvo.especie === 'gato' ? '🐱' : alvo.especie === 'outro' ? '🐾' : '🐕';
+}
+function atualizarCamposEspecie() {
+  const outro = pet.especie === 'outro';
+  const fld = document.getElementById('fld-especie-outro');
+  if (fld) fld.classList.toggle('visivel', outro);
+  const fldOb = document.getElementById('fld-ob-especie-outro');
+  if (fldOb) fldOb.classList.toggle('visivel', outro);
+  // Saúde de partida de cão/gato não se aplica a outro animal:
+  // vacina dele entra como personalizada, com validade informada.
+  ['partida-row-polivalente','partida-row-antirrabica','ob-item-polivalente','ob-item-antirrabica']
+    .forEach(id => { const el = document.getElementById(id); if (el) el.style.display = outro ? 'none' : ''; });
+}
+function escapeHTML(texto) {
+  return String(texto == null ? '' : texto)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 let vacApp = [];
 let db = null;
 let vacTab = 'essencial';
@@ -2105,7 +2196,7 @@ function pickChip(el, field) {
   el.classList.add('sel');
   el.setAttribute('aria-pressed','true');
   if (field === 'especie') {
-    pet.especie = el.dataset.val; atualizarRotuloPolivalente(); atualizarMiniRG();
+    pet.especie = el.dataset.val; atualizarCamposEspecie(); atualizarRotuloPolivalente(); atualizarMiniRG();
     if (pet.partidaPolivalente || pet.partidaAntirrabica) autoSavePartida(); else autoSave();
   }
 }
@@ -2122,6 +2213,7 @@ function autoSave() {
 
 function lerFormularioPet() {
   pet.nome           = document.getElementById('in-nome').value.trim().slice(0,60);
+  pet.especieOutro   = document.getElementById('in-especie-outro').value.trim().slice(0,40);
   pet.raca           = document.getElementById('in-raca').value.trim().slice(0,60);
   pet.tamanho        = document.getElementById('in-tamanho').value;
   const peso = parseFloat(String(document.getElementById('in-peso').value).replace(',','.'));
@@ -2198,6 +2290,7 @@ function autoSaveNotas() { renderNotas(); }
    ────────────────────────────────────────── */
 function preencherFormularioPet() {
   document.getElementById('in-nome').value  = pet.nome    || '';
+  document.getElementById('in-especie-outro').value = pet.especieOutro || '';
   document.getElementById('in-raca').value  = pet.raca    || '';
   document.getElementById('in-peso').value  = pet.pesoKg  || '';
   document.getElementById('in-nasc').value  = pet.dataNascimento || '';
@@ -2222,6 +2315,7 @@ function preencherFormularioPet() {
   document.querySelectorAll('#screen-pet .chips .chip').forEach(c =>
     { const sel = c.dataset.val === pet.especie; c.classList.toggle('sel', sel); c.setAttribute('aria-pressed', sel ? 'true' : 'false'); }
   );
+  atualizarCamposEspecie();
   applyFotoUI();
   updateHeaderChip();
   renderGradePets();
@@ -2247,7 +2341,8 @@ function normalizarPet(salvo, idPadrao) {
   const base = petPadrao();
   const p = { ...base, ...(salvo || {}) };
   p.id = Number.isInteger(Number(p.id)) && Number(p.id) > 0 ? Number(p.id) : (idPadrao || 1);
-  if (!['cao','gato'].includes(p.especie)) p.especie = 'cao';
+  if (!['cao','gato','outro'].includes(p.especie)) p.especie = 'cao';
+  p.especieOutro = typeof p.especieOutro === 'string' ? p.especieOutro.slice(0, 40) : '';
   if (!TAM[p.tamanho]) p.tamanho = 'm';
   if (!['','macho','femea'].includes(p.sexo)) p.sexo = '';
   if (!['','sim','nao'].includes(p.castrado)) p.castrado = '';
@@ -2310,13 +2405,42 @@ function vacinasDoPet(p) {
   return vacApp.filter(v => Number(v.petId) === alvo.id);
 }
 
-/* Resumo de saúde de um pet: fonte única para grade, widget e lembretes. */
+/* Vacina personalizada: fora do catálogo, com validade informada
+   pelo tutor. Status calculado pela validade, janela de 45 dias. */
+function ehVacinaPersonalizada(v) {
+  return !!v && (v.personalizada === true || v.vacinaId === 'personalizada');
+}
+function vacinasPersonalizadasDoPet(p) {
+  const alvo = p || pet;
+  return vacApp.filter(v => Number(v.petId) === alvo.id && ehVacinaPersonalizada(v) && parseLocalDate(v.data));
+}
+function statusVacinaPersonalizada(v) {
+  const validade = parseLocalDate(v && v.validade);
+  if (!validade) return { status: 'warn', proxima: null, msg: 'Sem validade informada' };
+  const dias = diasAte(validade);
+  if (dias < 0) return { status: 'late', proxima: validade, msg: 'Vencida em ' + fmtDate(validade) };
+  if (dias <= 45) return { status: 'warn', proxima: validade,
+    msg: dias === 0 ? 'Vence hoje' : 'Vence em ' + dias + (dias === 1 ? ' dia' : ' dias') + ' · ' + fmtDate(validade) };
+  return { status: 'ok', proxima: validade, msg: 'Válida até ' + fmtDate(validade) };
+}
+
+/* Resumo de saúde de um pet: fonte única para grade, widget e lembretes.
+   Essenciais do catálogo (cão/gato) + personalizadas de qualquer espécie.
+   Pet "outro" sem personalizada não gera alerta inventado. */
 function estadoSaudePet(p) {
   const essenciais = CATALOGO.filter(v => v.essencial && v.especie.includes(p.especie));
   const itens = essenciais.map(v => {
     const doses = vacApp.filter(a => Number(a.petId) === p.id && a.vacinaId === v.id && parseLocalDate(a.data)).length;
     const r = calcStatus(v, vacApp, p);
     return { vac: v, doses, r, dias: diasAte(r.proxima), pet: p };
+  });
+  vacinasPersonalizadasDoPet(p).forEach(v => {
+    const r = statusVacinaPersonalizada(v);
+    itens.push({
+      vac: { id: v.id, nome: v.nome || 'Vacina personalizada', essencial: true,
+             personalizada: true, primoDoses: 1 },
+      doses: 1, r, dias: diasAte(r.proxima), pet: p
+    });
   });
   const atrasadas = itens.filter(x => x.doses > 0 && x.dias !== null && x.dias < 0).sort((a,b) => a.dias - b.dias);
   if (atrasadas.length) return { ...atrasadas[0], estado: 'atrasada', prioridade: 0 };
@@ -2330,7 +2454,8 @@ function estadoSaudePet(p) {
 }
 
 function textoEstadoPet(est) {
-  if (!est || !est.vac) return 'Tudo em dia';
+  if (!est || !est.vac)
+    return est && est.pet && est.pet.especie === 'outro' ? 'Sem vacinas cadastradas' : '✅ Tudo em dia';
   if (est.estado === 'atrasada') return '🚨 ' + est.vac.nome + ' atrasada';
   if (est.estado === 'sem-registro') return '⚠️ ' + est.vac.nome + ' sem registro';
   if (est.estado === 'vencendo') return '💉 ' + est.vac.nome + (est.dias === 0 ? ' vence hoje' : ' em ' + est.dias + 'd');
@@ -2353,11 +2478,11 @@ function renderGradePets() {
     if (p.foto) {
       const img = document.createElement('img'); img.src = p.foto; img.alt = 'Foto de ' + (p.nome || 'pet'); card.appendChild(img);
     } else {
-      const sem = document.createElement('span'); sem.className = 'pet-sem-foto'; sem.textContent = p.especie === 'gato' ? '🐱' : '🐕'; card.appendChild(sem);
+      const sem = document.createElement('span'); sem.className = 'pet-sem-foto'; sem.textContent = especieEmoji(p); card.appendChild(sem);
     }
     const nome = document.createElement('div'); nome.className = 'pet-nome'; nome.textContent = p.nome || 'Sem nome';
     const sub = document.createElement('div'); sub.className = 'pet-sub';
-    sub.textContent = (p.especie === 'gato' ? 'Gato' : 'Cão') + (p.raca ? ' · ' + p.raca : '') + (p.rgNumero ? ' · ' + p.rgNumero : '');
+    sub.textContent = especieRotulo(p) + (p.raca ? ' · ' + p.raca : '') + (p.rgNumero ? ' · ' + p.rgNumero : '');
     const status = document.createElement('div'); status.className = 'pet-status'; status.textContent = textoEstadoPet(est);
     card.append(nome, sub, status);
     card.onclick = () => trocarPetAtivo(p.id);
@@ -2616,6 +2741,8 @@ async function renderVacinas() {
   const alert = document.getElementById('alert-area');
 
   const lista = CATALOGO.filter(v => v.especie.includes(pet.especie) && v.essencial === (vacTab === 'essencial'));
+  const personalizadas = vacinasPersonalizadasDoPet(pet)
+    .sort((a, b) => (diasAte(a.validade) ?? 9999) - (diasAte(b.validade) ?? 9999));
 
   if (!pet.dataNascimento && !pet.nome) {
     cont.innerHTML  = `<div class="empty"><div class="e-icon">🐾</div><p>Cadastre o seu pet primeiro para ver o calendário vacinal.</p></div>`;
@@ -2623,45 +2750,42 @@ async function renderVacinas() {
     return;
   }
 
-  // Contagem para banner
+  // Contagem para banner: essenciais do catálogo + personalizadas
   const todas = CATALOGO.filter(v => v.especie.includes(pet.especie) && v.essencial);
   let atrasadas = 0, aVencer = 0, proxima = null;
-  todas.forEach(v => {
-    const r = calcStatus(v, vacApp);
+  const considerar = (nome, r) => {
     if (r.status === 'late') atrasadas++;
     if (r.status === 'warn') aVencer++;
     if (r.proxima && (r.status === 'late' || r.status === 'warn') && (!proxima || r.proxima < proxima.data))
-      proxima = { nome: v.nome, data: r.proxima, status: r.status };
-  });
+      proxima = { nome, data: r.proxima, status: r.status };
+  };
+  todas.forEach(v => considerar(v.nome, calcStatus(v, vacApp)));
+  personalizadas.forEach(v => considerar(v.nome || 'Vacina personalizada', statusVacinaPersonalizada(v)));
   const detalheProxima = proxima
     ? (proxima.status === 'late' ? 'Mais urgente: ' : 'Próxima: ') + proxima.nome + ' · ' + fmtDate(proxima.data)
     : 'Consulte o veterinário o quanto antes';
 
-  // Banner alerta
   if (atrasadas > 0) {
-    alert.innerHTML = `<div class="alert-band late"><span class="a-icon">🚨</span><div class="a-text"><strong>${atrasadas} vacina(s) atrasada(s)!</strong><small>${detalheProxima}</small></div></div>`;
+    alert.innerHTML = `<div class="alert-band late"><span class="a-icon">🚨</span><div class="a-text"><strong>${atrasadas} vacina(s) atrasada(s)!</strong><small>${escapeHTML(detalheProxima)}</small></div></div>`;
     document.getElementById('nav-dot-vac').style.display = 'block';
   } else if (aVencer > 0) {
-    alert.innerHTML = `<div class="alert-band warn"><span class="a-icon">⚠️</span><div class="a-text"><strong>${aVencer} vacina(s) vencendo em breve</strong><small>${detalheProxima}</small></div></div>`;
+    alert.innerHTML = `<div class="alert-band warn"><span class="a-icon">⚠️</span><div class="a-text"><strong>${aVencer} vacina(s) vencendo em breve</strong><small>${escapeHTML(detalheProxima)}</small></div></div>`;
     document.getElementById('nav-dot-vac').style.display = 'block';
   } else {
     alert.innerHTML = '';
     document.getElementById('nav-dot-vac').style.display = 'none';
   }
 
-  if (lista.length === 0) {
-    cont.innerHTML = '<div class="empty"><p>Nenhuma vacina nesta categoria para a espécie selecionada.</p></div>';
-    return;
-  }
-
   const dotMap   = { ok:'d-ok', warn:'d-warn', late:'d-late', soon:'d-soon' };
   const badgeMap = { ok:'b-ok', warn:'b-warn', late:'b-late', soon:'b-soon' };
   const labelMap = { ok:'Em dia', warn:'A vencer', late:'Atrasada', soon:'Aguardar' };
 
-  let html = '<div class="card">';
-  lista.forEach(vac => {
-    const r     = calcStatus(vac, vacApp);
-    const prox  = r.status === 'ok' ? 'Próximo reforço: ' + fmtDate(r.proxima) : r.msg;
+  let html = '';
+  if (lista.length) {
+    html += '<div class="card">';
+    lista.forEach(vac => {
+      const r     = calcStatus(vac, vacApp);
+      const prox  = r.status === 'ok' ? 'Próximo reforço: ' + fmtDate(r.proxima) : r.msg;
       html += `
       <div class="vac-row">
         <div class="vac-dot ${dotMap[r.status]}"></div>
@@ -2672,9 +2796,93 @@ async function renderVacinas() {
         <span class="vac-badge ${badgeMap[r.status]}">${labelMap[r.status]}</span>
         <button type="button" class="btn-dose" aria-label="Registrar dose de ${vac.nome}" onclick="openModal('${vac.id}')">+ Dose</button>
       </div>`;
-  });
-  html += '</div>';
+    });
+    html += '</div>';
+  }
+
+  if (personalizadas.length) {
+    html += '<div class="card"><div class="card-header"><span class="card-title">Vacinas personalizadas</span></div>';
+    personalizadas.forEach(v => {
+      const r = statusVacinaPersonalizada(v);
+      const detalhe = 'Aplicada em ' + fmtDate(v.data) + ' · ' + r.msg + (v.obs ? ' · ' + v.obs : '');
+      html += `
+      <div class="vac-row">
+        <div class="vac-dot ${dotMap[r.status]}"></div>
+        <div class="vac-info">
+          <div class="vac-name">${escapeHTML(v.nome || 'Vacina personalizada')}</div>
+          <div class="vac-date">${escapeHTML(detalhe)}</div>
+        </div>
+        <span class="vac-badge ${badgeMap[r.status]}">${labelMap[r.status]}</span>
+        <button type="button" class="btn-dose" aria-label="Editar ${escapeHTML(v.nome || 'vacina personalizada')}" onclick="abrirModalVacinaPersonalizada('${v.id}')">Editar</button>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  if (!lista.length && !personalizadas.length) {
+    html = pet.especie === 'outro'
+      ? '<div class="empty"><div class="e-icon">🐾</div><p>Nenhuma vacina cadastrada para ' +
+        escapeHTML(especieRotulo(pet).toLowerCase()) + '.<br>Use o botão acima para adicionar uma vacina com a data de validade.</p></div>'
+      : '<div class="empty"><p>Nenhuma vacina nesta categoria para a espécie selecionada.</p></div>';
+  }
   cont.innerHTML = html;
+}
+
+/* ── Vacina personalizada (fora da lista, com validade) ── */
+function abrirModalVacinaPersonalizada(id) {
+  const existente = id ? vacApp.find(v => v.id === id && ehVacinaPersonalizada(v)) : null;
+  document.getElementById('modal-vacina-personalizada-title').textContent =
+    existente ? 'Editar vacina personalizada' : 'Vacina fora da lista';
+  document.getElementById('vp-id').value = existente ? existente.id : '';
+  document.getElementById('vp-nome').value = existente ? (existente.nome || '') : '';
+  const campoData = document.getElementById('vp-data');
+  campoData.value = existente ? existente.data : hojeISO();
+  campoData.max = hojeISO();
+  document.getElementById('vp-validade').value = existente ? (existente.validade || '') : '';
+  document.getElementById('vp-obs').value = existente ? (existente.obs || '') : '';
+  document.getElementById('btn-excluir-vp').style.display = existente ? 'block' : 'none';
+  abrirSheet('modal-vacina-personalizada');
+  document.getElementById('vp-nome').focus();
+}
+
+async function salvarVacinaPersonalizada() {
+  const nome = document.getElementById('vp-nome').value.trim().slice(0, 80);
+  const data = document.getElementById('vp-data').value;
+  const validade = document.getElementById('vp-validade').value;
+  const obs = document.getElementById('vp-obs').value.trim().slice(0, 200);
+  if (!nome) { toast('Informe o nome da vacina. 💉'); return; }
+  if (!parseLocalDate(data)) { toast('Informe a data da aplicação. 📅'); return; }
+  if (!parseLocalDate(validade)) { toast('Informe a data de validade / próxima dose. 📅'); return; }
+  if (parseLocalDate(data) > hojeLocal()) { toast('A data da aplicação não pode ser no futuro.'); return; }
+  if (parseLocalDate(validade) < parseLocalDate(data)) { toast('A validade está antes da aplicação. Confira as datas.'); return; }
+  const nasc = parseLocalDate(pet.dataNascimento);
+  if (nasc && !pet.nascimentoEstimado && parseLocalDate(data) < nasc) { toast('A aplicação está antes do nascimento do pet.'); return; }
+  const id = document.getElementById('vp-id').value;
+  try {
+    await dbPut('vac_app', {
+      id: id || uuid(), petId: pet.id, vacinaId: 'personalizada', personalizada: true,
+      nome, data, validade, dose: 1, obs
+    });
+  } catch(err) { toast('Não foi possível salvar a vacina.'); return; }
+  fecharSheet(null, 'modal-vacina-personalizada');
+  toast('Vacina "' + nome + '" salva! 💉');
+  vacApp = await dbGetAll('vac_app');
+  renderVacinas();
+  atualizarAlertaVacinas();
+}
+
+async function excluirVacinaPersonalizada() {
+  const id = document.getElementById('vp-id').value;
+  const existente = vacApp.find(v => v.id === id && ehVacinaPersonalizada(v));
+  if (!existente) return;
+  if (!confirm('Excluir a vacina "' + (existente.nome || 'personalizada') + '"?')) return;
+  try { await dbDelete('vac_app', id); }
+  catch(err) { toast('Não foi possível excluir a vacina.'); return; }
+  fecharSheet(null, 'modal-vacina-personalizada');
+  toast('Vacina excluída.');
+  vacApp = await dbGetAll('vac_app');
+  renderVacinas();
+  atualizarAlertaVacinas();
 }
 
 /* ──────────────────────────────────────────
@@ -2705,7 +2913,7 @@ function closeModal(e) {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (document.getElementById('modal-dose').classList.contains('open')) fecharModalDose();
-  ['modal-backup', 'modal-pdf', 'modal-nota'].forEach(id => fecharSheet(null, id));
+  ['modal-backup', 'modal-pdf', 'modal-nota', 'modal-vacina-personalizada'].forEach(id => fecharSheet(null, id));
   if (document.getElementById('modal-corte').classList.contains('open')) cancelarCorteFoto();
 });
 
@@ -2748,9 +2956,11 @@ async function renderRG() {
 
   const wrap = document.getElementById('rg-card');
   wrap.classList.toggle('gato', pet.especie === 'gato');
-  document.getElementById('rg-stamp').textContent   = pet.especie === 'gato' ? '🐟 Pet Oficial' : '🦴 Pet Oficial';
+  wrap.classList.toggle('outro', pet.especie === 'outro');
+  document.getElementById('rg-stamp').textContent =
+    pet.especie === 'gato' ? '🐟 Pet Oficial' : pet.especie === 'outro' ? '🐾 Pet Oficial' : '🦴 Pet Oficial';
   document.getElementById('rg-nome').textContent    = pet.nome || 'Sem nome';
-  const especieTxt = pet.especie === 'cao' ? '🐕 Cão' : '🐱 Gato';
+  const especieTxt = especieEmoji(pet) + ' ' + especieRotulo(pet);
   document.getElementById('rg-especie').textContent = especieTxt + (pet.raca ? ' · ' + pet.raca : '');
   const sub = [];
   if (pet.sexo) sub.push(pet.sexo === 'macho' ? 'Macho' : 'Fêmea');
@@ -2807,15 +3017,29 @@ async function renderRG() {
   if (pet.foto) { img.src = pet.foto; img.style.display = 'block'; svg.style.display = 'none'; }
   else          { img.removeAttribute('src'); img.style.display = 'none'; svg.style.display = 'block'; }
 
-  // Verso: vacinas essenciais com status
-  const ess = CATALOGO.filter(v => v.essencial && v.especie.includes(pet.especie));
+  // Verso: vacinas essenciais + personalizadas com status (máx. 4 linhas)
+  const ess = CATALOGO.filter(v => v.essencial && v.especie.includes(pet.especie))
+    .map(v => ({ vac: v, r: calcStatus(v, vacApp),
+      doses: vacApp.filter(a => Number(a.petId) === pet.id && a.vacinaId === v.id && parseLocalDate(a.data)).length }));
+  const pers = vacinasPersonalizadasDoPet(pet)
+    .sort((a, b) => (diasAte(a.validade) ?? 9999) - (diasAte(b.validade) ?? 9999))
+    .map(v => ({ vac: { id: v.id, nome: v.nome || 'Vacina personalizada' },
+      r: statusVacinaPersonalizada(v), doses: 1 }));
+  const tituloVerso = document.querySelector('#rg-face-verso .rg-vac-title');
+  if (tituloVerso) tituloVerso.textContent = ess.length ? 'Vacinas essenciais' : 'Vacinas';
   const emap = { ok:'✅', warn:'⚠️', late:'❌', soon:'⏳' };
   const nomeCurto = { v10:'V8/V10', antirrab_c:'Antirrábica', v3felina:'V3 Felina', antirrab_g:'Antirrábica' };
   const vacLista = document.getElementById('rg-vac-list');
   vacLista.innerHTML = '';
-  ess.forEach(v => {
-    const r = calcStatus(v, vacApp);
-    const doses = vacApp.filter(a => Number(a.petId) === pet.id && a.vacinaId === v.id && parseLocalDate(a.data)).length;
+  const linhasVerso = [...ess, ...pers];
+  if (!linhasVerso.length) {
+    const row = document.createElement('div'); row.className = 'rg-vac-row';
+    const textos = document.createElement('div'); textos.className = 'textos';
+    const nome = document.createElement('div'); nome.className = 'n'; nome.textContent = 'Sem vacinas cadastradas';
+    const det = document.createElement('div'); det.className = 'd'; det.textContent = 'Adicione em Vacinas, com a validade';
+    textos.append(nome, det); row.append(textos); vacLista.appendChild(row);
+  }
+  linhasVerso.slice(0, 4).forEach(({ vac: v, r, doses }) => {
     const dias = diasAte(r.proxima);
     let detalhe;
     if (r.status === 'ok') detalhe = 'Em dia · reforço ' + fmtDate(r.proxima);
@@ -2832,6 +3056,13 @@ async function renderRG() {
     row.append(icone, textos);
     vacLista.appendChild(row);
   });
+  if (linhasVerso.length > 4) {
+    const row = document.createElement('div'); row.className = 'rg-vac-row';
+    const textos = document.createElement('div'); textos.className = 'textos';
+    const nome = document.createElement('div'); nome.className = 'n';
+    nome.textContent = '+' + (linhasVerso.length - 4) + ' vacina(s) no app';
+    textos.append(nome); row.append(textos); vacLista.appendChild(row);
+  }
 
   renderSugestaoWidget();
 }
@@ -3086,11 +3317,13 @@ function nomeArquivoPDF() {
 
 function textoResumoPet() {
   const nome = pet.nome || 'O pet';
-  const especie = pet.especie === 'gato' ? 'gato' : 'cão';
   const sexo = pet.sexo === 'femea' ? 'fêmea' : pet.sexo === 'macho' ? 'macho' : '';
   const idade = calcAge(pet.dataNascimento);
-  const partes = [nome + ' é ' + (especie === 'gato' ? 'um gato' : 'um cão') +
-    (pet.raca ? ' da raça ' + pet.raca : ' sem raça definida') +
+  const abertura = pet.especie === 'outro'
+    ? nome + ', ' + especieRotulo(pet).toLowerCase() + (pet.raca ? ' (' + pet.raca + ')' : '')
+    : nome + ' é ' + (pet.especie === 'gato' ? 'um gato' : 'um cão') +
+      (pet.raca ? ' da raça ' + pet.raca : ' sem raça definida');
+  const partes = [abertura +
     (sexo ? ', ' + sexo : '') +
     (idade && idade !== '—' ? ', com ' + idade.replace('ano(s)', 'anos') : '') +
     (pet.cor ? ', de pelagem ' + pet.cor.toLowerCase() : '') +
@@ -3098,10 +3331,13 @@ function textoResumoPet() {
   if (pet.castrado) partes.push(pet.castrado === 'sim' ? 'É castrado(a).' : 'Não é castrado(a).');
   if (pet.microchip) partes.push('Possui microchip nº ' + pet.microchip + '.');
   const est = estadoSaudePet(pet);
-  if (est.estado === 'ok') partes.push('As vacinas essenciais constam em dia neste documento.');
+  if (!est.vac && pet.especie === 'outro')
+    partes.push('Nenhuma vacina personalizada foi cadastrada neste documento.');
+  else if (est.estado === 'ok') partes.push('As vacinas constam em dia neste documento.');
   else if (est.estado === 'sem-registro') partes.push('Há vacina essencial sem registro, a confirmar com o médico-veterinário.');
-  else if (est.estado === 'atrasada') partes.push('Há vacina essencial atrasada, com agendamento recomendado.');
-  else partes.push('Há vacina essencial vencendo nos próximos 45 dias.');
+  else if (est.estado === 'atrasada')
+    partes.push('Há vacina atrasada (' + (est.vac ? est.vac.nome : '') + '), com agendamento recomendado.');
+  else partes.push('Há vacina vencendo nos próximos 45 dias (' + (est.vac ? est.vac.nome : '') + ').');
   if (pet.tutorNome) partes.push('Tutor responsável: ' + pet.tutorNome +
     (pet.tutorCidade ? ', de ' + pet.tutorCidade : '') + '.');
   return partes.join(' ');
@@ -3178,7 +3414,7 @@ function montarDocumentoPDF(jsPDF, imagens) {
   tituloSecao('Identificação completa');
   linhasDados([
     ['Nome', pet.nome || '—'],
-    ['Espécie', pet.especie === 'gato' ? 'Gato' : 'Cão'],
+    ['Espécie', especieRotulo(pet)],
     ['Raça', pet.raca],
     ['Sexo', pet.sexo === 'macho' ? 'Macho' : pet.sexo === 'femea' ? 'Fêmea' : ''],
     ['Nascimento', fmtDate(pet.dataNascimento) + (pet.dataNascimento && pet.nascimentoEstimado ? ' (estimado)' : '')],
@@ -3205,19 +3441,42 @@ function montarDocumentoPDF(jsPDF, imagens) {
   ['Vacina', 'Tipo', 'Situação', 'Última dose', 'Próxima'].forEach((t, i) => doc.text(t, colunas[i], y + 4.7));
   y += 11.4;
   const rotuloStatus = { ok: 'Em dia', warn: 'A vencer', late: 'Atrasada', soon: 'Aguardar' };
-  CATALOGO.filter(v => v.especie.includes(pet.especie)).forEach((vac, idx) => {
-    const r = calcStatus(vac, vacApp);
-    const ultima = ultimaDose(vac.id);
+  const doCatalogo = CATALOGO.filter(v => v.especie.includes(pet.especie));
+  const linhasVacina = [
+    ...doCatalogo.filter(v => v.essencial).map(vac => ({ nome: vac.nome, tipo: 'Essencial',
+      r: calcStatus(vac, vacApp), ultima: ultimaDose(vac.id) })),
+    ...vacinasPersonalizadasDoPet(pet)
+      .sort((a, b) => (diasAte(a.validade) ?? 9999) - (diasAte(b.validade) ?? 9999))
+      .map(v => ({ nome: v.nome || 'Vacina personalizada', tipo: 'Personalizada',
+        r: statusVacinaPersonalizada(v), ultima: v })),
+    ...doCatalogo.filter(v => !v.essencial).map(vac => ({ nome: vac.nome, tipo: 'Opcional',
+      r: calcStatus(vac, vacApp), ultima: ultimaDose(vac.id) }))
+  ];
+  /* Teto de linhas para a folha continuar sendo uma só. */
+  const maxLinhasVacina = (pet.notas || []).length ? 7 : 9;
+  const linhasExibidas = linhasVacina.slice(0, maxLinhasVacina);
+  if (!linhasExibidas.length) {
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...cinza);
+    doc.text('Nenhuma vacina cadastrada. Adicione em Vacinas, com a data de validade.', colunas[0], y);
+    y += 5.2;
+  }
+  linhasExibidas.forEach((linha, idx) => {
+    const r = linha.r;
     if (idx % 2 === 0) { doc.setFillColor(246, 246, 250); doc.rect(L, y - 3.9, W, 5.2, 'F'); }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(8.8); doc.setTextColor(...escuro);
-    doc.text(truncar(vac.nome, 60), colunas[0], y);
+    doc.text(truncar(linha.nome, 60), colunas[0], y);
     doc.setFont('helvetica', 'normal');
-    doc.text(vac.essencial ? 'Essencial' : 'Opcional', colunas[1], y);
+    doc.text(linha.tipo, colunas[1], y);
     doc.text(rotuloStatus[r.status] || r.status, colunas[2], y);
-    doc.text(ultima ? fmtDate(ultima.data) : 'Sem registro', colunas[3], y);
+    doc.text(linha.ultima ? fmtDate(linha.ultima.data) : 'Sem registro', colunas[3], y);
     doc.text(r.proxima ? fmtDate(r.proxima) : '—', colunas[4], y);
     y += 5.2;
   });
+  if (linhasVacina.length > linhasExibidas.length) {
+    doc.setFontSize(8); doc.setTextColor(...cinza);
+    doc.text('+ ' + (linhasVacina.length - linhasExibidas.length) + ' vacina(s) no app, resumidas para caber nesta folha.', colunas[0], y);
+    y += 4.6;
+  }
   y += 2;
   doc.setFontSize(8); doc.setTextColor(...cinza);
   doc.text('Datas calculadas pelo app a partir dos registros informados. Confirme sempre o esquema vacinal com o médico-veterinário.', L, y);
@@ -3322,7 +3581,7 @@ async function enviarPDF() {
    BACKUP JSON (exportar / importar)
    ────────────────────────────────────────── */
 const BACKUP_APP = 'rg-do-pet';
-const BACKUP_VERSION = 2;
+const BACKUP_VERSION = 3;
 
 function montarBackup() {
   return {
@@ -3341,7 +3600,8 @@ function validarPetBackup(p, idPadrao) {
   const limpo = {
     id: Number.isInteger(Number(p.id)) && Number(p.id) > 0 ? Number(p.id) : idPadrao,
     nome: texto(p.nome, 60),
-    especie: ['cao','gato'].includes(p.especie) ? p.especie : 'cao',
+    especie: ['cao','gato','outro'].includes(p.especie) ? p.especie : 'cao',
+    especieOutro: texto(p.especieOutro, 40),
     raca: texto(p.raca, 60),
     tamanho: TAM[p.tamanho] ? p.tamanho : 'm',
     pesoKg: Number.isFinite(Number(p.pesoKg)) && Number(p.pesoKg) > 0 && Number(p.pesoKg) <= 200 ? Number(p.pesoKg) : '',
@@ -3380,11 +3640,11 @@ function validarPetBackup(p, idPadrao) {
 }
 
 function validarBackup(dados) {
-  if (!dados || typeof dados !== 'object' || dados.app !== BACKUP_APP || ![1, 2].includes(dados.version))
+  if (!dados || typeof dados !== 'object' || dados.app !== BACKUP_APP || ![1, 2, 3].includes(dados.version))
     throw new Error('Arquivo de backup não reconhecido.');
   const texto = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
   // v1: um pet só em dados.pet. v2: lista em dados.pets.
-  const listaBruta = dados.version === 2 ? dados.pets : [dados.pet];
+  const listaBruta = dados.version === 1 ? [dados.pet] : dados.pets;
   if (!Array.isArray(listaBruta) || !listaBruta.length || listaBruta.length > 50)
     throw new Error('Backup sem pets válidos.');
   const petsLimpos = listaBruta.map((p, i) => validarPetBackup(p, i + 1));
@@ -3396,17 +3656,26 @@ function validarBackup(dados) {
   if (!Array.isArray(dados.vacinas) || dados.vacinas.length > 5000) throw new Error('Backup com vacinas inválidas.');
   const idsValidos = new Set(CATALOGO.map(v => v.id));
   const vacinas = dados.vacinas.map(v => {
-    if (!v || typeof v !== 'object' || !idsValidos.has(v.vacinaId) || !parseLocalDate(v.data))
+    if (!v || typeof v !== 'object' || !parseLocalDate(v.data))
       throw new Error('Backup contém uma vacina inválida.');
     const petId = petsLimpos.some(p => p.id === Number(v.petId)) ? Number(v.petId) : petsLimpos[0].id;
-    return {
+    const base = {
       id: typeof v.id === 'string' && v.id ? v.id.slice(0,80) : uuid(),
       petId,
-      vacinaId: v.vacinaId,
       data: String(v.data).slice(0,10),
       dose: Number.isInteger(v.dose) && v.dose > 0 ? v.dose : 1,
       obs: texto(v.obs, 200)
     };
+    if (v.personalizada === true || v.vacinaId === 'personalizada') {
+      const nome = texto(v.nome, 80).trim();
+      if (!nome || !parseLocalDate(v.validade))
+        throw new Error('Backup contém uma vacina personalizada inválida.');
+      return { ...base, vacinaId: 'personalizada', personalizada: true,
+        nome, validade: String(v.validade).slice(0,10) };
+    }
+    if (!idsValidos.has(v.vacinaId))
+      throw new Error('Backup contém uma vacina inválida.');
+    return { ...base, vacinaId: v.vacinaId };
   });
   if (new Set(vacinas.map(v => v.id)).size !== vacinas.length) throw new Error('Backup contém registros duplicados.');
   const petAtivoId = petsLimpos.some(p => p.id === Number(dados.petAtivoId))
@@ -3601,13 +3870,14 @@ function gerarNumeroRG() {
 function atualizarRotuloPolivalente() {
   const chip = document.getElementById('ob-chip-polivalente');
   if (chip) chip.textContent = pet.especie === 'gato' ? '💉 V3/V4/V5 polivalente' : '💉 V8/V10 polivalente';
+  atualizarCamposEspecie();
 }
 
 function atualizarMiniRG() {
   const nome = document.getElementById('ob-mini-nome');
   if (!nome) return;
   nome.textContent = pet.nome || 'Seu pet';
-  const especie = pet.especie === 'gato' ? '🐱 Gato' : '🐕 Cão';
+  const especie = especieEmoji(pet) + ' ' + especieRotulo(pet);
   document.getElementById('ob-mini-sub').textContent = especie + (pet.raca ? ' · ' + pet.raca : '') + (pet.cor ? ' · ' + pet.cor : '');
   document.getElementById('ob-mini-tutor').textContent =
     [pet.tutorNome, pet.tutorCidade].filter(Boolean).join(' · ') || 'Tutor';
@@ -3623,6 +3893,7 @@ function preencherOnboarding() {
   document.getElementById('ob-tutor-telefone').value = pet.tutorTelefone || '';
   document.getElementById('ob-tutor-cidade').value = pet.tutorCidade || '';
   document.getElementById('ob-nome').value = pet.nome || '';
+  document.getElementById('ob-especie-outro').value = pet.especieOutro || '';
   document.getElementById('ob-raca').value = pet.raca || '';
   document.getElementById('ob-sexo').value = pet.sexo || '';
   document.getElementById('ob-peso').value = pet.pesoKg || '';
@@ -3637,6 +3908,7 @@ function preencherOnboarding() {
     const sel = c.dataset.obEspecie === pet.especie;
     c.classList.toggle('sel', sel); c.setAttribute('aria-pressed', sel ? 'true' : 'false');
   });
+  atualizarCamposEspecie();
   document.getElementById('ob-data-polivalente').value = pet.partidaPolivalenteData || '';
   document.getElementById('ob-data-antirrabica').value = pet.partidaAntirrabicaData || '';
   document.getElementById('ob-data-vermifugo').value = pet.partidaVermifugoData || '';
@@ -3666,6 +3938,7 @@ function sincronizarOnboarding() {
   pet.tutorTelefone = document.getElementById('ob-tutor-telefone').value.trim().slice(0,20);
   pet.tutorCidade = document.getElementById('ob-tutor-cidade').value.trim().slice(0,60);
   pet.nome = document.getElementById('ob-nome').value.trim().slice(0,60);
+  pet.especieOutro = document.getElementById('ob-especie-outro').value.trim().slice(0,40);
   pet.raca = document.getElementById('ob-raca').value.trim().slice(0,60);
   pet.sexo = document.getElementById('ob-sexo').value;
   pet.cor = document.getElementById('ob-cor').value.trim().slice(0,40);
@@ -3780,7 +4053,7 @@ function obToggleSaude(chave) {
    Idempotente: voltar e mudar a data atualiza o mesmo registro;
    desmarcar remove só o registro criado no cadastro inicial. */
 async function sincronizarVacinasPartida() {
-  const itens = [
+  const itens = pet.especie === 'outro' ? [] : [
     { marcada: pet.partidaPolivalente, data: pet.partidaPolivalenteData,
       vacinaId: pet.especie === 'gato' ? 'v3felina' : 'v10', rotulo: 'polivalente' },
     { marcada: pet.partidaAntirrabica, data: pet.partidaAntirrabicaData,
@@ -4127,6 +4400,9 @@ function calcularEstadoWidget() {
       titulo: emSerie ? 'Próxima dose chegando' : 'Vacina vencendo',
       detalhe: x.vac.nome + ' · ' + (emSerie ? 'próxima dose ' : 'vence ') + quando + ' · ' + fmtDate(x.r.proxima) };
   }
+  if (!x.vac && x.pet.especie === 'outro')
+    return { ...base, estado: 'ok', titulo: 'Sem vacinas cadastradas',
+      detalhe: 'Adicione uma vacina com validade no app' };
   return { ...base, estado: 'ok', titulo: 'Tudo em dia',
     detalhe: x.vac ? 'Próxima: ' + x.vac.nome + ' · ' + fmtDate(x.r.proxima)
                    : 'Vacinas essenciais em dia' };

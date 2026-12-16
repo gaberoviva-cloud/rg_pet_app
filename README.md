@@ -1,6 +1,6 @@
 # RG do Pet — app Android (Capacitor)
 
-Mesmo app web (pasta `www/`, v1.5.1) dentro de uma casca nativa
+Mesmo app web (pasta `www/`, v1.6.0) dentro de uma casca nativa
 Android via Capacitor. O APK é compilado na nuvem pelo GitHub Actions —
 não precisa de PC.
 
@@ -31,9 +31,13 @@ app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
   trocar de versão, exporte o backup JSON dentro do próprio app.
 - O service worker do PWA não roda dentro do APK (guard no `index.html`),
   para nunca prender o app numa versão velha.
-- A v1.5.1 é polimento visual: PDF currículo em uma folha só, orelhas
-  alinhadas ao círculo da foto (gato pontudo com bigode; cachorro com
-  orelhas marrons caídas e coleira teal com plaquinha dourada).
+- A v1.6.0 corrige as orelhas para trás do círculo da foto (simétricas,
+  sem tampar a foto), troca o ícone do lançador pela identidade do app
+  (quadrado roxo com patinha branca), adiciona a espécie "Outro" com
+  campo livre (coelho, calopsita, tartaruga…) e vacina personalizada
+  fora da lista, com data de aplicação e validade informadas pelo tutor
+  (entra no widget, nas notificações, no verso do RG e no PDF).
+  Backup passa ao formato v3; backups v1 e v2 continuam importando.
 - A v1.5.0 trouxe multi-pet completo, várias notas por pet, corte de foto de
   perfil, PNG direto na galeria, PDF e backup direto em Downloads, PDF em
   formato de currículo do animal e o APK publicado também como asset
