@@ -690,14 +690,12 @@ img, svg { max-width: 100%; }
   font-size: 9px; font-weight: 800; letter-spacing: 1.3px;
   padding: 3px 7px; text-transform: uppercase; pointer-events: none;
 }
-.rg-photo-frame { position: relative; flex-shrink: 0; width: 104px; height: 104px; display:flex; align-items:center; justify-content:center; }
-.rg-ears { position:absolute; inset:-4px -8px auto -8px; width:120px; height:104px; z-index:0; pointer-events:none; overflow:visible; }
-.rg-ears-cat, .rg-ears-outro { display:none; }
-.rg-flip-wrap.gato .rg-ears-dog, .rg-flip-wrap.outro .rg-ears-dog { display:none; }
-.rg-flip-wrap.gato .rg-ears-cat { display:block; }
-.rg-flip-wrap.outro .rg-ears-outro { display:block; }
-.rg-ears-fundo { z-index:0 !important; }
-.rg-ears-frente { z-index:2 !important; }
+.rg-photo-frame { position: relative; flex-shrink: 0; width: 148px; height: 131px; }
+.rg-moldura { position:absolute; inset:0; width:148px; height:131px; z-index:2; pointer-events:none; overflow:visible; filter:drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+.rg-moldura-cat, .rg-moldura-outro { display:none; }
+.rg-flip-wrap.gato .rg-moldura-dog, .rg-flip-wrap.outro .rg-moldura-dog { display:none; }
+.rg-flip-wrap.gato .rg-moldura-cat { display:block; }
+.rg-flip-wrap.outro .rg-moldura-outro { display:block; }
 .rg-topbar {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 8px;
@@ -711,12 +709,12 @@ img, svg { max-width: 100%; }
   color: #c4b5fd; background: rgba(167,139,250,0.14);
   padding: 3px 9px; border-radius: 20px; border: 1px solid rgba(167,139,250,0.3);
 }
-.rg-main { display: flex; gap: 13px; align-items: center; flex: 1; min-height: 0; min-width:0; }
+.rg-main { display: flex; gap: 8px; align-items: center; flex: 1; min-height: 0; min-width:0; }
 .rg-photo {
-  position:relative; z-index:1; width: 88px; height: 88px; border-radius: 50%;
+  position:absolute; z-index:1; left:50%; top:50.7%; transform:translate(-50%,-50%);
+  width: 84px; height: 84px; border-radius: 50%;
   background: rgba(255,255,255,0.10);
-  border: 3px solid #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,0.25);
-  overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
 }
 .rg-photo img { width: 100%; height: 100%; object-fit: cover; display: none; }
 .rg-photo svg { width: 38px; height: 38px; opacity: 0.4; }
@@ -981,7 +979,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .ob-step-label { font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:var(--text-3); margin-top:8px; }
 .ob-scroll { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 16px 24px; }
 .ob-mini { display:flex; gap:12px; align-items:center; background:linear-gradient(145deg,#1a0e2e,#0d1b2a); color:#fff; border:1px solid rgba(167,139,250,.25); border-radius:var(--radius); padding:14px; margin-bottom:18px; box-shadow:0 0 32px rgba(124,92,191,.14); }
-.ob-mini-photo { width:58px; height:58px; border-radius:50%; overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.16); font-size:26px; }
+.ob-mini-photo { position:relative; width:58px; height:58px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.08); border:3px solid #f0bd4f; box-shadow:0 0 0 2px #a8741a; font-size:26px; }
+.ob-mini-photo::after { content:''; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); width:11px; height:11px; border-radius:50%; background:#f2c14e; border:2px solid #a8741a; }
+.ob-mini-photo img { border-radius:50%; }
 .ob-mini-photo img { width:100%; height:100%; object-fit:cover; display:none; }
 .ob-mini-kicker { font-size:9px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:rgba(255,255,255,.42); }
 .ob-mini-name { font-size:20px; font-weight:800; line-height:1.15; overflow-wrap:anywhere; }
@@ -1059,8 +1059,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .crop-palco:active{cursor:grabbing}.crop-palco canvas{width:100%;height:100%;display:block}
 .crop-circulo{position:absolute;inset:7%;border:3px solid rgba(255,255,255,.92);border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.42);pointer-events:none}
 .crop-zoom{width:100%;accent-color:var(--accent-dim);height:44px}
-.rg-photo-frame{width:118px;height:112px}
-.rg-ears{inset:-10px -16px auto -16px;width:150px;height:128px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
 .vac-personalizada-btn{margin-bottom:12px}
 .vac-acoes{display:flex;gap:6px;flex-shrink:0}
 .campo-outro{display:none}
@@ -1080,15 +1078,10 @@ button { -webkit-tap-highlight-color: transparent; }
 <!-- ═══ TOP BAR ═══ -->
 <header id="top-bar">
   <div class="bar-logo">
-    <!-- Paw SVG logo -->
-    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="32" height="32" rx="10" fill="var(--accent-dim)"/>
-      <!-- Dog paw -->
-      <ellipse cx="16" cy="19" rx="5.5" ry="4.5" fill="white"/>
-      <ellipse cx="10.5" cy="15.5" rx="2.2" ry="2.8" fill="white"/>
-      <ellipse cx="21.5" cy="15.5" rx="2.2" ry="2.8" fill="white"/>
-      <ellipse cx="13" cy="12.5" rx="2" ry="2.5" fill="white"/>
-      <ellipse cx="19" cy="12.5" rx="2" ry="2.5" fill="white"/>
+    <!-- Logo: cachorro e gato de linha (mesmo icone do lancador) -->
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#7c5cbf"/>
+      <g transform="translate(1.5 3) scale(0.27)" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M30 36 C22 34 17 42 19 54 C20 63 26 67 30 62 C28 53 28 44 30 36 Z"/><path d="M48 36 C55 34 59 41 58 52 C57 61 52 65 48 60 C50 52 50 43 48 36 Z"/><path d="M29 44 C29 35 34 30 39 30 C44 30 49 35 49 44 C49 56 45 68 39 68 C33 68 29 56 29 44 Z"/><path d="M35.5 57 C35.5 54.5 42.5 54.5 42.5 57 C42.5 59.5 35.5 59.5 35.5 57 Z" fill="#ffffff"/><path d="M62 46 L60 30 L71 39 C72 38 74 38 75 39 L86 30 L84 46 C86 58 81 71 73 71 C65 71 60 58 62 46 Z"/><path d="M71 61 L75 61 L73 64 Z" fill="#ffffff"/><path d="M61 59 L56 57 M61 63 L56 64 M85 59 L90 57 M85 63 L90 64"/><circle cx="35" cy="47" r="2.3" fill="#ffffff" stroke="none"/><circle cx="43" cy="47" r="2.3" fill="#ffffff" stroke="none"/><circle cx="68" cy="54" r="2.3" fill="#ffffff" stroke="none"/><circle cx="78" cy="54" r="2.3" fill="#ffffff" stroke="none"/></g>
     </svg>
     <span class="bar-logo-text">RG <span>Pet</span></span>
   </div>
@@ -1135,57 +1128,54 @@ button { -webkit-tap-highlight-color: transparent; }
           </div>
           <div class="rg-main">
             <div class="rg-photo-frame">
-              <!-- Orelhas ATRÁS do círculo (z-index 0): só a parte externa aparece.
-                   Centro do círculo em x=75; cada forma da direita é o espelho
-                   exato da esquerda (x -> 150-x), conferido por coordenadas. -->
-              <svg class="rg-ears rg-ears-dog rg-ears-fundo" viewBox="0 0 150 128" aria-hidden="true">
-                <!-- Cachorro: orelhas marrons caídas ancoradas no topo dos lados,
-                     pendendo por fora das laterais, como a arte de referência -->
-                <path d="M54 26 C40 12 16 14 9 34 C2 54 6 88 20 100 C31 109 42 101 43 82 C44 60 46 40 54 26 Z" fill="#7c4a2d" stroke="#f3d2ae" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M48 30 C38 21 23 23 17 34 C26 28 38 31 46 40 C46 36 47 33 48 30 Z" fill="#5d3520"/>
-                <path d="M18 52 C13 68 16 88 25 94 C31 97 36 90 35 77 C34 63 28 53 18 52 Z" fill="#c98a5a"/>
-                <path d="M96 26 C110 12 134 14 141 34 C148 54 144 88 130 100 C119 109 108 101 107 82 C106 60 104 40 96 26 Z" fill="#7c4a2d" stroke="#f3d2ae" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M102 30 C112 21 127 23 133 34 C124 28 112 31 104 40 C104 36 103 33 102 30 Z" fill="#5d3520"/>
-                <path d="M132 52 C137 68 134 88 125 94 C119 97 114 90 115 77 C116 63 122 53 132 52 Z" fill="#c98a5a"/>
+              <!-- Moldura v1.6.1: peca unica (anel dourado + orelhas POR FORA do anel,
+                   simetricas, guizo/bigode/patinha na base), acima da foto sem tampar o centro -->
+              <svg class="rg-moldura rg-moldura-dog" viewBox="0 0 160 142" aria-hidden="true">
+              <path d="M55 31 C44 21 28 23 22 36 C16 49 18 68 27 82 C30 87 37 86 39 78 C42 62 45 42 55 31 Z" fill="#a9713f" stroke="#6e421f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M 105 31 C 116 21 132 23 138 36 C 144 49 142 68 133 82 C 130 87 123 86 121 78 C 118 62 115 42 105 31 Z" fill="#a9713f" stroke="#6e421f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M24 40 C20 52 21 68 28 79 C23 66 22 52 24 40 Z" fill="#8a5527"/>
+              <path d="M 136 40 C 140 52 139 68 132 79 C 137 66 138 52 136 40 Z" fill="#8a5527"/>
+              <path d="M42 38 C36 32 29 32 26 38 C31 38 37 41 40 46 C40 43 41 40 42 38 Z" fill="#e8a0a8"/>
+              <path d="M 118 38 C 124 32 131 32 134 38 C 129 38 123 41 120 46 C 120 43 119 40 118 38 Z" fill="#e8a0a8"/>
+              <circle cx="80" cy="72" r="49" fill="none" stroke="#a8741a" stroke-width="9"/>
+              <circle cx="80" cy="72" r="49" fill="none" stroke="#f0bd4f" stroke-width="5.5"/>
+              <path d="M45.4 37.4 A49 49 0 0 1 80.0 23.0" fill="none" stroke="#ffe3a3" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+              <path d="M80 118 L80 124" fill="none" stroke="#a8741a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="80" cy="131" r="8" fill="#f2c14e" stroke="#a8741a" stroke-width="2.5"/>
+              <path d="M74 134 L86 134" fill="none" stroke="#a8741a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="80" cy="128" r="1.8" fill="#a8741a"/>
               </svg>
-              <svg class="rg-ears rg-ears-cat rg-ears-fundo" viewBox="0 0 150 128" aria-hidden="true">
-                <!-- Gato: orelhas pontudas saindo dos cantos superiores, atrás do círculo -->
-                <path d="M16 62 C18 38 22 16 28 4 C40 16 52 26 60 34 C45 41 29 49 16 62 Z" fill="#fff7ed" stroke="#8a5a33" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M25 50 C26 34 28 21 30 14 C38 22 45 28 50 32 C41 37 32 42 25 50 Z" fill="#f9a8c9"/>
-                <path d="M32 33 l7 -2 M33 40 l7 -1" stroke="#8a5a33" stroke-width="2" stroke-linecap="round" fill="none"/>
-                <path d="M134 62 C132 38 128 16 122 4 C110 16 98 26 90 34 C105 41 121 49 134 62 Z" fill="#fff7ed" stroke="#8a5a33" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M125 50 C124 34 122 21 120 14 C112 22 105 28 100 32 C109 37 118 42 125 50 Z" fill="#f9a8c9"/>
-                <path d="M118 33 l-7 -2 M117 40 l-7 -1" stroke="#8a5a33" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <svg class="rg-moldura rg-moldura-cat" viewBox="0 0 160 142" aria-hidden="true">
+              <path d="M34 54 C34 36 36 20 41 9 C50 20 60 27 68 31 C56 37 44 45 34 54 Z" fill="#e9b558" stroke="#8a5a1e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M 126 54 C 126 36 124 20 119 9 C 110 20 100 27 92 31 C 104 37 116 45 126 54 Z" fill="#e9b558" stroke="#8a5a1e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M41 44 C41 32 42 23 44 17 C49 24 55 29 60 32 C53 35 46 39 41 44 Z" fill="#f4a7bc"/>
+              <path d="M 119 44 C 119 32 118 23 116 17 C 111 24 105 29 100 32 C 107 35 114 39 119 44 Z" fill="#f4a7bc"/>
+              <path d="M46 30 L52 27 M47 36 L53 34" fill="none" stroke="#fff3e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M 114 30 L 108 27 M 113 36 L 107 34" fill="none" stroke="#fff3e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="80" cy="72" r="49" fill="none" stroke="#a8741a" stroke-width="9"/>
+              <circle cx="80" cy="72" r="49" fill="none" stroke="#f0bd4f" stroke-width="5.5"/>
+              <path d="M45.4 37.4 A49 49 0 0 1 80.0 23.0" fill="none" stroke="#ffe3a3" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+              <path d="M38 94 L10 88" fill="none" stroke="#fff7ed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M36 100 L7 100" fill="none" stroke="#fff7ed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M38 106 L11 113" fill="none" stroke="#fff7ed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M 122 94 L 150 88" fill="none" stroke="#fff7ed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M 124 100 L 153 100" fill="none" stroke="#fff7ed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M 122 106 L 149 113" fill="none" stroke="#fff7ed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
               </svg>
-              <svg class="rg-ears rg-ears-outro rg-ears-fundo" viewBox="0 0 150 128" aria-hidden="true">
-                <!-- Outro animal: orelhinhas redondas e neutras, atrás do círculo -->
-                <circle cx="34" cy="30" r="17" fill="#c4b5fd" stroke="#fff7ed" stroke-width="3"/>
-                <circle cx="34" cy="30" r="8.5" fill="#f9a8c9"/>
-                <circle cx="116" cy="30" r="17" fill="#c4b5fd" stroke="#fff7ed" stroke-width="3"/>
-                <circle cx="116" cy="30" r="8.5" fill="#f9a8c9"/>
-              </svg>
-              <!-- Detalhes NA FRENTE, só na base do círculo: coleira, bigode/focinho, patinha -->
-              <svg class="rg-ears rg-ears-dog rg-ears-frente" viewBox="0 0 150 128" aria-hidden="true">
-                <path d="M37 94 A49 49 0 0 0 113 94 L106 104 A40 40 0 0 1 44 104 Z" fill="#0e7c86" stroke="#083f46" stroke-width="2" stroke-linejoin="round"/>
-                <polygon points="75,103 83,112 75,121 67,112" fill="#f5c542" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>
-                <circle cx="75" cy="108" r="1.8" fill="#8a5a00"/>
-              </svg>
-              <svg class="rg-ears rg-ears-cat rg-ears-frente" viewBox="0 0 150 128" aria-hidden="true">
-                <g stroke="#fff7ed" stroke-width="2.6" stroke-linecap="round" fill="none">
-                  <path d="M38 104 L8 98"/><path d="M38 109 L6 109"/><path d="M40 114 L10 120"/>
-                  <path d="M112 104 L142 98"/><path d="M112 109 L144 109"/><path d="M110 114 L140 120"/>
-                </g>
-                <ellipse cx="75" cy="116" rx="4" ry="2.6" fill="#f28bb4" stroke="#8a5a33" stroke-width="1.4"/>
-                <path d="M75 119 q0 3 -4 3 M75 119 q0 3 4 3" stroke="#fff7ed" stroke-width="2" stroke-linecap="round" fill="none"/>
-              </svg>
-              <svg class="rg-ears rg-ears-outro rg-ears-frente" viewBox="0 0 150 128" aria-hidden="true">
-                <g fill="#f5c542" stroke="#b8860b" stroke-width="1.4">
-                  <ellipse cx="75" cy="118" rx="9" ry="6.5"/>
-                  <ellipse cx="61" cy="109" rx="3.6" ry="4.8"/>
-                  <ellipse cx="89" cy="109" rx="3.6" ry="4.8"/>
-                  <ellipse cx="68" cy="103" rx="3.2" ry="4.2"/>
-                  <ellipse cx="82" cy="103" rx="3.2" ry="4.2"/>
-                </g>
+              <svg class="rg-moldura rg-moldura-outro" viewBox="0 0 160 142" aria-hidden="true">
+              <circle cx="32" cy="34" r="15" fill="#c9a86a" stroke="#8a5a1e" stroke-width="3"/>
+              <circle cx="32" cy="34" r="7.5" fill="#f4a7bc"/>
+              <circle cx="128" cy="34" r="15" fill="#c9a86a" stroke="#8a5a1e" stroke-width="3"/>
+              <circle cx="128" cy="34" r="7.5" fill="#f4a7bc"/>
+              <circle cx="80" cy="72" r="49" fill="none" stroke="#a8741a" stroke-width="9"/>
+              <circle cx="80" cy="72" r="49" fill="none" stroke="#f0bd4f" stroke-width="5.5"/>
+              <path d="M45.4 37.4 A49 49 0 0 1 80.0 23.0" fill="none" stroke="#ffe3a3" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="80" cy="128" r="11" fill="#f2c14e" stroke="#a8741a" stroke-width="2.5"/>
+              <ellipse cx="80" cy="131.5" rx="4.6" ry="3.4" fill="#7c5cbf" stroke="none" stroke-width="0"/>
+              <ellipse cx="73.5" cy="126.5" rx="1.9" ry="2.5" fill="#7c5cbf" stroke="none" stroke-width="0"/>
+              <ellipse cx="86.5" cy="126.5" rx="1.9" ry="2.5" fill="#7c5cbf" stroke="none" stroke-width="0"/>
+              <ellipse cx="76.8" cy="123.8" rx="1.9" ry="2.5" fill="#7c5cbf" stroke="none" stroke-width="0"/>
+              <ellipse cx="83.2" cy="123.8" rx="1.9" ry="2.5" fill="#7c5cbf" stroke="none" stroke-width="0"/>
               </svg>
               <div class="rg-photo" id="rg-photo-wrap">
               <img id="rg-photo-img" alt="Foto do pet">
@@ -1496,7 +1486,7 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="card"><div class="card-header"><span class="card-title">Pet ativo</span></div>
       <p class="backup-note">Excluir remove cadastro, vacinas e notas deste pet. Os outros pets e o tutor ficam.</p>
       <button type="button" class="btn btn-ghost" style="color:var(--late)" onclick="excluirPetAtivo()">Excluir pet ativo</button></div>
-    <p class="version-note">RG do Pet · versão 1.6.0</p>
+    <p class="version-note">RG do Pet · versão 1.6.1</p>
   </section>
 
   <!-- ════════════════════════════════
