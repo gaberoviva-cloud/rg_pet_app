@@ -54,4 +54,7 @@
          POST_NOTIFICATIONS e RECEIVE_BOOT_COMPLETED vêm do plugin
          @capacitor/local-notifications. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Salvar na galeria/Downloads em Android antigo; no novo o MediaStore dispensa. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
 </manifest>

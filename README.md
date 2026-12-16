@@ -1,6 +1,6 @@
 # RG do Pet — app Android (Capacitor)
 
-Mesmo app web (pasta `www/`, v1.4.0) dentro de uma casca nativa
+Mesmo app web (pasta `www/`, v1.5.0) dentro de uma casca nativa
 Android via Capacitor. O APK é compilado na nuvem pelo GitHub Actions —
 não precisa de PC.
 
@@ -11,8 +11,8 @@ não precisa de PC.
 2. Ao subir na branch `main`, o workflow **Build APK** roda sozinho
    (aba **Actions** do repositório). Também dá pra rodar na mão em
    Actions → Build APK → Run workflow.
-3. Quando terminar (ícone verde), abra a execução e baixe o artefato
-   **rg-do-pet-apk** — dentro vem o `app-debug.apk`.
+3. Quando terminar (ícone verde), baixe o `rg-do-pet.apk` da release
+   **apk-latest** (ou o artefato **rg-do-pet-apk** da execução).
 4. Instale o APK no celular (o Android vai pedir permissão para instalar
    de fontes desconhecidas na primeira vez).
 
@@ -31,7 +31,9 @@ app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
   trocar de versão, exporte o backup JSON dentro do próprio app.
 - O service worker do PWA não roda dentro do APK (guard no `index.html`),
   para nunca prender o app numa versão velha.
-- A v1.4.0 traz RG 4:3 frente/verso sem sobreposição, widget com foto do pet,
-  backup com opção de salvar ou enviar, PDF A4 completo e lembretes de vacina
-  todos os dias às 12:30 e às 19:30 quando houver vacina vencendo em até
-  45 dias, atrasada ou sem registro (com permissão de notificação do Android).
+- A v1.5.0 traz multi-pet completo, várias notas por pet, corte de foto de
+  perfil, PNG direto na galeria, PDF e backup direto em Downloads, PDF em
+  formato de currículo do animal e o APK publicado também como asset
+  `rg-do-pet.apk` da release fixa `apk-latest`. Lembretes de vacina todos os
+  dias às 12:30 e às 19:30 quando houver vacina vencendo em até 45 dias,
+  atrasada ou sem registro, considerando todos os pets.

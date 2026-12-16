@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WidgetVacinasPlugin.class);
+        registerPlugin(SalvarMidiaPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

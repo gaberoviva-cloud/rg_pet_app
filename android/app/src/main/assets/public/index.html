@@ -1023,7 +1023,7 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-width:420px) { .partida-row { grid-template-columns:1fr; } }
 @media print {
   #top-bar, #nav, #install-bar, #toast, #onboarding, .btn-row, .pg-title, .pg-sub,
-  .rg-flip-hint, .widget-sugestao, .notif-card, .rg-actions, #modal-backup, #modal-pdf,
+  .rg-flip-hint, .widget-sugestao, .notif-card, .rg-actions, #modal-backup, #modal-pdf, #modal-corte, #modal-nota, #modal-autorizacao,
   #screen-pet, #screen-vacinas, #screen-notas, #screen-explorar { display: none !important; }
   html, body { overflow: visible; background: #fff; }
   #main { position: static; overflow: visible; }
@@ -1036,6 +1036,36 @@ button { -webkit-tap-highlight-color: transparent; }
     box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
 }
+
+/* v1.5: multi-pet, notas, corte e autorizações */
+.pets-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin-bottom:12px}
+.pet-card{position:relative;text-align:left;background:var(--bg-2);border:2px solid var(--border);border-radius:18px;padding:12px;cursor:pointer;color:var(--text);font:inherit;min-width:0}
+.pet-card.ativo{border-color:var(--accent-dim);box-shadow:0 0 0 3px var(--accent-glow)}
+.pet-card img,.pet-card .pet-sem-foto{width:58px;height:58px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--bg-3);font-size:28px;margin-bottom:8px}
+.pet-card .pet-nome{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+.pet-card .pet-sub{font-size:11px;color:var(--text-3);font-weight:600;overflow-wrap:anywhere}
+.pet-card .pet-status{font-size:11px;font-weight:800;margin-top:6px}
+.pet-card .pet-ativo{position:absolute;top:8px;right:8px;background:var(--accent-dim);color:#fff;border-radius:99px;padding:2px 8px;font-size:9px;font-weight:800;text-transform:uppercase}
+.pet-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:132px;border-style:dashed;color:var(--accent);font-weight:800}
+.nota-card{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:10px}
+.nota-topo{display:flex;gap:8px;align-items:flex-start}.nota-titulo{flex:1;font-weight:800;overflow-wrap:anywhere}
+.nota-cat{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--accent)}
+.nota-texto{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text-2);font-size:13.5px;margin-top:6px}
+.nota-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.nota-acoes .btn{width:auto;min-height:40px;padding:8px 13px}
+.crop-palco{position:relative;width:min(82vw,340px);aspect-ratio:1;margin:4px auto 14px;border-radius:22px;overflow:hidden;background:#111;touch-action:none;cursor:grab}
+.crop-palco:active{cursor:grabbing}.crop-palco canvas{width:100%;height:100%;display:block}
+.crop-circulo{position:absolute;inset:7%;border:3px solid rgba(255,255,255,.92);border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.42);pointer-events:none}
+.crop-zoom{width:100%;accent-color:var(--accent-dim);height:44px}
+.rg-photo-frame{width:118px;height:112px}
+.rg-ears{inset:-10px -16px auto -16px;width:150px;height:118px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.rg-face{padding:11px 14px 13px}
+.rg-back-main{gap:5px}
+.rg-vac-row{padding:5px 7px}.rg-detail-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rg-detail-row{padding:4px 6px}.rg-emergencia{margin-top:1px;padding:5px 8px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-tutor-linha{margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg-footer{margin-top:4px;min-height:14px;flex-shrink:0}
+.rg-front-grid{grid-template-columns:1.15fr 1fr .85fr}
+.rg-field .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1098,17 +1128,17 @@ button { -webkit-tap-highlight-color: transparent; }
           </div>
           <div class="rg-main">
             <div class="rg-photo-frame">
-              <svg class="rg-ears rg-ears-dog" viewBox="0 0 120 104" aria-hidden="true">
-                <path d="M28 18 C10 22 5 48 13 72 C17 85 31 88 37 76 C42 66 39 34 34 22 C32 18 31 17 28 18 Z" fill="#9a4a12"/>
-                <path d="M25 30 C16 36 14 55 19 69 C22 76 29 75 31 66 C33 56 31 38 28 31 Z" fill="#e8a06a"/>
-                <path d="M92 18 C110 22 115 48 107 72 C103 85 89 88 83 76 C78 66 81 34 86 22 C88 18 89 17 92 18 Z" fill="#9a4a12"/>
-                <path d="M95 30 C104 36 106 55 101 69 C98 76 91 75 89 66 C87 56 89 38 92 31 Z" fill="#e8a06a"/>
+              <svg class="rg-ears rg-ears-dog" viewBox="0 0 150 118" aria-hidden="true">
+                <path d="M42 12 C18 12 6 38 10 70 C13 96 31 110 43 98 C52 89 51 48 48 25 C47 16 46 12 42 12 Z" fill="#8a3f0d" stroke="#fcd9a8" stroke-width="3"/>
+                <path d="M38 28 C25 32 19 54 23 76 C25 89 35 93 40 82 C44 72 43 42 41 30 Z" fill="#f2b27d"/>
+                <path d="M108 12 C132 12 144 38 140 70 C137 96 119 110 107 98 C98 89 99 48 102 25 C103 16 104 12 108 12 Z" fill="#8a3f0d" stroke="#fcd9a8" stroke-width="3"/>
+                <path d="M112 28 C125 32 131 54 127 76 C125 89 115 93 110 82 C106 72 107 42 109 30 Z" fill="#f2b27d"/>
               </svg>
-              <svg class="rg-ears rg-ears-cat" viewBox="0 0 120 104" aria-hidden="true">
-                <path d="M24 42 C18 18 24 5 34 8 C45 11 51 25 49 39 C41 31 31 31 24 42 Z" fill="#6d4fc2"/>
-                <path d="M29 34 C27 22 30 15 35 17 C41 19 44 27 43 34 C38 29 33 29 29 34 Z" fill="#f9a8c9"/>
-                <path d="M96 42 C102 18 96 5 86 8 C75 11 69 25 71 39 C79 31 89 31 96 42 Z" fill="#6d4fc2"/>
-                <path d="M91 34 C93 22 90 15 85 17 C79 19 76 27 77 34 C82 29 87 29 91 34 Z" fill="#f9a8c9"/>
+              <svg class="rg-ears rg-ears-cat" viewBox="0 0 150 118" aria-hidden="true">
+                <path d="M28 54 C20 24 25 4 39 3 C54 2 66 22 63 44 C52 34 39 38 28 54 Z" fill="#5b3ea8" stroke="#d8ccff" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M34 43 C31 27 34 15 41 15 C49 15 55 27 54 39 C47 33 40 35 34 43 Z" fill="#f9a8c9"/>
+                <path d="M122 54 C130 24 125 4 111 3 C96 2 84 22 87 44 C98 34 111 38 122 54 Z" fill="#5b3ea8" stroke="#d8ccff" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M116 43 C119 27 116 15 109 15 C101 15 95 27 96 39 C103 33 110 35 116 43 Z" fill="#f9a8c9"/>
               </svg>
               <div class="rg-photo" id="rg-photo-wrap">
               <img id="rg-photo-img" alt="Foto do pet">
@@ -1127,7 +1157,7 @@ button { -webkit-tap-highlight-color: transparent; }
             </div>
           </div>
           <div class="rg-front-grid">
-            <div class="rg-field"><div class="l">Nascimento</div><div class="v" id="rg-nasc">—</div></div>
+            <div class="rg-field"><div class="l" id="rg-nasc-rotulo">Nascimento</div><div class="v" id="rg-nasc">—</div></div>
             <div class="rg-field"><div class="l">Nº do RG</div><div class="v" id="rg-numero">—</div></div>
             <div class="rg-field"><div class="l">Tutor</div><div class="v" id="rg-tutor">—</div></div>
           </div>
@@ -1237,7 +1267,8 @@ button { -webkit-tap-highlight-color: transparent; }
        ════════════════════════════════ -->
   <section class="screen" id="screen-pet">
     <h1 class="pg-title">Meus Pets</h1>
-    <div class="pg-sub">Perfil do pet e do tutor</div>
+    <div class="pg-sub">Toque num pet para trocar · perfil do pet ativo e do tutor</div>
+    <div class="pets-grade" id="pets-grade" aria-label="Lista de pets"></div>
 
     <div class="card">
       <!-- Foto -->
@@ -1402,14 +1433,17 @@ button { -webkit-tap-highlight-color: transparent; }
 
     <div class="card">
       <div class="card-header"><span class="card-title">Dados e backup</span></div>
-      <p class="backup-note">Os dados ficam salvos neste aparelho. Faça backup em JSON para trocar de celular ou recuperar o cadastro e as vacinas. Toque em Backup e escolha salvar no aparelho ou enviar para outro lugar.</p>
+      <p class="backup-note">Os dados ficam salvos neste aparelho. O backup JSON guarda todos os pets, vacinas e notas. Toque em Backup e escolha salvar em Downloads ou enviar para outro lugar.</p>
       <div class="btn-row" style="margin-top:0">
         <button type="button" class="btn btn-primary" onclick="abrirOpcoesBackup()">💾 Backup</button>
         <button type="button" class="btn btn-ghost" onclick="document.getElementById('input-backup').click()">Importar backup</button>
       </div>
       <input type="file" id="input-backup" accept="application/json,.json" hidden onchange="importarBackup(event)" aria-label="Selecionar arquivo de backup">
     </div>
-    <p class="version-note">RG do Pet · versão 1.4.0</p>
+    <div class="card"><div class="card-header"><span class="card-title">Pet ativo</span></div>
+      <p class="backup-note">Excluir remove cadastro, vacinas e notas deste pet. Os outros pets e o tutor ficam.</p>
+      <button type="button" class="btn btn-ghost" style="color:var(--late)" onclick="excluirPetAtivo()">Excluir pet ativo</button></div>
+    <p class="version-note">RG do Pet · versão 1.5.0</p>
   </section>
 
   <!-- ════════════════════════════════
@@ -1417,18 +1451,9 @@ button { -webkit-tap-highlight-color: transparent; }
        ════════════════════════════════ -->
   <section class="screen" id="screen-notas">
     <h2 class="pg-title">Anotações</h2>
-    <div class="pg-sub">Bloco de notas do pet</div>
-
-    <div class="card">
-      <div class="fld" style="margin:0">
-        <label for="ta-notas" class="card-title" style="display:block;margin-bottom:8px">Notas do pet</label>
-        <textarea id="ta-notas" placeholder="Anote alergias, medicamentos, comportamentos, contatos do veterinário…" oninput="autoSaveNotas()"></textarea>
-      </div>
-      <div class="saved-pill" id="saved-notas" style="margin-top:8px">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--ok)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        Salvo automaticamente
-      </div>
-    </div>
+    <div class="pg-sub" id="notas-sub">Notas do pet ativo</div>
+    <button type="button" class="btn btn-primary" style="margin-bottom:12px" onclick="novaNota()">＋ Nova nota</button>
+    <div id="notas-lista"></div>
   </section>
 
   <!-- ════════════════════════════════
@@ -1662,9 +1687,9 @@ button { -webkit-tap-highlight-color: transparent; }
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <h2 class="modal-title" id="modal-backup-title">Backup do RG do Pet</h2>
-    <p class="backup-note">O arquivo JSON guarda cadastro, foto, vacinas e notas. Para salvar em Documentos, o Android pode pedir permissão de arquivos.</p>
+    <p class="backup-note">O arquivo JSON guarda todos os pets, fotos, vacinas e notas. Salvar grava direto na pasta Downloads.</p>
     <div class="opcoes-sheet">
-      <button type="button" class="btn btn-primary" onclick="salvarBackupAparelho()"><span>💾 Salvar no aparelho<small>Grava o JSON na pasta Documentos</small></span></button>
+      <button type="button" class="btn btn-primary" onclick="salvarBackupAparelho()"><span>💾 Salvar em Downloads<small>Grava o JSON na pasta Downloads do celular</small></span></button>
       <button type="button" class="btn btn-ghost" onclick="enviarBackup()"><span>📤 Enviar / compartilhar<small>WhatsApp, e-mail, Drive ou outro app</small></span></button>
       <button type="button" class="btn btn-ghost" onclick="fecharSheet(null,'modal-backup');document.getElementById('input-backup').click()"><span>📥 Importar backup<small>Restaurar um arquivo JSON salvo antes</small></span></button>
       <button type="button" class="btn btn-ghost" onclick="fecharSheet(null,'modal-backup')">Cancelar</button>
@@ -1677,9 +1702,9 @@ button { -webkit-tap-highlight-color: transparent; }
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <h2 class="modal-title" id="modal-pdf-title">PDF completo do pet</h2>
-    <p class="backup-note">Relatório A4 com frente e verso do RG, dados do pet e do tutor, tabela de vacinas e notas. Para salvar em Documentos, o Android pode pedir permissão de arquivos.</p>
+    <p class="backup-note">Currículo do animal em PDF A4: resumo, identificação, saúde, vacinas, tutor e notas. Salvar grava direto na pasta Downloads.</p>
     <div class="opcoes-sheet">
-      <button type="button" class="btn btn-primary" onclick="salvarPDFAparelho()"><span>💾 Salvar PDF no aparelho<small>Grava na pasta Documentos</small></span></button>
+      <button type="button" class="btn btn-primary" onclick="salvarPDFAparelho()"><span>💾 Salvar PDF em Downloads<small>Grava o PDF na pasta Downloads do celular</small></span></button>
       <button type="button" class="btn btn-ghost" onclick="enviarPDF()"><span>🖨️ Enviar / imprimir PDF<small>Abre a folha do Android com imprimir e compartilhar</small></span></button>
       <button type="button" class="btn btn-ghost" onclick="fecharSheet(null,'modal-pdf')">Cancelar</button>
     </div>
@@ -1706,6 +1731,52 @@ button { -webkit-tap-highlight-color: transparent; }
     <input type="hidden" id="m-vac-id">
     <button type="button" class="btn btn-primary" id="btn-confirmar-dose" onclick="confirmarDose()" style="margin-top:6px">Confirmar Registro</button>
     <button type="button" class="btn btn-ghost" onclick="fecharModalDose()" style="margin-top:8px">Cancelar</button>
+  </div>
+</div>
+
+
+<!-- ═══ MODAL: AUTORIZAÇÃO PARA SALVAR ═══ -->
+<div class="modal-bg" id="modal-autorizacao" role="dialog" aria-modal="true" aria-labelledby="modal-autorizacao-title">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-autorizacao-title">Salvar no celular?</h2>
+    <p class="backup-note" id="autorizacao-texto">O RG do Pet vai salvar o arquivo no destino escolhido.</p>
+    <div class="opcoes-sheet">
+      <button type="button" class="btn btn-primary" id="btn-autorizacao-sim">Autorizar e salvar</button>
+      <button type="button" class="btn btn-ghost" id="btn-autorizacao-nao">Agora não</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: CORTAR FOTO ═══ -->
+<div class="modal-bg" id="modal-corte" role="dialog" aria-modal="true" aria-labelledby="modal-corte-title">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-corte-title">Cortar foto do pet</h2>
+    <p class="backup-note">Arraste a foto para posicionar o rostinho no círculo. Use o controle ou a pinça para aproximar.</p>
+    <div class="crop-palco" id="crop-palco"><canvas id="crop-canvas" width="640" height="640"></canvas><div class="crop-circulo" aria-hidden="true"></div></div>
+    <label for="crop-zoom" class="card-title">Zoom</label>
+    <input class="crop-zoom" type="range" id="crop-zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom da foto">
+    <div class="btn-row" style="margin-top:4px">
+      <button type="button" class="btn btn-ghost" onclick="cancelarCorteFoto()">Cancelar</button>
+      <button type="button" class="btn btn-primary" onclick="confirmarCorteFoto()">Usar esta foto</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: NOTA ═══ -->
+<div class="modal-bg" id="modal-nota" role="dialog" aria-modal="true" aria-labelledby="modal-nota-title" onclick="fecharSheet(event,'modal-nota')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-nota-title">Nova nota</h2>
+    <input type="hidden" id="nota-id">
+    <div class="fld"><label for="nota-titulo">Título</label><input type="text" id="nota-titulo" maxlength="80" placeholder="Ex: Alergia, remédio, comportamento"></div>
+    <div class="fld"><label for="nota-categoria">Categoria</label>
+      <select id="nota-categoria"><option value="geral">Geral</option><option value="saude">Saúde / alergia</option><option value="remedios">Remédios</option><option value="comportamento">Comportamento</option><option value="contatos">Contatos</option></select></div>
+    <div class="fld"><label for="nota-texto">Nota</label><textarea id="nota-texto" maxlength="5000" placeholder="Escreva a anotação…"></textarea></div>
+    <label class="partida-check" for="nota-fixada"><input type="checkbox" id="nota-fixada"> Fixar no topo (saúde/alergia pode aparecer no verso do RG)</label>
+    <button type="button" class="btn btn-primary" onclick="salvarNota()">Salvar nota</button>
+    <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="fecharSheet(null,'modal-nota')">Cancelar</button>
   </div>
 </div>
 
@@ -1786,7 +1857,7 @@ const CATALOGO = [
 function petPadrao() {
   return {
     id: 1, nome: '', especie: 'cao', raca: '', tamanho: 'm',
-    pesoKg: '', dataNascimento: '', nascimentoEstimado: false, foto: '', anotacoes: '',
+    pesoKg: '', dataNascimento: '', nascimentoEstimado: false, foto: '', anotacoes: '', notas: [],
     tutorNome: '', tutorTelefone: '', tutorCidade: '',
     sexo: '', cor: '', castrado: '', microchip: '', rgNumero: '',
     partidaPolivalente: false, partidaPolivalenteData: '',
@@ -1798,6 +1869,7 @@ function petPadrao() {
   };
 }
 let pet = petPadrao();
+let pets = [pet];
 let vacApp = [];
 let db = null;
 let vacTab = 'essencial';
@@ -1848,6 +1920,8 @@ function goScreen(name, btn) {
   document.getElementById('main').scrollTop = 0;
   if (name === 'vacinas') renderVacinas();
   if (name === 'rg')      renderRG();
+  if (name === 'pet')     renderGradePets();
+  if (name === 'notas')   renderNotas();
 }
 
 /* ──────────────────────────────────────────
@@ -1874,40 +1948,123 @@ function loadTheme() {
 /* ──────────────────────────────────────────
    FOTO
    ────────────────────────────────────────── */
+/* Corte de foto: arrastar + zoom (slider/pinça), saída 512x512. */
+let corte = null;
+function calculoCorte(largura, altura, zoom, dx, dy, ladoSaida) {
+  const lado = ladoSaida || 512;
+  const escalaBase = Math.max(lado / largura, lado / altura);
+  const escala = escalaBase * Math.max(1, zoom || 1);
+  const w = largura * escala, h = altura * escala;
+  const limitar = (v, tamanho) => Math.min(0, Math.max(lado - tamanho, v));
+  return {
+    escala, larguraDesenho: w, alturaDesenho: h,
+    x: limitar((lado - w) / 2 + (dx || 0), w),
+    y: limitar((lado - h) / 2 + (dy || 0), h)
+  };
+}
+
 async function handleFoto(e) {
   const f = e.target.files[0];
   e.target.value = '';
   if (!f) return;
   if (!f.type.startsWith('image/')) { toast('Selecione uma imagem válida.'); return; }
-  try {
-    pet.foto = await comprimirFoto(f);
-    applyFotoUI();
-    atualizarMiniRG();
-    autoSave();
-  } catch(err) {
-    toast('Não foi possível carregar essa foto.');
-  }
+  try { await abrirCorteFoto(f); }
+  catch(err) { toast('Não foi possível carregar essa foto.'); }
 }
 
-/* Reduz a foto antes de salvar: evita guardar a imagem cheia da câmera no IndexedDB. */
-function comprimirFoto(file) {
+function abrirCorteFoto(file) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
-      URL.revokeObjectURL(url);
-      const max = 512;
-      const escala = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(img.naturalWidth * escala));
-      canvas.height = Math.max(1, Math.round(img.naturalHeight * escala));
-      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-      resolve(canvas.toDataURL('image/jpeg', 0.82));
+      corte = { img, url, zoom: 1, dx: 0, dy: 0, ponteiros: new Map(), pincaDist: 0, resolve };
+      document.getElementById('crop-zoom').value = '1';
+      abrirSheet('modal-corte');
+      desenharCorte();
     };
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('imagem inválida')); };
     img.src = url;
   });
 }
+
+function desenharCorte() {
+  if (!corte) return;
+  const canvas = document.getElementById('crop-canvas');
+  const ctx = canvas.getContext('2d');
+  const c = calculoCorte(corte.img.naturalWidth, corte.img.naturalHeight,
+    corte.zoom, corte.dx, corte.dy, canvas.width);
+  corte.dx = c.x - (canvas.width - c.larguraDesenho) / 2;
+  corte.dy = c.y - (canvas.width - c.alturaDesenho) / 2;
+  ctx.fillStyle = '#111'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(corte.img, c.x, c.y, c.larguraDesenho, c.alturaDesenho);
+}
+
+function fecharCorteFoto() {
+  fecharSheet(null, 'modal-corte');
+  if (corte) { URL.revokeObjectURL(corte.url); corte = null; }
+}
+function cancelarCorteFoto() {
+  fecharCorteFoto();
+  toast('Foto anterior mantida.');
+}
+async function confirmarCorteFoto() {
+  if (!corte) return;
+  const saida = document.createElement('canvas');
+  saida.width = 512; saida.height = 512;
+  const c = calculoCorte(corte.img.naturalWidth, corte.img.naturalHeight,
+    corte.zoom, corte.dx, corte.dy, 512);
+  saida.getContext('2d').drawImage(corte.img, c.x, c.y, c.larguraDesenho, c.alturaDesenho);
+  pet.foto = saida.toDataURL('image/jpeg', 0.86);
+  fecharCorteFoto();
+  applyFotoUI();
+  atualizarMiniRG();
+  renderGradePets();
+  await persistPet(null);
+  agendarAtualizacaoWidget();
+  toast('Foto cortada e salva! 📷');
+}
+
+(function ligarCorteFoto() {
+  const palco = document.getElementById('crop-palco');
+  const zoom = document.getElementById('crop-zoom');
+  if (!palco || !zoom) return;
+  zoom.addEventListener('input', () => {
+    if (!corte) return;
+    corte.zoom = Number(zoom.value) || 1;
+    desenharCorte();
+  });
+  palco.addEventListener('pointerdown', e => {
+    if (!corte) return;
+    palco.setPointerCapture(e.pointerId);
+    corte.ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (corte.ponteiros.size === 2) {
+      const [a, b] = [...corte.ponteiros.values()];
+      corte.pincaDist = Math.hypot(a.x - b.x, a.y - b.y);
+    }
+  });
+  palco.addEventListener('pointermove', e => {
+    if (!corte || !corte.ponteiros.has(e.pointerId)) return;
+    const anterior = corte.ponteiros.get(e.pointerId);
+    corte.ponteiros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const fator = 512 / palco.clientWidth;
+    if (corte.ponteiros.size === 1) {
+      corte.dx += (e.clientX - anterior.x) * fator;
+      corte.dy += (e.clientY - anterior.y) * fator;
+    } else if (corte.ponteiros.size === 2) {
+      const [a, b] = [...corte.ponteiros.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (corte.pincaDist > 0) {
+        corte.zoom = Math.min(3, Math.max(1, corte.zoom * dist / corte.pincaDist));
+        zoom.value = String(corte.zoom);
+      }
+      corte.pincaDist = dist;
+    }
+    desenharCorte();
+  });
+  const soltar = e => { if (corte) { corte.ponteiros.delete(e.pointerId); corte.pincaDist = 0; } };
+  palco.addEventListener('pointerup', soltar);
+  palco.addEventListener('pointercancel', soltar);
+})();
 
 function applyFotoUI() {
   const img = document.getElementById('photo-preview');
@@ -1970,15 +2127,26 @@ function lerFormularioPet() {
   pet.partidaAntipulgas      = document.getElementById('in-partida-antipulgas').checked;
   pet.partidaAntipulgasData  = document.getElementById('in-partida-antipulgas-data').value;
   pet.partidaNaoSei          = document.getElementById('in-partida-nao-sei').checked;
-  pet.anotacoes      = document.getElementById('ta-notas').value;
+  sincronizarTutorCompartilhado();
+}
+
+function sincronizarTutorCompartilhado() {
+  pets.forEach(outro => {
+    if (outro === pet) return;
+    outro.tutorNome = pet.tutorNome;
+    outro.tutorTelefone = pet.tutorTelefone;
+    outro.tutorCidade = pet.tutorCidade;
+  });
 }
 
 function persistPet(pillId) {
   lerFormularioPet();
-  const snapshot = { ...pet };
+  const snapshot = { ...pet, notas: (pet.notas || []).map(n => ({ ...n })) };
+  const outros = pets.filter(o => o !== pet).map(o => ({ ...o, notas: (o.notas || []).map(n => ({ ...n })) }));
   saveQueue = saveQueue.then(async () => {
     try {
       await dbPut('pet', snapshot);
+      for (const outro of outros) await dbPut('pet', outro);
       if (pillId) flashSaved(pillId);
       updateHeaderChip();
       agendarAtualizacaoWidget();
@@ -2006,13 +2174,7 @@ function updateHeaderChip() {
 /* ──────────────────────────────────────────
    AUTO-SAVE NOTAS
    ────────────────────────────────────────── */
-let notasTimer = null;
-function autoSaveNotas() {
-  clearTimeout(notasTimer);
-  notasTimer = setTimeout(doNotasSave, 1000);
-}
-
-async function doNotasSave() { return persistPet('saved-notas'); }
+function autoSaveNotas() { renderNotas(); }
 
 /* ──────────────────────────────────────────
    LOAD PET
@@ -2040,16 +2202,34 @@ function preencherFormularioPet() {
   document.getElementById('in-partida-antipulgas').checked = !!pet.partidaAntipulgas;
   document.getElementById('in-partida-antipulgas-data').value = pet.partidaAntipulgasData || '';
   document.getElementById('in-partida-nao-sei').checked = !!pet.partidaNaoSei;
-  document.getElementById('ta-notas').value = pet.anotacoes || '';
   document.querySelectorAll('#screen-pet .chips .chip').forEach(c =>
     { const sel = c.dataset.val === pet.especie; c.classList.toggle('sel', sel); c.setAttribute('aria-pressed', sel ? 'true' : 'false'); }
   );
   applyFotoUI();
   updateHeaderChip();
+  renderGradePets();
+  renderNotas();
 }
 
-function normalizarPet(salvo) {
-  const p = { ...petPadrao(), ...(salvo || {}), id: 1 };
+function normalizarNota(n, indice) {
+  if (!n || typeof n !== 'object') return null;
+  const texto = String(n.texto || '').slice(0, 5000);
+  if (!texto.trim() && !String(n.titulo || '').trim()) return null;
+  return {
+    id: typeof n.id === 'string' && n.id ? n.id.slice(0, 80) : 'nota-' + indice + '-' + Math.random().toString(36).slice(2, 8),
+    titulo: String(n.titulo || 'Nota').slice(0, 80),
+    texto,
+    categoria: ['geral','saude','remedios','comportamento','contatos'].includes(n.categoria) ? n.categoria : 'geral',
+    fixada: n.fixada === true,
+    criadaEm: typeof n.criadaEm === 'string' ? n.criadaEm : '',
+    atualizadaEm: typeof n.atualizadaEm === 'string' ? n.atualizadaEm : ''
+  };
+}
+
+function normalizarPet(salvo, idPadrao) {
+  const base = petPadrao();
+  const p = { ...base, ...(salvo || {}) };
+  p.id = Number.isInteger(Number(p.id)) && Number(p.id) > 0 ? Number(p.id) : (idPadrao || 1);
   if (!['cao','gato'].includes(p.especie)) p.especie = 'cao';
   if (!TAM[p.tamanho]) p.tamanho = 'm';
   if (!['','macho','femea'].includes(p.sexo)) p.sexo = '';
@@ -2059,13 +2239,266 @@ function normalizarPet(salvo) {
   ['dataNascimento','partidaPolivalenteData','partidaAntirrabicaData','partidaVermifugoData','partidaAntipulgasData']
     .forEach(k => { p[k] = parseLocalDate(p[k]) ? String(p[k]).slice(0,10) : ''; });
   p.onboardingEtapa = Number.isInteger(p.onboardingEtapa) ? Math.min(4, Math.max(0, p.onboardingEtapa)) : 0;
+  p.notas = Array.isArray(p.notas) ? p.notas.map(normalizarNota).filter(Boolean) : [];
+  // Migração: a anotação única antiga vira a primeira nota, sem perder texto.
+  if (!p.notas.length && String(p.anotacoes || '').trim()) {
+    p.notas = [{ id: 'nota-migrada-' + p.id, titulo: 'Anotação', texto: String(p.anotacoes).slice(0, 5000),
+      categoria: 'geral', fixada: false, criadaEm: '', atualizadaEm: '' }];
+  }
+  p.anotacoes = p.notas.map(n => n.texto).filter(Boolean).join('\n\n');
   return p;
 }
 
+function gerarNumeroRGUnico() {
+  let numero = '';
+  do { numero = 'RGP-' + Math.random().toString(36).slice(2,8).toUpperCase(); }
+  while (pets.some(o => o.rgNumero === numero));
+  return numero;
+}
+
 async function loadPet() {
-  const saved = await dbGet('pet', 1);
-  pet = normalizarPet(saved);
+  const salvos = await dbGetAll('pet');
+  pets = (salvos && salvos.length ? salvos : [petPadrao()])
+    .map((salvo, i) => normalizarPet(salvo, i + 1))
+    .sort((a, b) => a.id - b.id);
+  // IDs duplicados de versões antigas ganham ID novo, sem apagar ninguém.
+  const vistos = new Set();
+  pets.forEach(p => {
+    if (vistos.has(p.id)) p.id = Math.max(...pets.map(o => o.id)) + 1;
+    vistos.add(p.id);
+  });
+  // Tutor é compartilhado: vale o primeiro preenchido.
+  const comTutor = pets.find(p => p.tutorNome || p.tutorTelefone || p.tutorCidade);
+  if (comTutor) pets.forEach(p => {
+    p.tutorNome = comTutor.tutorNome; p.tutorTelefone = comTutor.tutorTelefone; p.tutorCidade = comTutor.tutorCidade;
+  });
+  let ativoId = 0;
+  try { ativoId = Number(localStorage.getItem('rgpet_pet_ativo')) || 0; } catch(e) {}
+  pet = pets.find(p => p.id === ativoId) || pets[0];
+  pets.forEach(p => { if (p.nome && !p.rgNumero) p.rgNumero = gerarNumeroRGUnico(); });
+  // Vacinas antigas sem petId pertencem ao primeiro pet (a Mel sobrevive).
+  vacApp = await dbGetAll('vac_app');
+  let migrouVacina = false;
+  vacApp.forEach(v => {
+    if (!pets.some(p => p.id === Number(v.petId))) { v.petId = pets[0].id; migrouVacina = true; }
+    else v.petId = Number(v.petId);
+  });
+  for (const p of pets) await dbPut('pet', { ...p, notas: p.notas.map(n => ({ ...n })) });
+  if (migrouVacina) for (const v of vacApp) await dbPut('vac_app', { ...v });
   preencherFormularioPet();
+}
+
+function vacinasDoPet(p) {
+  const alvo = p || pet;
+  return vacApp.filter(v => Number(v.petId) === alvo.id);
+}
+
+/* Resumo de saúde de um pet: fonte única para grade, widget e lembretes. */
+function estadoSaudePet(p) {
+  const essenciais = CATALOGO.filter(v => v.essencial && v.especie.includes(p.especie));
+  const itens = essenciais.map(v => {
+    const doses = vacApp.filter(a => Number(a.petId) === p.id && a.vacinaId === v.id && parseLocalDate(a.data)).length;
+    const r = calcStatus(v, vacApp, p);
+    return { vac: v, doses, r, dias: diasAte(r.proxima), pet: p };
+  });
+  const atrasadas = itens.filter(x => x.doses > 0 && x.dias !== null && x.dias < 0).sort((a,b) => a.dias - b.dias);
+  if (atrasadas.length) return { ...atrasadas[0], estado: 'atrasada', prioridade: 0 };
+  const sem = itens.filter(x => x.doses === 0 && (x.r.status === 'late' || x.r.status === 'warn'));
+  if (sem.length) return { ...sem[0], estado: 'sem-registro', prioridade: 1 };
+  const chegando = itens.filter(x => x.dias !== null && x.dias >= 0 && x.dias <= WIDGET_JANELA_DIAS).sort((a,b) => a.dias - b.dias);
+  if (chegando.length) return { ...chegando[0], estado: 'vencendo', prioridade: 2 };
+  const futuras = itens.filter(x => x.dias !== null && x.dias > WIDGET_JANELA_DIAS).sort((a,b) => a.dias - b.dias);
+  if (futuras.length) return { ...futuras[0], estado: 'ok', prioridade: 3 };
+  return { pet: p, vac: null, doses: 0, r: { status: 'soon', proxima: null }, dias: null, estado: 'ok', prioridade: 3 };
+}
+
+function textoEstadoPet(est) {
+  if (!est || !est.vac) return 'Tudo em dia';
+  if (est.estado === 'atrasada') return '🚨 ' + est.vac.nome + ' atrasada';
+  if (est.estado === 'sem-registro') return '⚠️ ' + est.vac.nome + ' sem registro';
+  if (est.estado === 'vencendo') return '💉 ' + est.vac.nome + (est.dias === 0 ? ' vence hoje' : ' em ' + est.dias + 'd');
+  return '✅ Tudo em dia';
+}
+
+function renderGradePets() {
+  const grade = document.getElementById('pets-grade');
+  if (!grade) return;
+  grade.innerHTML = '';
+  pets.forEach(p => {
+    const est = estadoSaudePet(p);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'pet-card' + (p === pet ? ' ativo' : '');
+    card.setAttribute('aria-label', 'Selecionar ' + (p.nome || 'pet sem nome'));
+    if (p === pet) {
+      const selo = document.createElement('span'); selo.className = 'pet-ativo'; selo.textContent = 'Ativo'; card.appendChild(selo);
+    }
+    if (p.foto) {
+      const img = document.createElement('img'); img.src = p.foto; img.alt = 'Foto de ' + (p.nome || 'pet'); card.appendChild(img);
+    } else {
+      const sem = document.createElement('span'); sem.className = 'pet-sem-foto'; sem.textContent = p.especie === 'gato' ? '🐱' : '🐕'; card.appendChild(sem);
+    }
+    const nome = document.createElement('div'); nome.className = 'pet-nome'; nome.textContent = p.nome || 'Sem nome';
+    const sub = document.createElement('div'); sub.className = 'pet-sub';
+    sub.textContent = (p.especie === 'gato' ? 'Gato' : 'Cão') + (p.raca ? ' · ' + p.raca : '') + (p.rgNumero ? ' · ' + p.rgNumero : '');
+    const status = document.createElement('div'); status.className = 'pet-status'; status.textContent = textoEstadoPet(est);
+    card.append(nome, sub, status);
+    card.onclick = () => trocarPetAtivo(p.id);
+    grade.appendChild(card);
+  });
+  const add = document.createElement('button');
+  add.type = 'button'; add.className = 'pet-card pet-add';
+  add.innerHTML = '<span style="font-size:30px" aria-hidden="true">＋</span><span>Adicionar pet</span>';
+  add.onclick = adicionarPet;
+  grade.appendChild(add);
+}
+
+async function trocarPetAtivo(id) {
+  if (pet.id === id) return;
+  await persistPet(null);
+  const alvo = pets.find(p => p.id === id);
+  if (!alvo) return;
+  pet = alvo;
+  try { localStorage.setItem('rgpet_pet_ativo', String(pet.id)); } catch(e) {}
+  preencherFormularioPet();
+  atualizarAlertaVacinas();
+  toast('Agora você está vendo ' + (pet.nome || 'o novo pet') + '. 🐾');
+}
+
+async function adicionarPet() {
+  await persistPet(null);
+  const novo = petPadrao();
+  novo.id = Math.max(0, ...pets.map(p => p.id)) + 1;
+  novo.tutorNome = pet.tutorNome; novo.tutorTelefone = pet.tutorTelefone; novo.tutorCidade = pet.tutorCidade;
+  novo.onboardingIniciado = true; novo.onboardingConcluido = true; novo.onboardingEtapa = 4;
+  novo.rgNumero = gerarNumeroRGUnico();
+  pets.push(novo);
+  pet = novo;
+  try { localStorage.setItem('rgpet_pet_ativo', String(pet.id)); } catch(e) {}
+  await dbPut('pet', { ...pet, notas: [] });
+  preencherFormularioPet();
+  atualizarAlertaVacinas();
+  goScreen('pet');
+  toast('Novo pet criado. Preencha nome, foto e dados. 🐾');
+  document.getElementById('in-nome').focus();
+}
+
+async function excluirPetAtivo() {
+  const nome = pet.nome || 'este pet';
+  if (pets.length === 1) {
+    if (!confirm('Este é o único pet. Excluir ' + nome + ' apaga cadastro, vacinas e notas e o app volta ao primeiro uso. Continuar?')) return;
+    if (!confirm('Tem certeza mesmo? Essa exclusão não tem volta sem um backup.')) return;
+  } else if (!confirm('Excluir ' + nome + '? Cadastro, vacinas e notas deste pet serão apagados. Os outros pets ficam.')) return;
+  const excluido = pet;
+  for (const v of vacApp.filter(v => Number(v.petId) === excluido.id)) await dbDelete('vac_app', v.id);
+  vacApp = vacApp.filter(v => Number(v.petId) !== excluido.id);
+  await dbDelete('pet', excluido.id);
+  pets = pets.filter(p => p !== excluido);
+  if (!pets.length) {
+    pet = petPadrao(); pets = [pet];
+    await dbPut('pet', { ...pet, notas: [] });
+    preencherFormularioPet();
+    atualizarAlertaVacinas();
+    abrirOnboarding(0);
+  } else {
+    pet = pets[0];
+    try { localStorage.setItem('rgpet_pet_ativo', String(pet.id)); } catch(e) {}
+    preencherFormularioPet();
+    atualizarAlertaVacinas();
+  }
+  toast(nome + ' excluído.');
+}
+
+/* ── Notas múltiplas por pet ── */
+const NOTA_CATEGORIAS = { geral:'Geral', saude:'Saúde / alergia', remedios:'Remédios', comportamento:'Comportamento', contatos:'Contatos' };
+function renderNotas() {
+  const lista = document.getElementById('notas-lista');
+  if (!lista) return;
+  document.getElementById('notas-sub').textContent = 'Notas de ' + (pet.nome || 'pet ativo');
+  const notas = [...(pet.notas || [])].sort((a, b) =>
+    (b.fixada - a.fixada) || String(b.atualizadaEm || '').localeCompare(String(a.atualizadaEm || '')));
+  lista.innerHTML = '';
+  if (!notas.length) {
+    lista.innerHTML = '<div class="empty"><div class="e-icon">📝</div><p>Nenhuma nota ainda.<br>Anote alergias, remédios, comportamento e contatos.</p></div>';
+    return;
+  }
+  notas.forEach(nota => {
+    const card = document.createElement('div'); card.className = 'nota-card';
+    const topo = document.createElement('div'); topo.className = 'nota-topo';
+    const tit = document.createElement('div'); tit.className = 'nota-titulo';
+    tit.textContent = (nota.fixada ? '📌 ' : '') + (nota.titulo || 'Nota');
+    const cat = document.createElement('span'); cat.className = 'nota-cat'; cat.textContent = NOTA_CATEGORIAS[nota.categoria] || 'Geral';
+    topo.append(tit, cat);
+    const texto = document.createElement('div'); texto.className = 'nota-texto'; texto.textContent = nota.texto || '';
+    const acoes = document.createElement('div'); acoes.className = 'nota-acoes';
+    const editar = document.createElement('button'); editar.type = 'button'; editar.className = 'btn btn-ghost'; editar.textContent = 'Editar';
+    editar.onclick = () => editarNota(nota.id);
+    const fixar = document.createElement('button'); fixar.type = 'button'; fixar.className = 'btn btn-ghost';
+    fixar.textContent = nota.fixada ? 'Desafixar' : 'Fixar';
+    fixar.onclick = () => alternarFixarNota(nota.id);
+    const excluir = document.createElement('button'); excluir.type = 'button'; excluir.className = 'btn btn-ghost';
+    excluir.style.color = 'var(--late)'; excluir.textContent = 'Excluir';
+    excluir.onclick = () => excluirNota(nota.id);
+    acoes.append(editar, fixar, excluir);
+    card.append(topo, texto, acoes);
+    lista.appendChild(card);
+  });
+}
+function novaNota() {
+  document.getElementById('modal-nota-title').textContent = 'Nova nota de ' + (pet.nome || 'pet');
+  document.getElementById('nota-id').value = '';
+  document.getElementById('nota-titulo').value = '';
+  document.getElementById('nota-categoria').value = 'geral';
+  document.getElementById('nota-texto').value = '';
+  document.getElementById('nota-fixada').checked = false;
+  abrirSheet('modal-nota');
+}
+function editarNota(id) {
+  const nota = (pet.notas || []).find(n => n.id === id);
+  if (!nota) return;
+  document.getElementById('modal-nota-title').textContent = 'Editar nota';
+  document.getElementById('nota-id').value = nota.id;
+  document.getElementById('nota-titulo').value = nota.titulo || '';
+  document.getElementById('nota-categoria').value = nota.categoria || 'geral';
+  document.getElementById('nota-texto').value = nota.texto || '';
+  document.getElementById('nota-fixada').checked = !!nota.fixada;
+  abrirSheet('modal-nota');
+}
+async function salvarNota() {
+  const titulo = document.getElementById('nota-titulo').value.trim().slice(0, 80);
+  const texto = document.getElementById('nota-texto').value.trim().slice(0, 5000);
+  if (!titulo && !texto) { toast('Escreva um título ou o texto da nota.'); return; }
+  const id = document.getElementById('nota-id').value;
+  const agora = new Date().toISOString();
+  if (!Array.isArray(pet.notas)) pet.notas = [];
+  const existente = pet.notas.find(n => n.id === id);
+  const dados = { titulo: titulo || 'Nota', texto,
+    categoria: document.getElementById('nota-categoria').value,
+    fixada: document.getElementById('nota-fixada').checked, atualizadaEm: agora };
+  if (existente) Object.assign(existente, dados);
+  else pet.notas.unshift({ id: uuid(), criadaEm: agora, ...dados });
+  pet.anotacoes = pet.notas.map(n => n.texto).filter(Boolean).join('\n\n');
+  fecharSheet(null, 'modal-nota');
+  await persistPet(null);
+  renderNotas();
+  toast('Nota salva. 📝');
+}
+async function alternarFixarNota(id) {
+  const nota = (pet.notas || []).find(n => n.id === id);
+  if (!nota) return;
+  nota.fixada = !nota.fixada;
+  nota.atualizadaEm = new Date().toISOString();
+  await persistPet(null);
+  renderNotas();
+}
+async function excluirNota(id) {
+  const nota = (pet.notas || []).find(n => n.id === id);
+  if (!nota || !confirm('Excluir a nota "' + (nota.titulo || 'Nota') + '"?')) return;
+  pet.notas = pet.notas.filter(n => n.id !== id);
+  pet.anotacoes = pet.notas.map(n => n.texto).filter(Boolean).join('\n\n');
+  await persistPet(null);
+  renderNotas();
+  toast('Nota excluída.');
 }
 
 /* ──────────────────────────────────────────
@@ -2092,14 +2525,15 @@ function semanas(dataNasc) {
   return Math.floor((hojeLocal() - nasc) / (7 * 86400000));
 }
 
-function calcStatus(vac, apps) {
-  const dosesVac = apps.filter(a => a.vacinaId === vac.id && parseLocalDate(a.data)).sort((a,b) => parseLocalDate(a.data)-parseLocalDate(b.data));
-  const idSem    = semanas(pet.dataNascimento);
+function calcStatus(vac, apps, petRef) {
+  const alvo = petRef || pet;
+  const dosesVac = apps.filter(a => Number(a.petId) === alvo.id && a.vacinaId === vac.id && parseLocalDate(a.data)).sort((a,b) => parseLocalDate(a.data)-parseLocalDate(b.data));
+  const idSem    = semanas(alvo.dataNascimento);
   const hoje     = hojeLocal();
 
   if (dosesVac.length === 0) {
     if (idSem !== null && idSem < vac.idadeMin) {
-      const nasc  = parseLocalDate(pet.dataNascimento);
+      const nasc  = parseLocalDate(alvo.dataNascimento);
       const recom = new Date(nasc.getTime() + vac.idadeMin * 7 * 86400000);
       return { status:'soon', proxima: recom, msg: 'Recomendado a partir de ' + fmtDate(recom) };
     }
@@ -2254,7 +2688,8 @@ function closeModal(e) {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (document.getElementById('modal-dose').classList.contains('open')) fecharModalDose();
-  ['modal-backup', 'modal-pdf'].forEach(id => fecharSheet(null, id));
+  ['modal-backup', 'modal-pdf', 'modal-nota'].forEach(id => fecharSheet(null, id));
+  if (document.getElementById('modal-corte').classList.contains('open')) cancelarCorteFoto();
 });
 
 async function confirmarDose() {
@@ -2265,10 +2700,10 @@ async function confirmarDose() {
   const nasc = parseLocalDate(pet.dataNascimento);
   if (nasc && parseLocalDate(data) < nasc) { toast('A dose está antes do nascimento do pet.'); return; }
   vacApp = await dbGetAll('vac_app');
-  const existentes = vacApp.filter(a => a.vacinaId === id).length;
+  const existentes = vacApp.filter(a => Number(a.petId) === pet.id && a.vacinaId === id).length;
   try {
     await dbPut('vac_app', {
-      id: uuid(), vacinaId: id,
+      id: uuid(), petId: pet.id, vacinaId: id,
       data, dose: existentes + 1,
       obs: document.getElementById('m-obs').value.trim().slice(0,200)
     });
@@ -2305,8 +2740,9 @@ async function renderRG() {
   const idade = calcAge(pet.dataNascimento);
   if (idade && idade !== '—') sub.push(idade);
   document.getElementById('rg-subinfo').textContent = sub.join(' · ');
-  document.getElementById('rg-nasc').textContent =
-    fmtDate(pet.dataNascimento) + (pet.dataNascimento && pet.nascimentoEstimado ? ' (est.)' : '');
+  document.getElementById('rg-nasc-rotulo').textContent =
+    'Nascimento' + (pet.dataNascimento && pet.nascimentoEstimado ? ' (est.)' : '');
+  document.getElementById('rg-nasc').textContent = fmtDate(pet.dataNascimento);
   document.getElementById('rg-numero').textContent = pet.rgNumero || '—';
   document.getElementById('rg-tutor').textContent  = pet.tutorNome || '—';
   document.getElementById('rg-emissao').textContent =
@@ -2319,6 +2755,8 @@ async function renderRG() {
   if (pet.cor) detalhes.push(['Cor', pet.cor]);
   if (pet.castrado) detalhes.push(['Castrado', pet.castrado === 'sim' ? 'Sim' : 'Não']);
   if (pet.microchip) detalhes.push(['Microchip', pet.microchip]);
+  const notaSaude = (pet.notas || []).find(n => n.fixada && n.categoria === 'saude');
+  if (notaSaude && detalhes.length < 4) detalhes.push(['⚠️ Saúde', notaSaude.titulo || 'Ver notas']);
   const lista = document.getElementById('rg-detalhes-lista');
   lista.innerHTML = '';
   if (!detalhes.length) detalhes.push(['Detalhes', '—']);
@@ -2360,7 +2798,7 @@ async function renderRG() {
   vacLista.innerHTML = '';
   ess.forEach(v => {
     const r = calcStatus(v, vacApp);
-    const doses = vacApp.filter(a => a.vacinaId === v.id && parseLocalDate(a.data)).length;
+    const doses = vacApp.filter(a => Number(a.petId) === pet.id && a.vacinaId === v.id && parseLocalDate(a.data)).length;
     const dias = diasAte(r.proxima);
     let detalhe;
     if (r.status === 'ok') detalhe = 'Em dia · reforço ' + fmtDate(r.proxima);
@@ -2468,24 +2906,6 @@ async function blobParaBase64(blob) {
   return btoa(bin);
 }
 
-/* Permissão de arquivos: explica antes e pede ao sistema.
-   Retorna true se pode gravar em Documentos. */
-async function garantirPermissaoArquivos() {
-  if (!ehNativo()) return true;
-  const Filesystem = pluginCapacitor('Filesystem');
-  if (!Filesystem || !Filesystem.checkPermissions) return true;
-  try {
-    let status = await Filesystem.checkPermissions();
-    if (status && status.publicStorage === 'granted') return true;
-    const quer = confirm('Para salvar na pasta Documentos, o RG do Pet precisa da permissão de arquivos do Android. Toque em OK e permita na tela do sistema. Se preferir, cancele e use Enviar/compartilhar.');
-    if (!quer) return false;
-    status = await Filesystem.requestPermissions();
-    return !!(status && status.publicStorage === 'granted');
-  } catch(e) {
-    return false;
-  }
-}
-
 /* Grava um arquivo pelo plugin Filesystem e devolve a URI.
    diretorio: 'CACHE' (compartilhar) ou 'DOCUMENTS' (salvar). */
 async function gravarArquivoNativo(blob, diretorio, nome) {
@@ -2517,17 +2937,44 @@ async function compartilharArquivosNativo(arquivos, titulo, texto) {
   });
 }
 
-/* Salva arquivos em Documentos com permissão; se negar/falhar,
-   oferece a folha de compartilhamento. Retorna 'documentos'|'folha'. */
-async function salvarArquivosComPermissao(arquivos, tituloFolha, textoFolha) {
-  if (await garantirPermissaoArquivos()) {
-    try {
-      for (const arq of arquivos) await gravarArquivoNativo(arq.blob, 'DOCUMENTS', arq.nome);
-      return 'documentos';
-    } catch(e) { /* cai para a folha abaixo */ }
+/* Autorização para salvar: folha de explicação na primeira vez.
+   Em Android novo o MediaStore dispensa permissão do sistema para
+   mídia própria; em Android antigo o plugin pede a permissão. */
+let autorizacaoResolver = null;
+function pedirAutorizacaoSalvar(destino) {
+  try { if (localStorage.getItem('rgpet_autorizou_salvar') === '1') return Promise.resolve(true); } catch(e) {}
+  return new Promise(resolve => {
+    autorizacaoResolver = resolve;
+    document.getElementById('autorizacao-texto').textContent =
+      'O RG do Pet vai salvar em ' + destino + '. Você pode apagar o arquivo quando quiser; ' +
+      'nada é enviado para fora do celular.';
+    abrirSheet('modal-autorizacao');
+  });
+}
+function responderAutorizacao(autorizou) {
+  fecharSheet(null, 'modal-autorizacao');
+  if (autorizou) { try { localStorage.setItem('rgpet_autorizou_salvar', '1'); } catch(e) {} }
+  if (autorizacaoResolver) { autorizacaoResolver(autorizou); autorizacaoResolver = null; }
+}
+document.getElementById('btn-autorizacao-sim').onclick = () => responderAutorizacao(true);
+document.getElementById('btn-autorizacao-nao').onclick = () => responderAutorizacao(false);
+
+async function salvarImagensGaleria(imagens) {
+  const plugin = pluginCapacitor('SalvarMidia');
+  if (!plugin) throw new Error('plugin de salvamento indisponível');
+  if (!(await pedirAutorizacaoSalvar('Galeria · Pictures/RG Pet'))) return false;
+  for (const img of imagens) {
+    await plugin.salvarImagem({ nome: img.nome, base64: await blobParaBase64(img.blob), mime: 'image/png' });
   }
-  await compartilharArquivosNativo(arquivos, tituloFolha, textoFolha);
-  return 'folha';
+  return true;
+}
+
+async function salvarArquivoDownloads(arquivo, mime) {
+  const plugin = pluginCapacitor('SalvarMidia');
+  if (!plugin) throw new Error('plugin de salvamento indisponível');
+  if (!(await pedirAutorizacaoSalvar('Downloads'))) return false;
+  await plugin.salvarDownload({ nome: arquivo.nome, base64: await blobParaBase64(arquivo.blob), mime });
+  return true;
 }
 
 function abrirSheet(id) { document.getElementById(id).classList.add('open'); }
@@ -2542,10 +2989,14 @@ async function salvarRG() {
   try {
     const imagens = await capturarFacesRG();
     if (ehNativo()) {
-      const onde = await salvarArquivosComPermissao(imagens, 'Salvar RG do Pet');
-      toast(onde === 'documentos'
-        ? 'RG salvo em Documentos (frente e verso)! 🐾'
-        : 'Escolha onde salvar o RG na folha que abriu.');
+      try {
+        const salvou = await salvarImagensGaleria(imagens);
+        if (salvou) toast('RG salvo na galeria, em Pictures/RG Pet (frente e verso)! 🐾');
+        else { await compartilharArquivosNativo(imagens); toast('Escolha onde salvar o RG na folha que abriu.'); }
+      } catch(e) {
+        await compartilharArquivosNativo(imagens);
+        toast('Não deu para salvar na galeria; escolha onde salvar na folha que abriu.');
+      }
     } else {
       for (const img of imagens) {
         baixarBlob(img.blob, img.nome);
@@ -2605,7 +3056,7 @@ function carregarJsPdf() {
 }
 
 function ultimaDose(vacinaId) {
-  const doses = vacApp.filter(a => a.vacinaId === vacinaId && parseLocalDate(a.data))
+  const doses = vacApp.filter(a => Number(a.petId) === pet.id && a.vacinaId === vacinaId && parseLocalDate(a.data))
     .sort((a, b) => parseLocalDate(a.data) - parseLocalDate(b.data));
   return doses.length ? doses[doses.length - 1] : null;
 }
@@ -2613,6 +3064,30 @@ function ultimaDose(vacinaId) {
 function nomeArquivoPDF() {
   const nome = (pet.nome || 'pet').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'') || 'pet';
   return 'RG_' + nome + '_completo.pdf';
+}
+
+
+function textoResumoPet() {
+  const nome = pet.nome || 'O pet';
+  const especie = pet.especie === 'gato' ? 'gato' : 'cão';
+  const sexo = pet.sexo === 'femea' ? 'fêmea' : pet.sexo === 'macho' ? 'macho' : '';
+  const idade = calcAge(pet.dataNascimento);
+  const partes = [nome + ' é ' + (especie === 'gato' ? 'um gato' : 'um cão') +
+    (pet.raca ? ' da raça ' + pet.raca : ' sem raça definida') +
+    (sexo ? ', ' + sexo : '') +
+    (idade && idade !== '—' ? ', com ' + idade.replace('ano(s)', 'anos') : '') +
+    (pet.cor ? ', de pelagem ' + pet.cor.toLowerCase() : '') +
+    (pet.pesoKg ? ' e ' + pet.pesoKg + ' kg' : '') + '.'];
+  if (pet.castrado) partes.push(pet.castrado === 'sim' ? 'É castrado(a).' : 'Não é castrado(a).');
+  if (pet.microchip) partes.push('Possui microchip nº ' + pet.microchip + '.');
+  const est = estadoSaudePet(pet);
+  if (est.estado === 'ok') partes.push('As vacinas essenciais constam em dia neste documento.');
+  else if (est.estado === 'sem-registro') partes.push('Há vacina essencial sem registro, a confirmar com o médico-veterinário.');
+  else if (est.estado === 'atrasada') partes.push('Há vacina essencial atrasada, com agendamento recomendado.');
+  else partes.push('Há vacina essencial vencendo nos próximos 45 dias.');
+  if (pet.tutorNome) partes.push('Tutor responsável: ' + pet.tutorNome +
+    (pet.tutorCidade ? ', de ' + pet.tutorCidade : '') + '.');
+  return partes.join(' ');
 }
 
 /* Monta o documento; separado para poder testar com dados sintéticos. */
@@ -2658,10 +3133,11 @@ function montarDocumentoPDF(jsPDF, imagens) {
   doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
   doc.text('RG do Pet', L + 6, y + 8);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
-  doc.text('Documento digital e relatório de saúde de ' + (pet.nome || 'meu pet'), L + 6, y + 13.5);
+  doc.text('Currículo e prontuário de saúde de ' + (pet.nome || 'meu pet'), L + 6, y + 13.5);
   doc.setFontSize(9);
-  doc.text('Nº ' + (pet.rgNumero || '—'), R - 6, y + 8, { align: 'right' });
-  doc.text(new Date().toLocaleDateString('pt-BR'), R - 6, y + 15.5, { align: 'right' });
+  doc.text('Nº ' + (pet.rgNumero || '—'), R - 24, y + 8, { align: 'right' });
+  doc.text(new Date().toLocaleDateString('pt-BR'), R - 24, y + 15.5, { align: 'right' });
+  if (pet.foto) { try { doc.addImage(pet.foto, 'JPEG', R - 19, y + 1.5, 14, 14); } catch(e) {} }
   y += 21;
 
   // Frente e verso
@@ -2676,7 +3152,14 @@ function montarDocumentoPDF(jsPDF, imagens) {
   doc.text('Verso do RG', imgX + imgW + 6 + imgW / 2, y + imgH + 4.5, { align: 'center' });
   y += imgH + 8;
 
-  tituloSecao('Dados do pet');
+  tituloSecao('Resumo');
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...escuro);
+  doc.splitTextToSize(textoResumoPet(), W - 4).forEach(linha => {
+    novaPaginaSePreciso(6); doc.text(linha, L + 2, y); y += 5.2;
+  });
+  y += 4;
+
+  tituloSecao('Identificação completa');
   linhasDados([
     ['Nome', pet.nome || '—'],
     ['Espécie', pet.especie === 'gato' ? 'Gato' : 'Cão'],
@@ -2699,7 +3182,7 @@ function montarDocumentoPDF(jsPDF, imagens) {
     ['Cidade', pet.tutorCidade]
   ]);
 
-  tituloSecao('Vacinas');
+  tituloSecao('Saúde e vacinação');
   const colunas = [L + 2, L + 62, L + 92, L + 124, L + 154];
   const cabecalhoTabela = () => {
     doc.setFillColor(...roxo); doc.rect(L, y - 4.5, W, 7, 'F');
@@ -2731,14 +3214,29 @@ function montarDocumentoPDF(jsPDF, imagens) {
   novaPaginaSePreciso(aviso.length * 4 + 4);
   doc.text(aviso, L, y); y += aviso.length * 4 + 4;
 
-  if (String(pet.anotacoes || '').trim()) {
-    tituloSecao('Notas');
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...escuro);
-    doc.splitTextToSize(String(pet.anotacoes).trim(), W - 4).forEach(linha => {
-      novaPaginaSePreciso(6); doc.text(linha, L + 2, y); y += 5.2;
+  const notasPdf = (pet.notas || []).filter(n => String(n.texto || '').trim() || String(n.titulo || '').trim());
+  if (notasPdf.length) {
+    tituloSecao('Observações e notas');
+    notasPdf.forEach(nota => {
+      novaPaginaSePreciso(12);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...escuro);
+      doc.text((nota.fixada ? '📌 ' : '') + (nota.titulo || 'Nota') +
+        ' · ' + (NOTA_CATEGORIAS[nota.categoria] || 'Geral'), L + 2, y);
+      y += 5;
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+      doc.splitTextToSize(String(nota.texto || ''), W - 4).forEach(linha => {
+        novaPaginaSePreciso(6); doc.text(linha, L + 2, y); y += 5;
+      });
+      y += 3;
     });
-    y += 4;
   }
+
+  novaPaginaSePreciso(24);
+  y += 8;
+  doc.setDrawColor(...cinza); doc.line(L + 35, y, R - 35, y);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...cinza);
+  doc.text('Assinatura do tutor' + (pet.tutorNome ? ' · ' + pet.tutorNome : ''), (L + R) / 2, y + 5, { align: 'center' });
+  y += 12;
 
   const total = doc.getNumberOfPages();
   for (let i = 1; i <= total; i++) {
@@ -2766,9 +3264,14 @@ async function salvarPDFAparelho() {
   try {
     const pdf = await gerarPDFBlob();
     if (ehNativo()) {
-      const onde = await salvarArquivosComPermissao([pdf], 'Salvar PDF do RG do Pet',
-        'Relatório completo de ' + (pet.nome || 'meu pet'));
-      toast(onde === 'documentos' ? 'PDF salvo em Documentos! 📄' : 'Escolha onde salvar o PDF na folha que abriu.');
+      try {
+        const salvou = await salvarArquivoDownloads(pdf, 'application/pdf');
+        if (salvou) toast('PDF salvo em Downloads: ' + pdf.nome + ' 📄');
+        else { await compartilharArquivosNativo([pdf], 'Salvar PDF do RG do Pet'); toast('Escolha onde salvar o PDF na folha que abriu.'); }
+      } catch(e) {
+        await compartilharArquivosNativo([pdf], 'Salvar PDF do RG do Pet');
+        toast('Não deu para salvar em Downloads; escolha onde salvar na folha que abriu.');
+      }
     } else {
       baixarBlob(pdf.blob, pdf.nome);
       toast('PDF baixado! 📄');
@@ -2806,26 +3309,24 @@ async function enviarPDF() {
    BACKUP JSON (exportar / importar)
    ────────────────────────────────────────── */
 const BACKUP_APP = 'rg-do-pet';
-const BACKUP_VERSION = 1;
+const BACKUP_VERSION = 2;
 
-function montarBackup(petAtual, vacinas) {
+function montarBackup() {
   return {
     app: BACKUP_APP,
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
-    pet: { ...petAtual, id: 1 },
-    vacinas: vacinas.map(v => ({ ...v }))
+    petAtivoId: pet.id,
+    pets: pets.map(p => ({ ...p, notas: (p.notas || []).map(n => ({ ...n })) })),
+    vacinas: vacApp.map(v => ({ ...v }))
   };
 }
 
-function validarBackup(dados) {
-  if (!dados || typeof dados !== 'object' || dados.app !== BACKUP_APP || dados.version !== BACKUP_VERSION)
-    throw new Error('Arquivo de backup não reconhecido.');
-  const p = dados.pet;
+function validarPetBackup(p, idPadrao) {
   if (!p || typeof p !== 'object' || Array.isArray(p)) throw new Error('Backup sem dados do pet.');
   const texto = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
-  const petLimpo = {
-    id: 1,
+  const limpo = {
+    id: Number.isInteger(Number(p.id)) && Number(p.id) > 0 ? Number(p.id) : idPadrao,
     nome: texto(p.nome, 60),
     especie: ['cao','gato'].includes(p.especie) ? p.especie : 'cao',
     raca: texto(p.raca, 60),
@@ -2834,6 +3335,7 @@ function validarBackup(dados) {
     dataNascimento: parseLocalDate(p.dataNascimento) ? String(p.dataNascimento).slice(0,10) : '',
     foto: typeof p.foto === 'string' && p.foto.startsWith('data:image/') && p.foto.length <= 3000000 ? p.foto : '',
     anotacoes: texto(p.anotacoes, 20000),
+    notas: Array.isArray(p.notas) ? p.notas.slice(0, 500).map(normalizarNota).filter(Boolean) : [],
     nascimentoEstimado: p.nascimentoEstimado === true,
     tutorNome: texto(p.tutorNome, 80),
     tutorTelefone: texto(p.tutorTelefone, 20),
@@ -2856,13 +3358,37 @@ function validarBackup(dados) {
     onboardingConcluido: p.onboardingConcluido === true,
     onboardingEtapa: Number.isInteger(p.onboardingEtapa) ? Math.min(4, Math.max(0, p.onboardingEtapa)) : 0
   };
-  if (!Array.isArray(dados.vacinas) || dados.vacinas.length > 1000) throw new Error('Backup com vacinas inválidas.');
+  if (!limpo.notas.length && limpo.anotacoes.trim()) {
+    limpo.notas = [{ id: 'nota-migrada-' + limpo.id, titulo: 'Anotação', texto: limpo.anotacoes,
+      categoria: 'geral', fixada: false, criadaEm: '', atualizadaEm: '' }];
+  }
+  limpo.anotacoes = limpo.notas.map(n => n.texto).filter(Boolean).join('\n\n');
+  return limpo;
+}
+
+function validarBackup(dados) {
+  if (!dados || typeof dados !== 'object' || dados.app !== BACKUP_APP || ![1, 2].includes(dados.version))
+    throw new Error('Arquivo de backup não reconhecido.');
+  const texto = (v, max) => typeof v === 'string' ? v.slice(0, max) : '';
+  // v1: um pet só em dados.pet. v2: lista em dados.pets.
+  const listaBruta = dados.version === 2 ? dados.pets : [dados.pet];
+  if (!Array.isArray(listaBruta) || !listaBruta.length || listaBruta.length > 50)
+    throw new Error('Backup sem pets válidos.');
+  const petsLimpos = listaBruta.map((p, i) => validarPetBackup(p, i + 1));
+  const vistos = new Set();
+  petsLimpos.forEach(p => {
+    if (vistos.has(p.id)) p.id = Math.max(...petsLimpos.map(o => o.id)) + 1;
+    vistos.add(p.id);
+  });
+  if (!Array.isArray(dados.vacinas) || dados.vacinas.length > 5000) throw new Error('Backup com vacinas inválidas.');
   const idsValidos = new Set(CATALOGO.map(v => v.id));
   const vacinas = dados.vacinas.map(v => {
     if (!v || typeof v !== 'object' || !idsValidos.has(v.vacinaId) || !parseLocalDate(v.data))
       throw new Error('Backup contém uma vacina inválida.');
+    const petId = petsLimpos.some(p => p.id === Number(v.petId)) ? Number(v.petId) : petsLimpos[0].id;
     return {
       id: typeof v.id === 'string' && v.id ? v.id.slice(0,80) : uuid(),
+      petId,
       vacinaId: v.vacinaId,
       data: String(v.data).slice(0,10),
       dose: Number.isInteger(v.dose) && v.dose > 0 ? v.dose : 1,
@@ -2870,7 +3396,9 @@ function validarBackup(dados) {
     };
   });
   if (new Set(vacinas.map(v => v.id)).size !== vacinas.length) throw new Error('Backup contém registros duplicados.');
-  return { pet: petLimpo, vacinas };
+  const petAtivoId = petsLimpos.some(p => p.id === Number(dados.petAtivoId))
+    ? Number(dados.petAtivoId) : petsLimpos[0].id;
+  return { pets: petsLimpos, pet: petsLimpos.find(p => p.id === petAtivoId), petAtivoId, vacinas };
 }
 
 function abrirOpcoesBackup() { abrirSheet('modal-backup'); }
@@ -2879,7 +3407,7 @@ async function montarArquivoBackup() {
   await persistPet(null);
   vacApp = await dbGetAll('vac_app');
   return {
-    blob: new Blob([JSON.stringify(montarBackup(pet, vacApp), null, 2)], { type: 'application/json' }),
+    blob: new Blob([JSON.stringify(montarBackup(), null, 2)], { type: 'application/json' }),
     nome: 'rg-pet-backup-' + hojeISO() + '.json'
   };
 }
@@ -2889,11 +3417,14 @@ async function salvarBackupAparelho() {
   try {
     const arquivo = await montarArquivoBackup();
     if (ehNativo()) {
-      const onde = await salvarArquivosComPermissao([arquivo], 'Salvar backup do RG do Pet',
-        'Backup do RG do Pet de ' + (pet.nome || 'meu pet'));
-      toast(onde === 'documentos'
-        ? 'Backup salvo em Documentos! 💾'
-        : 'Escolha onde salvar o backup na folha que abriu.');
+      try {
+        const salvou = await salvarArquivoDownloads(arquivo, 'application/json');
+        if (salvou) toast('Backup salvo em Downloads: ' + arquivo.nome + ' 💾');
+        else { await compartilharArquivosNativo([arquivo], 'Salvar backup do RG do Pet'); toast('Escolha onde salvar o backup na folha que abriu.'); }
+      } catch(e) {
+        await compartilharArquivosNativo([arquivo], 'Salvar backup do RG do Pet');
+        toast('Não deu para salvar em Downloads; escolha onde salvar na folha que abriu.');
+      }
     } else {
       baixarBlob(arquivo.blob, arquivo.nome);
       toast('Backup baixado! 💾');
@@ -2932,16 +3463,20 @@ async function importarBackup(e) {
   e.target.value = '';
   if (!f) return;
   try {
-    if (f.size > 5000000) throw new Error('Arquivo de backup muito grande.');
+    if (f.size > 20000000) throw new Error('Arquivo de backup muito grande.');
     const dados = validarBackup(JSON.parse(await f.text()));
-    const nome = dados.pet.nome || 'pet sem nome';
-    if (!confirm('Importar o backup de "' + nome + '"? Isso substitui o cadastro e as vacinas salvos neste aparelho.')) return;
-    if (dados.pet.nome) { dados.pet.onboardingIniciado = true; dados.pet.onboardingConcluido = true; }
+    const nomes = dados.pets.map(p => p.nome || 'pet sem nome').join(', ');
+    if (!confirm('Importar o backup de "' + nomes + '"? Isso substitui todos os pets, vacinas e notas salvos neste aparelho.')) return;
+    dados.pets.forEach(p => {
+      if (p.nome) { p.onboardingIniciado = true; p.onboardingConcluido = true; }
+    });
+    const antigos = await dbGetAll('pet');
+    for (const antigo of antigos) await dbDelete('pet', antigo.id);
     await dbReplaceVacinas(dados.vacinas);
-    await dbPut('pet', dados.pet);
-    pet = dados.pet;
-    vacApp = dados.vacinas;
+    for (const p of dados.pets) await dbPut('pet', { ...p, notas: p.notas.map(n => ({ ...n })) });
+    try { localStorage.setItem('rgpet_pet_ativo', String(dados.petAtivoId)); } catch(e2) {}
     await loadPet();
+    vacApp = dados.vacinas;
     atualizarAlertaVacinas();
     fecharOnboarding();
     goScreen('rg');
@@ -3045,7 +3580,8 @@ function deveMostrarOnboarding(p) {
 }
 
 function gerarNumeroRG() {
-  if (!pet.rgNumero) pet.rgNumero = 'RGP-' + Math.random().toString(36).slice(2,8).toUpperCase();
+  if (!pet.rgNumero || pets.some(o => o !== pet && o.rgNumero === pet.rgNumero))
+    pet.rgNumero = gerarNumeroRGUnico();
   return pet.rgNumero;
 }
 
@@ -3249,15 +3785,15 @@ async function sincronizarVacinasPartida() {
     }
   }
   vacApp = await dbGetAll('vac_app');
-  for (const antigo of vacApp.filter(v => v.obs === OB_OBS_PARTIDA && !itens.some(i => i.vacinaId === v.vacinaId)))
+  for (const antigo of vacApp.filter(v => Number(v.petId) === pet.id && v.obs === OB_OBS_PARTIDA && !itens.some(i => i.vacinaId === v.vacinaId)))
     await dbDelete('vac_app', antigo.id);
   vacApp = await dbGetAll('vac_app');
   for (const item of itens) {
-    const existente = vacApp.find(v => v.vacinaId === item.vacinaId && v.obs === OB_OBS_PARTIDA);
+    const existente = vacApp.find(v => Number(v.petId) === pet.id && v.vacinaId === item.vacinaId && v.obs === OB_OBS_PARTIDA);
     if (item.marcada && item.data) {
       const dose = existente ? existente.dose
-        : vacApp.filter(v => v.vacinaId === item.vacinaId).length + 1;
-      await dbPut('vac_app', { id: existente ? existente.id : uuid(),
+        : vacApp.filter(v => Number(v.petId) === pet.id && v.vacinaId === item.vacinaId).length + 1;
+      await dbPut('vac_app', { id: existente ? existente.id : uuid(), petId: pet.id,
         vacinaId: item.vacinaId, data: item.data, dose, obs: OB_OBS_PARTIDA });
     } else if (existente) {
       await dbDelete('vac_app', existente.id);
@@ -3381,6 +3917,16 @@ function precisaLembreteVacina(est) {
 }
 
 function textoNotificacaoVacina(est) {
+  const lista = (est.necessitam && est.necessitam.length)
+    ? est.necessitam
+    : [{ petNome: est.petNome, vacinaNome: est.vacinaNome, estado: est.estado, dias: est.dias }];
+  const resumo = lista.map(item => {
+    if (item.estado === 'atrasada') return item.petNome + ': ' + item.vacinaNome + ' atrasada';
+    if (item.estado === 'sem-registro') return item.petNome + ': ' + item.vacinaNome + ' sem registro';
+    return item.petNome + ': ' + item.vacinaNome + (item.dias === 0 ? ' vence hoje' : ' vence em ' + item.dias + 'd');
+  }).join(' · ');
+  if (lista.length > 1)
+    return { titulo: '🐾 Vacinas para cuidar (' + lista.length + ' pets)', corpo: resumo + '. Agende com o veterinário.' };
   const nome = est.petNome || 'Seu pet';
   if (est.estado === 'atrasada')
     return { titulo: '🚨 Vacina atrasada de ' + nome, corpo: est.detalhe + '. Agende com o veterinário.' };
@@ -3534,72 +4080,43 @@ function diasAte(data) {
 }
 
 function calcularEstadoWidget() {
-  const base = {
-    estado: 'ok', petNome: pet.nome || '', vacinaNome: '',
-    titulo: 'Tudo em dia', detalhe: 'Vacinas essenciais em dia',
-    proximaEpoch: 0, dias: null
-  };
-  if (!pet.nome) {
-    return { ...base, estado: 'sem-pet', titulo: 'Cadastre seu pet',
-             detalhe: 'Abra o RG do Pet para começar' };
+  const nomeados = pets.filter(p => p.nome);
+  if (!nomeados.length) {
+    return { estado: 'sem-pet', petNome: '', petId: 0, vacinaNome: '',
+      titulo: 'Cadastre seu pet', detalhe: 'Abra o RG do Pet para começar',
+      proximaEpoch: 0, dias: null, necessitam: [] };
   }
-  const essenciais = CATALOGO.filter(v => v.essencial && v.especie.includes(pet.especie));
-  const resultados = essenciais.map(v => {
-    const doses = vacApp.filter(a => a.vacinaId === v.id && parseLocalDate(a.data)).length;
-    const r = calcStatus(v, vacApp);
-    return { vac: v, doses, r, dias: diasAte(r.proxima) };
-  });
-
-  const montar = (item, estado, titulo, detalhe) => ({
-    ...base, estado, titulo, detalhe,
-    vacinaNome: item ? item.vac.nome : '',
-    proximaEpoch: item && item.r.proxima ? parseLocalDate(item.r.proxima).getTime() : 0,
-    dias: item ? item.dias : null
-  });
-
-  // 1) Atrasada: já tomou e o reforço/próxima dose venceu
-  const atrasadas = resultados
-    .filter(x => x.doses > 0 && x.dias !== null && x.dias < 0)
-    .sort((a, b) => a.dias - b.dias);
-  if (atrasadas.length) {
-    const x = atrasadas[0];
+  const estados = nomeados.map(p => estadoSaudePet(p));
+  const necessitam = estados
+    .filter(e => ['atrasada','sem-registro','vencendo'].includes(e.estado))
+    .map(e => ({ petNome: e.pet.nome, vacinaNome: e.vac ? e.vac.nome : '', estado: e.estado, dias: e.dias }));
+  const ordenados = [...estados].sort((a, b) =>
+    (a.prioridade - b.prioridade) ||
+    ((a.dias === null ? 9999 : a.dias) - (b.dias === null ? 9999 : b.dias)));
+  const x = ordenados[0];
+  const base = { petNome: x.pet.nome || '', petId: x.pet.id,
+    vacinaNome: x.vac ? x.vac.nome : '',
+    proximaEpoch: x.r && x.r.proxima ? parseLocalDate(x.r.proxima).getTime() : 0,
+    dias: x.dias, necessitam };
+  if (x.estado === 'atrasada') {
     const atraso = Math.abs(x.dias);
-    return montar(x, 'atrasada', 'Vacina atrasada',
-      x.vac.nome + ' · venceu há ' + atraso + (atraso === 1 ? ' dia' : ' dias') + ' · ' + fmtDate(x.r.proxima));
+    return { ...base, estado: 'atrasada', titulo: 'Vacina atrasada',
+      detalhe: x.vac.nome + ' · venceu há ' + atraso + (atraso === 1 ? ' dia' : ' dias') + ' · ' + fmtDate(x.r.proxima) };
   }
-
-  // 2) Sem registro essencial (nunca aplicada ou sem como avaliar)
-  const semRegistro = resultados.filter(x => x.doses === 0 &&
-    (x.r.status === 'late' || x.r.status === 'warn'));
-  if (semRegistro.length) {
-    const x = semRegistro[0];
-    return montar(x, 'sem-registro', 'Vacina sem registro',
-      x.vac.nome + ' · confirme no app ou com o veterinário');
+  if (x.estado === 'sem-registro') {
+    return { ...base, estado: 'sem-registro', titulo: 'Vacina sem registro',
+      detalhe: x.vac.nome + ' · confirme no app ou com o veterinário' };
   }
-
-  // 3) Vencendo / próxima dose dentro da janela de 45 dias
-  const chegando = resultados
-    .filter(x => x.dias !== null && x.dias >= 0 && x.dias <= WIDGET_JANELA_DIAS)
-    .sort((a, b) => a.dias - b.dias);
-  if (chegando.length) {
-    const x = chegando[0];
+  if (x.estado === 'vencendo') {
     const emSerie = x.doses > 0 && x.doses < x.vac.primoDoses;
     const quando = x.dias === 0 ? 'hoje' : 'em ' + x.dias + (x.dias === 1 ? ' dia' : ' dias');
-    return montar(x, 'vencendo',
-      emSerie ? 'Próxima dose chegando' : 'Vacina vencendo',
-      x.vac.nome + ' · ' + (emSerie ? 'próxima dose ' : 'vence ') + quando + ' · ' + fmtDate(x.r.proxima));
+    return { ...base, estado: 'vencendo',
+      titulo: emSerie ? 'Próxima dose chegando' : 'Vacina vencendo',
+      detalhe: x.vac.nome + ' · ' + (emSerie ? 'próxima dose ' : 'vence ') + quando + ' · ' + fmtDate(x.r.proxima) };
   }
-
-  // 4) Tudo em dia: mostra a próxima vacina mais perto
-  const futuras = resultados
-    .filter(x => x.dias !== null && x.dias > WIDGET_JANELA_DIAS)
-    .sort((a, b) => a.dias - b.dias);
-  if (futuras.length) {
-    const x = futuras[0];
-    return montar(x, 'ok', 'Tudo em dia',
-      'Próxima: ' + x.vac.nome + ' · ' + fmtDate(x.r.proxima));
-  }
-  return base;
+  return { ...base, estado: 'ok', titulo: 'Tudo em dia',
+    detalhe: x.vac ? 'Próxima: ' + x.vac.nome + ' · ' + fmtDate(x.r.proxima)
+                   : 'Vacinas essenciais em dia' };
 }
 
 function renderSugestaoWidget() {
@@ -3617,8 +4134,9 @@ function renderSugestaoWidget() {
   document.getElementById('widget-preview-detalhe').textContent = est.detalhe;
   const foto = document.getElementById('widget-preview-foto');
   const pata = document.getElementById('widget-preview-pata');
+  const petWidget = pets.find(p => p.id === est.petId) || pet;
   if (foto && pata) {
-    if (pet.foto) { foto.src = pet.foto; foto.style.display = 'block'; pata.style.display = 'none'; }
+    if (petWidget.foto) { foto.src = petWidget.foto; foto.style.display = 'block'; pata.style.display = 'none'; }
     else { foto.removeAttribute('src'); foto.style.display = 'none'; pata.style.display = 'block'; }
   }
 }
@@ -3632,9 +4150,10 @@ function dispensarSugestaoWidget() {
 /* Miniatura quadrada da foto para o widget (256px, JPEG).
    Cache pela própria foto para não reprocessar a cada atualização. */
 let widgetFotoCache = { origem: '', base64: '' };
-function miniaturaFotoWidget() {
-  if (!pet.foto) { widgetFotoCache = { origem: '', base64: '' }; return Promise.resolve(''); }
-  if (widgetFotoCache.origem === pet.foto) return Promise.resolve(widgetFotoCache.base64);
+function miniaturaFotoWidget(fotoOrigem) {
+  const foto = fotoOrigem || '';
+  if (!foto) { widgetFotoCache = { origem: '', base64: '' }; return Promise.resolve(''); }
+  if (widgetFotoCache.origem === foto) return Promise.resolve(widgetFotoCache.base64);
   return new Promise(resolve => {
     const img = new Image();
     img.onload = () => {
@@ -3646,12 +4165,12 @@ function miniaturaFotoWidget() {
           (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado,
           0, 0, 256, 256);
         const base64 = canvas.toDataURL('image/jpeg', 0.78).split(',')[1] || '';
-        widgetFotoCache = { origem: pet.foto, base64 };
+        widgetFotoCache = { origem: foto, base64 };
         resolve(base64);
       } catch(e) { resolve(''); }
     };
     img.onerror = () => resolve('');
-    img.src = pet.foto;
+    img.src = foto;
   });
 }
 
@@ -3670,7 +4189,7 @@ async function atualizarWidgetAgora() {
       titulo: est.titulo,
       detalhe: est.detalhe,
       proximaEpoch: est.proximaEpoch,
-      fotoBase64: await miniaturaFotoWidget()
+      fotoBase64: await miniaturaFotoWidget((pets.find(p => p.id === est.petId) || {}).foto || '')
     });
   } catch(e) { /* widget é acessório: nunca quebra o app */ }
 }
@@ -3711,12 +4230,10 @@ async function adicionarWidget() {
    INIT
    ────────────────────────────────────────── */
 function atualizarAlertaVacinas() {
-  const todas = CATALOGO.filter(v => v.especie.includes(pet.especie) && v.essencial);
-  const urgente = (pet.nome || pet.dataNascimento) && todas.some(v => {
-    const r = calcStatus(v, vacApp);
-    return r.status === 'late' || r.status === 'warn';
-  });
+  const urgente = pets.some(p => (p.nome || p.dataNascimento) &&
+    ['atrasada','sem-registro','vencendo'].includes(estadoSaudePet(p).estado));
   document.getElementById('nav-dot-vac').style.display = urgente ? 'block' : 'none';
+  renderGradePets();
   agendarAtualizacaoWidget();
   agendarReagendamentoNotificacoes();
 }
@@ -3727,10 +4244,9 @@ async function init() {
     await openDB();
     await loadPet();
     vacApp = await dbGetAll('vac_app');
-    if (pet.nome && !pet.rgNumero) {
-      gerarNumeroRG();
-      await dbPut('pet', { ...pet });
-    }
+    let gerouNumero = false;
+    pets.forEach(p => { if (p.nome && !p.rgNumero) { p.rgNumero = gerarNumeroRGUnico(); gerouNumero = true; } });
+    if (gerouNumero) for (const p of pets) await dbPut('pet', { ...p, notas: p.notas.map(n => ({ ...n })) });
     atualizarAlertaVacinas();
     renderSugestaoWidget();
     renderCardNotificacoes();
