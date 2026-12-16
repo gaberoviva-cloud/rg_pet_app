@@ -40,7 +40,6 @@ app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
   Backup passa ao formato v3; backups v1 e v2 continuam importando.
 - A v1.5.0 trouxe multi-pet completo, várias notas por pet, corte de foto de
   perfil, PNG direto na galeria, PDF e backup direto em Downloads, PDF em
-  formato de currículo do animal e o APK publicado também como asset
-  `rg-do-pet.apk` da release fixa `apk-latest`. Lembretes de vacina todos os
+  formato de currículo do animal. Lembretes de vacina todos os
   dias às 12:30 e às 19:30 quando houver vacina vencendo em até 45 dias,
   atrasada ou sem registro, considerando todos os pets.
