@@ -1,6 +1,6 @@
 {
   "name": "rg-do-pet",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "private": true,
   "description": "RG do Pet - carteirinha digital e calendario vacinal (Capacitor)",
   "scripts": {
