@@ -90,7 +90,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 html, body {
-  height: 100%; overflow: hidden;
+  height: 100%; width: 100%; max-width: 100%; overflow: hidden; overflow-x: hidden;
   font-family: var(--font-ui);
   background: var(--bg);
   color: var(--text);
@@ -176,13 +176,14 @@ html, body {
   top: var(--bar-h);
   left: 0; right: 0;
   bottom: var(--nav-h);
-  overflow-y: auto;
+  overflow-y: auto; overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
 
 .screen {
   display: none;
+  width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden;
   padding: 20px 16px 28px;
   min-height: 100%;
   animation: scr-in 0.2s ease;
@@ -350,7 +351,9 @@ html, body {
 
 .fld textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
 
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.fld, .card, .exp-btn .e-txt { min-width: 0; }
+img, svg { max-width: 100%; }
 
 /* Buttons */
 .btn {
@@ -358,7 +361,7 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 20px;
+  padding: 13px 12px; min-width: 0; overflow-wrap: anywhere;
   border-radius: var(--radius-sm);
   font-family: var(--font-ui);
   font-size: 14px;
@@ -385,7 +388,22 @@ html, body {
 
 .btn-ghost:active { background: var(--bg-4); }
 
-.btn-row { display: flex; gap: 10px; margin-top: 14px; }
+.btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+.rg-actions { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.rg-actions .btn { min-height: 50px; }
+.opcoes-sheet { display: grid; gap: 10px; }
+.opcoes-sheet .btn { justify-content: flex-start; text-align: left; min-height: 54px; }
+.opcoes-sheet small { display:block; font-size:11px; font-weight:600; opacity:.78; margin-top:2px; }
+.notif-card .notif-topo { display:flex; gap:12px; align-items:flex-start; }
+.notif-card .notif-texto { flex:1; min-width:0; }
+.notif-status { font-size:12px; font-weight:700; color:var(--text-2); margin-top:8px; line-height:1.5; overflow-wrap:anywhere; }
+.switch { position:relative; width:52px; height:32px; flex-shrink:0; }
+.switch input { opacity:0; width:100%; height:100%; position:absolute; margin:0; cursor:pointer; }
+.switch span { position:absolute; inset:0; border-radius:99px; background:var(--bg-4); border:1px solid var(--border-2); transition:all var(--transition); pointer-events:none; }
+.switch span::after { content:''; position:absolute; width:24px; height:24px; left:3px; top:3px; border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.22); transition:all var(--transition); }
+.switch input:checked + span { background:var(--accent-dim); }
+.switch input:checked + span::after { transform:translateX(20px); }
+.switch input:disabled + span { opacity:.45; }
 
 /* Chips */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -644,7 +662,7 @@ html, body {
     linear-gradient(145deg, #2a1450 0%, #12304a 55%, #0b3b3a 100%);
   background-size: 44px 44px, 44px 44px, 100% 100%;
   border-radius: 24px;
-  padding: 15px 18px 26px;
+  padding: 12px 15px 17px;
   overflow: hidden;
   color: white;
   border: 2px solid rgba(251,191,36,0.35);
@@ -672,21 +690,11 @@ html, body {
   font-size: 9px; font-weight: 800; letter-spacing: 1.3px;
   padding: 3px 7px; text-transform: uppercase; pointer-events: none;
 }
-.rg-photo-frame { position: relative; flex-shrink: 0; padding-top: 8px; }
-.rg-photo-frame::before, .rg-photo-frame::after {
-  content: ''; position: absolute; top: 6px; z-index: 2; pointer-events: none;
-  width: 18px; height: 34px; background: #b45309;
-  border: 2px solid rgba(255,255,255,0.35);
-}
-.rg-photo-frame::before { left: -5px; border-radius: 60% 40% 55% 45%; transform: rotate(18deg); }
-.rg-photo-frame::after  { right: -5px; border-radius: 40% 60% 45% 55%; transform: rotate(-18deg); }
-.rg-flip-wrap.gato .rg-photo-frame::before, .rg-flip-wrap.gato .rg-photo-frame::after {
-  width: 0; height: 0; top: -2px; background: transparent; border-radius: 0;
-  border-left: 10px solid transparent; border-right: 10px solid transparent;
-  border-bottom: 18px solid #7c5cbf;
-}
-.rg-flip-wrap.gato .rg-photo-frame::before { left: 4px; transform: rotate(-14deg); }
-.rg-flip-wrap.gato .rg-photo-frame::after  { right: 4px; transform: rotate(14deg); }
+.rg-photo-frame { position: relative; flex-shrink: 0; width: 104px; height: 104px; display:flex; align-items:center; justify-content:center; }
+.rg-ears { position:absolute; inset:-4px -8px auto -8px; width:120px; height:104px; z-index:0; pointer-events:none; overflow:visible; }
+.rg-ears-cat { display:none; }
+.rg-flip-wrap.gato .rg-ears-dog { display:none; }
+.rg-flip-wrap.gato .rg-ears-cat { display:block; }
 .rg-topbar {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 8px;
@@ -700,9 +708,9 @@ html, body {
   color: #c4b5fd; background: rgba(167,139,250,0.14);
   padding: 3px 9px; border-radius: 20px; border: 1px solid rgba(167,139,250,0.3);
 }
-.rg-main { display: flex; gap: 15px; align-items: center; flex: 1; min-height: 0; }
+.rg-main { display: flex; gap: 13px; align-items: center; flex: 1; min-height: 0; min-width:0; }
 .rg-photo {
-  width: 96px; height: 96px; border-radius: 50%;
+  position:relative; z-index:1; width: 88px; height: 88px; border-radius: 50%;
   background: rgba(255,255,255,0.10);
   border: 3px solid #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,0.25);
   overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -711,7 +719,7 @@ html, body {
 .rg-photo svg { width: 38px; height: 38px; opacity: 0.4; }
 .rg-info { flex: 1; min-width: 0; }
 .rg-pet-name {
-  font-family: var(--font-head); font-size: 28px; font-weight: 800;
+  font-family: var(--font-head); font-size: 27px; font-weight: 800;
   letter-spacing: -0.5px; color: white; line-height: 1.05; margin-bottom: 3px;
   overflow-wrap: anywhere;
 }
@@ -723,36 +731,36 @@ html, body {
 }
 .rg-field .l { font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.45); }
 .rg-field .v { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.95); margin-top: 1px; overflow-wrap: anywhere; }
-.rg-back-cols {
-  display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 12px;
-  flex: 1; min-height: 0;
-}
+.rg-back-main { display:flex; flex-direction:column; gap:7px; flex:1; min-height:0; min-width:0; }
 .rg-vac-title {
-  font-size: 10px; font-weight: 700; letter-spacing: 1px;
-  text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;
+  font-size: 9px; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; color: rgba(255,255,255,0.52); margin-bottom: 4px;
 }
-.rg-vac-list { display: flex; flex-direction: column; gap: 6px; }
+.rg-vac-list { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; }
 .rg-vac-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  background: rgba(255,255,255,0.06); border-radius: var(--radius-xs); padding: 7px 10px;
+  display: flex; align-items: center; gap: 6px; min-width:0;
+  background: rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 6px 8px;
 }
-.rg-vac-row .n { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.92); }
-.rg-vac-row .d { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.6); margin-top: 1px; }
-.rg-detail-list { display:flex; flex-direction:column; gap:5px; }
-.rg-detail-row { display:flex; justify-content:space-between; gap:10px; background:rgba(255,255,255,.05); border-radius:var(--radius-xs); padding:4px 9px; font-size:11px; }
-.rg-detail-row .l { color:rgba(255,255,255,.5); font-weight:700; text-transform:uppercase; letter-spacing:.5px; font-size:9px; padding-top:1px; }
-.rg-detail-row .v { color:rgba(255,255,255,.95); font-weight:700; text-align:right; overflow-wrap:anywhere; }
+.rg-vac-row .icone { font-size:15px; flex-shrink:0; }
+.rg-vac-row .textos { min-width:0; }
+.rg-vac-row .n { font-size: 11.5px; line-height:1.15; font-weight: 800; color: rgba(255,255,255,0.96); overflow-wrap:anywhere; }
+.rg-vac-row .d { font-size: 9.5px; line-height:1.25; font-weight: 650; color: rgba(255,255,255,0.68); margin-top: 2px; overflow-wrap:anywhere; }
+.rg-detail-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+.rg-detail-row { min-width:0; background:rgba(255,255,255,.06); border-radius:9px; padding:5px 7px; }
+.rg-detail-row .l { display:block; color:rgba(255,255,255,.48); font-weight:800; text-transform:uppercase; letter-spacing:.5px; font-size:8px; }
+.rg-detail-row .v { display:block; color:rgba(255,255,255,.96); font-weight:750; font-size:11px; line-height:1.2; overflow-wrap:anywhere; }
 .rg-emergencia {
-  margin-top: 9px; border-radius: var(--radius-xs); padding: 7px 10px;
-  background: rgba(248,113,113,0.16); border: 1px solid rgba(248,113,113,0.45);
-  font-size: 12px; font-weight: 700; color: #fecaca;
+  margin-top: auto; border-radius: 10px; padding: 6px 9px;
+  background: rgba(248,113,113,0.17); border: 1px solid rgba(248,113,113,0.48);
+  font-size: 11.5px; line-height:1.3; font-weight: 750; color: #fecaca; overflow-wrap:anywhere;
 }
-.rg-tutor-linha { margin-top: 9px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.rg-tutor-linha { margin-top:auto; font-size:11.5px; line-height:1.3; font-weight:650; color:rgba(255,255,255,.86); overflow-wrap:anywhere; }
 .rg-footer {
-  margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width:0;
 }
-.rg-footer-issue { font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.45); letter-spacing: 0.4px; }
-.rg-footer-logo { font-family: var(--font-head); font-size: 11px; font-weight: 700; color: rgba(196,181,253,0.75); }
+.rg-footer-issue { font-size: 8.5px; font-weight: 600; color: rgba(255,255,255,0.48); letter-spacing: 0.3px; overflow-wrap:anywhere; }
+.rg-footer-logo { font-family: var(--font-head); font-size: 10.5px; font-weight: 700; color: rgba(196,181,253,0.78); white-space:nowrap; }
 .rg-flip-hint { text-align:center; font-size:11px; font-weight:600; color:var(--text-3); margin-top:8px; }
 
 /* Sugestão de widget de vacinas */
@@ -763,7 +771,8 @@ html, body {
   font-size: 14px; cursor: pointer;
 }
 .widget-preview {
-  border-radius: 18px; padding: 13px 15px; margin: 10px 0 12px; color: white;
+  position:relative; overflow:hidden; min-height:92px;
+  border-radius: 18px; padding: 13px 86px 13px 15px; margin: 10px 0 12px; color: white;
   background: linear-gradient(145deg, #14532d, #166534);
   box-shadow: 0 8px 22px rgba(0,0,0,0.18);
 }
@@ -773,6 +782,8 @@ html, body {
 .widget-preview .wp-nome { font-size: 12px; font-weight: 700; opacity: 0.85; }
 .widget-preview .wp-titulo { font-size: 18px; font-weight: 800; line-height: 1.15; margin-top: 1px; }
 .widget-preview .wp-detalhe { font-size: 12px; font-weight: 600; opacity: 0.9; margin-top: 2px; }
+.widget-preview-foto { position:absolute; top:12px; right:12px; width:62px; height:62px; border-radius:50%; object-fit:cover; display:none; border:3px solid rgba(255,255,255,.78); box-shadow:0 5px 16px rgba(0,0,0,.25); }
+.widget-preview-pata { position:absolute; top:10px; right:14px; font-size:42px; line-height:1; filter:drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
 .widget-instrucao { display:none; font-size:12px; font-weight:600; color:var(--text-2); margin-top:10px; line-height:1.55; }
 
 /* ═══════════════════════════════════════════════════════
@@ -1012,7 +1023,7 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (max-width:420px) { .partida-row { grid-template-columns:1fr; } }
 @media print {
   #top-bar, #nav, #install-bar, #toast, #onboarding, .btn-row, .pg-title, .pg-sub,
-  .rg-flip-hint, .widget-sugestao, #btn-virar-rg,
+  .rg-flip-hint, .widget-sugestao, .notif-card, .rg-actions, #modal-backup, #modal-pdf,
   #screen-pet, #screen-vacinas, #screen-notas, #screen-explorar { display: none !important; }
   html, body { overflow: visible; background: #fff; }
   #main { position: static; overflow: visible; }
@@ -1086,7 +1097,20 @@ button { -webkit-tap-highlight-color: transparent; }
             <span class="rg-type">Carteirinha Digital</span>
           </div>
           <div class="rg-main">
-            <div class="rg-photo-frame"><div class="rg-photo" id="rg-photo-wrap">
+            <div class="rg-photo-frame">
+              <svg class="rg-ears rg-ears-dog" viewBox="0 0 120 104" aria-hidden="true">
+                <path d="M28 18 C10 22 5 48 13 72 C17 85 31 88 37 76 C42 66 39 34 34 22 C32 18 31 17 28 18 Z" fill="#9a4a12"/>
+                <path d="M25 30 C16 36 14 55 19 69 C22 76 29 75 31 66 C33 56 31 38 28 31 Z" fill="#e8a06a"/>
+                <path d="M92 18 C110 22 115 48 107 72 C103 85 89 88 83 76 C78 66 81 34 86 22 C88 18 89 17 92 18 Z" fill="#9a4a12"/>
+                <path d="M95 30 C104 36 106 55 101 69 C98 76 91 75 89 66 C87 56 89 38 92 31 Z" fill="#e8a06a"/>
+              </svg>
+              <svg class="rg-ears rg-ears-cat" viewBox="0 0 120 104" aria-hidden="true">
+                <path d="M24 42 C18 18 24 5 34 8 C45 11 51 25 49 39 C41 31 31 31 24 42 Z" fill="#6d4fc2"/>
+                <path d="M29 34 C27 22 30 15 35 17 C41 19 44 27 43 34 C38 29 33 29 29 34 Z" fill="#f9a8c9"/>
+                <path d="M96 42 C102 18 96 5 86 8 C75 11 69 25 71 39 C79 31 89 31 96 42 Z" fill="#6d4fc2"/>
+                <path d="M91 34 C93 22 90 15 85 17 C79 19 76 27 77 34 C82 29 87 29 91 34 Z" fill="#f9a8c9"/>
+              </svg>
+              <div class="rg-photo" id="rg-photo-wrap">
               <img id="rg-photo-img" alt="Foto do pet">
               <svg id="rg-photo-svg" viewBox="0 0 64 64" fill="none">
                 <ellipse cx="32" cy="42" rx="12" ry="10" fill="white"/>
@@ -1117,18 +1141,18 @@ button { -webkit-tap-highlight-color: transparent; }
             <span class="rg-brand">🐾 RG Pet</span>
             <span class="rg-type">Verso · Saúde</span>
           </div>
-          <div class="rg-back-cols">
+          <div class="rg-back-main">
             <div>
-              <div class="rg-vac-title">Vacinas Essenciais</div>
+              <div class="rg-vac-title">Vacinas essenciais</div>
               <div class="rg-vac-list" id="rg-vac-list"></div>
             </div>
             <div>
               <div class="rg-vac-title">Detalhes</div>
               <div class="rg-detail-list" id="rg-detalhes-lista"></div>
             </div>
+            <div class="rg-emergencia" id="rg-emergencia" style="display:none"></div>
+            <div class="rg-tutor-linha" id="rg-tutor-linha" style="display:none"></div>
           </div>
-          <div class="rg-emergencia" id="rg-emergencia" style="display:none"></div>
-          <div class="rg-tutor-linha" id="rg-tutor-linha" style="display:none"></div>
           <div class="rg-footer">
             <span class="rg-footer-issue" id="rg-emissao">—</span>
             <span class="rg-footer-logo">🐾 RG Pet</span>
@@ -1138,11 +1162,11 @@ button { -webkit-tap-highlight-color: transparent; }
     </div>
     <p class="rg-flip-hint" id="rg-flip-hint">Frente · toque no cartão para ver o verso</p>
 
-    <div class="btn-row">
+    <div class="btn-row rg-actions">
       <button type="button" class="btn btn-ghost" id="btn-virar-rg" onclick="virarRG()">🔄 Virar</button>
       <button type="button" class="btn btn-ghost" id="btn-imprimir-rg" onclick="imprimirRG()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-        Imprimir
+        PDF / Imprimir
       </button>
       <button type="button" class="btn btn-primary" id="btn-salvar-rg" onclick="salvarRG()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -1151,7 +1175,7 @@ button { -webkit-tap-highlight-color: transparent; }
       <button type="button" class="btn btn-ghost" id="btn-compartilhar-rg" onclick="compartilharRG()">Compartilhar</button>
     </div>
     <p style="text-align:center;font-size:11px;font-weight:500;color:var(--text-3);margin-top:10px">
-      💡 Salvar, compartilhar e imprimir geram a frente e o verso
+      💡 Salvar e compartilhar geram frente e verso · PDF traz o relatório completo
     </p>
 
     <div class="card widget-sugestao" id="widget-sugestao">
@@ -1161,6 +1185,8 @@ button { -webkit-tap-highlight-color: transparent; }
         Veja sem abrir o app se as vacinas estão em dia ou se alguma vence nos próximos 45 dias.
       </p>
       <div class="widget-preview" id="widget-preview">
+        <img class="widget-preview-foto" id="widget-preview-foto" alt="Foto do pet no widget">
+        <div class="widget-preview-pata" id="widget-preview-pata" aria-hidden="true">🐾</div>
         <div class="wp-nome" id="widget-preview-nome">🐾 Meu pet</div>
         <div class="wp-titulo" id="widget-preview-titulo">Tudo em dia</div>
         <div class="wp-detalhe" id="widget-preview-detalhe">Vacinas essenciais em dia</div>
@@ -1178,6 +1204,25 @@ button { -webkit-tap-highlight-color: transparent; }
     <div class="pg-sub">Calendário vacinal completo</div>
 
     <div id="alert-area" aria-live="polite"></div>
+
+    <div class="card notif-card" id="notif-card">
+      <div class="notif-topo">
+        <div class="notif-texto">
+          <div class="card-title">🔔 Lembretes de vacina</div>
+          <p style="font-size:13px;font-weight:500;color:var(--text-2);margin-top:6px;line-height:1.55">
+            Se alguma vacina essencial estiver vencendo em até 45 dias, atrasada ou sem registro,
+            o app lembra <strong>todos os dias às 12:30 e às 19:30</strong> — horários em que você
+            provavelmente está com o celular na mão.
+          </p>
+          <p class="notif-status" id="notif-status">Verificando permissão de notificação…</p>
+          <button type="button" class="btn btn-ghost" id="btn-notif-exato" style="display:none;margin-top:10px" onclick="abrirAjusteAlarmeExato()">Permitir alarmes exatos</button>
+        </div>
+        <label class="switch" aria-label="Ativar lembretes de vacina">
+          <input type="checkbox" id="notif-toggle" onchange="alternarNotificacoes(this.checked)">
+          <span></span>
+        </label>
+      </div>
+    </div>
 
     <div class="section-tabs">
       <button type="button" class="sec-tab active" aria-pressed="true" onclick="switchVacTab('essencial', this)">Essenciais</button>
@@ -1357,14 +1402,14 @@ button { -webkit-tap-highlight-color: transparent; }
 
     <div class="card">
       <div class="card-header"><span class="card-title">Dados e backup</span></div>
-      <p class="backup-note">Os dados ficam salvos neste aparelho. Exporte um backup em JSON para trocar de celular ou recuperar o cadastro e as vacinas.</p>
+      <p class="backup-note">Os dados ficam salvos neste aparelho. Faça backup em JSON para trocar de celular ou recuperar o cadastro e as vacinas. Toque em Backup e escolha salvar no aparelho ou enviar para outro lugar.</p>
       <div class="btn-row" style="margin-top:0">
-        <button type="button" class="btn btn-ghost" onclick="exportarBackup()">Exportar backup</button>
+        <button type="button" class="btn btn-primary" onclick="abrirOpcoesBackup()">💾 Backup</button>
         <button type="button" class="btn btn-ghost" onclick="document.getElementById('input-backup').click()">Importar backup</button>
       </div>
       <input type="file" id="input-backup" accept="application/json,.json" hidden onchange="importarBackup(event)" aria-label="Selecionar arquivo de backup">
     </div>
-    <p class="version-note">RG do Pet · versão 1.3.0</p>
+    <p class="version-note">RG do Pet · versão 1.4.0</p>
   </section>
 
   <!-- ════════════════════════════════
@@ -1608,6 +1653,35 @@ button { -webkit-tap-highlight-color: transparent; }
       <button type="button" class="btn btn-ghost" id="btn-ob-voltar" onclick="obVoltar()">Voltar</button>
       <button type="button" class="btn btn-ghost" id="btn-ob-pular" onclick="obPular()">Pular</button>
       <button type="button" class="btn btn-primary" id="btn-ob-continuar" onclick="obContinuar()">Criar o RG do meu pet</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: OPÇÕES DE BACKUP ═══ -->
+<div class="modal-bg" id="modal-backup" role="dialog" aria-modal="true" aria-labelledby="modal-backup-title" onclick="fecharSheet(event,'modal-backup')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-backup-title">Backup do RG do Pet</h2>
+    <p class="backup-note">O arquivo JSON guarda cadastro, foto, vacinas e notas. Para salvar em Documentos, o Android pode pedir permissão de arquivos.</p>
+    <div class="opcoes-sheet">
+      <button type="button" class="btn btn-primary" onclick="salvarBackupAparelho()"><span>💾 Salvar no aparelho<small>Grava o JSON na pasta Documentos</small></span></button>
+      <button type="button" class="btn btn-ghost" onclick="enviarBackup()"><span>📤 Enviar / compartilhar<small>WhatsApp, e-mail, Drive ou outro app</small></span></button>
+      <button type="button" class="btn btn-ghost" onclick="fecharSheet(null,'modal-backup');document.getElementById('input-backup').click()"><span>📥 Importar backup<small>Restaurar um arquivo JSON salvo antes</small></span></button>
+      <button type="button" class="btn btn-ghost" onclick="fecharSheet(null,'modal-backup')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: PDF / IMPRIMIR ═══ -->
+<div class="modal-bg" id="modal-pdf" role="dialog" aria-modal="true" aria-labelledby="modal-pdf-title" onclick="fecharSheet(event,'modal-pdf')">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="modal-pdf-title">PDF completo do pet</h2>
+    <p class="backup-note">Relatório A4 com frente e verso do RG, dados do pet e do tutor, tabela de vacinas e notas. Para salvar em Documentos, o Android pode pedir permissão de arquivos.</p>
+    <div class="opcoes-sheet">
+      <button type="button" class="btn btn-primary" onclick="salvarPDFAparelho()"><span>💾 Salvar PDF no aparelho<small>Grava na pasta Documentos</small></span></button>
+      <button type="button" class="btn btn-ghost" onclick="enviarPDF()"><span>🖨️ Enviar / imprimir PDF<small>Abre a folha do Android com imprimir e compartilhar</small></span></button>
+      <button type="button" class="btn btn-ghost" onclick="fecharSheet(null,'modal-pdf')">Cancelar</button>
     </div>
   </div>
 </div>
@@ -1908,6 +1982,7 @@ function persistPet(pillId) {
       if (pillId) flashSaved(pillId);
       updateHeaderChip();
       agendarAtualizacaoWidget();
+      agendarReagendamentoNotificacoes();
     } catch(err) {
       toast('Não foi possível salvar neste aparelho.');
     }
@@ -2177,7 +2252,9 @@ function closeModal(e) {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && document.getElementById('modal-dose').classList.contains('open')) fecharModalDose();
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('modal-dose').classList.contains('open')) fecharModalDose();
+  ['modal-backup', 'modal-pdf'].forEach(id => fecharSheet(null, id));
 });
 
 async function confirmarDose() {
@@ -2278,18 +2355,26 @@ async function renderRG() {
   // Verso: vacinas essenciais com status
   const ess = CATALOGO.filter(v => v.essencial && v.especie.includes(pet.especie));
   const emap = { ok:'✅', warn:'⚠️', late:'❌', soon:'⏳' };
+  const nomeCurto = { v10:'V8/V10', antirrab_c:'Antirrábica', v3felina:'V3 Felina', antirrab_g:'Antirrábica' };
   const vacLista = document.getElementById('rg-vac-list');
   vacLista.innerHTML = '';
   ess.forEach(v => {
     const r = calcStatus(v, vacApp);
+    const doses = vacApp.filter(a => a.vacinaId === v.id && parseLocalDate(a.data)).length;
+    const dias = diasAte(r.proxima);
+    let detalhe;
+    if (r.status === 'ok') detalhe = 'Em dia · reforço ' + fmtDate(r.proxima);
+    else if (doses === 0 && (r.status === 'late' || r.status === 'warn')) detalhe = 'Sem registro · confirmar';
+    else if (dias !== null && dias < 0) detalhe = 'Atrasada há ' + Math.abs(dias) + 'd · ' + fmtDate(r.proxima);
+    else if (dias !== null) detalhe = (dias === 0 ? 'Vence hoje' : 'Vence em ' + dias + 'd') + ' · ' + fmtDate(r.proxima);
+    else detalhe = r.msg;
     const row = document.createElement('div'); row.className = 'rg-vac-row';
-    const textos = document.createElement('div');
-    const nome = document.createElement('div'); nome.className = 'n'; nome.textContent = v.nome;
-    const det = document.createElement('div'); det.className = 'd';
-    det.textContent = r.proxima ? r.msg + ' · próxima ' + fmtDate(r.proxima) : r.msg;
+    const icone = document.createElement('span'); icone.className = 'icone'; icone.textContent = emap[r.status] || '';
+    const textos = document.createElement('div'); textos.className = 'textos';
+    const nome = document.createElement('div'); nome.className = 'n'; nome.textContent = nomeCurto[v.id] || v.nome;
+    const det = document.createElement('div'); det.className = 'd'; det.textContent = detalhe;
     textos.append(nome, det);
-    const icone = document.createElement('span'); icone.textContent = emap[r.status] || '';
-    row.append(textos, icone);
+    row.append(icone, textos);
     vacLista.appendChild(row);
   });
 
@@ -2338,7 +2423,7 @@ async function capturarFacesRG() {
       const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: null });
       const blob = await new Promise((resolve, reject) =>
         canvas.toBlob(b => b ? resolve(b) : reject(new Error('PNG vazio')), 'image/png'));
-      imagens.push({ face, blob, nome: nomeArquivoRG(face) });
+      imagens.push({ face, blob, nome: nomeArquivoRG(face), dataUrl: canvas.toDataURL('image/jpeg', 0.92) });
     }
   } finally {
     wrap.classList.remove('capturando');
@@ -2383,31 +2468,72 @@ async function blobParaBase64(blob) {
   return btoa(bin);
 }
 
-/* Grava um PNG pelo plugin Filesystem e devolve a URI do arquivo.
+/* Permissão de arquivos: explica antes e pede ao sistema.
+   Retorna true se pode gravar em Documentos. */
+async function garantirPermissaoArquivos() {
+  if (!ehNativo()) return true;
+  const Filesystem = pluginCapacitor('Filesystem');
+  if (!Filesystem || !Filesystem.checkPermissions) return true;
+  try {
+    let status = await Filesystem.checkPermissions();
+    if (status && status.publicStorage === 'granted') return true;
+    const quer = confirm('Para salvar na pasta Documentos, o RG do Pet precisa da permissão de arquivos do Android. Toque em OK e permita na tela do sistema. Se preferir, cancele e use Enviar/compartilhar.');
+    if (!quer) return false;
+    status = await Filesystem.requestPermissions();
+    return !!(status && status.publicStorage === 'granted');
+  } catch(e) {
+    return false;
+  }
+}
+
+/* Grava um arquivo pelo plugin Filesystem e devolve a URI.
    diretorio: 'CACHE' (compartilhar) ou 'DOCUMENTS' (salvar). */
-async function gravarPNGNativo(blob, diretorio, nome) {
+async function gravarArquivoNativo(blob, diretorio, nome) {
   const Filesystem = pluginCapacitor('Filesystem');
   if (!Filesystem) throw new Error('plugin de arquivos indisponível');
   const res = await Filesystem.writeFile({
-    path: nome || nomeArquivoRG('frente'),
+    path: nome,
     data: await blobParaBase64(blob),
     directory: diretorio,
     recursive: true
   });
   return res.uri;
 }
+async function gravarPNGNativo(blob, diretorio, nome) {
+  return gravarArquivoNativo(blob, diretorio, nome || nomeArquivoRG('frente'));
+}
 
-async function compartilharArquivosNativo(imagens, titulo) {
+/* arquivos: [{blob, nome}] — grava em cache e abre a folha nativa. */
+async function compartilharArquivosNativo(arquivos, titulo, texto) {
   const Share = pluginCapacitor('Share');
   if (!Share) throw new Error('plugin de compartilhamento indisponível');
   const uris = [];
-  for (const img of imagens) uris.push(await gravarPNGNativo(img.blob, 'CACHE', img.nome));
+  for (const arq of arquivos) uris.push(await gravarArquivoNativo(arq.blob, 'CACHE', arq.nome));
   await Share.share({
     title: titulo || 'RG do Pet',
-    text: 'Carteirinha digital de ' + (pet.nome || 'meu pet') + ' (frente e verso)',
+    text: texto || ('Carteirinha digital de ' + (pet.nome || 'meu pet') + ' (frente e verso)'),
     files: uris,
-    dialogTitle: 'Compartilhar RG do Pet'
+    dialogTitle: titulo || 'Compartilhar RG do Pet'
   });
+}
+
+/* Salva arquivos em Documentos com permissão; se negar/falhar,
+   oferece a folha de compartilhamento. Retorna 'documentos'|'folha'. */
+async function salvarArquivosComPermissao(arquivos, tituloFolha, textoFolha) {
+  if (await garantirPermissaoArquivos()) {
+    try {
+      for (const arq of arquivos) await gravarArquivoNativo(arq.blob, 'DOCUMENTS', arq.nome);
+      return 'documentos';
+    } catch(e) { /* cai para a folha abaixo */ }
+  }
+  await compartilharArquivosNativo(arquivos, tituloFolha, textoFolha);
+  return 'folha';
+}
+
+function abrirSheet(id) { document.getElementById(id).classList.add('open'); }
+function fecharSheet(evento, id) {
+  if (evento && evento.target !== evento.currentTarget) return;
+  document.getElementById(id).classList.remove('open');
 }
 
 async function salvarRG() {
@@ -2416,13 +2542,10 @@ async function salvarRG() {
   try {
     const imagens = await capturarFacesRG();
     if (ehNativo()) {
-      try {
-        for (const img of imagens) await gravarPNGNativo(img.blob, 'DOCUMENTS', img.nome);
-        toast('RG salvo em Documentos (frente e verso)! 🐾');
-      } catch(errDoc) {
-        await compartilharArquivosNativo(imagens);
-        toast('Escolha onde salvar o RG na folha que abriu.');
-      }
+      const onde = await salvarArquivosComPermissao(imagens, 'Salvar RG do Pet');
+      toast(onde === 'documentos'
+        ? 'RG salvo em Documentos (frente e verso)! 🐾'
+        : 'Escolha onde salvar o RG na folha que abriu.');
     } else {
       for (const img of imagens) {
         baixarBlob(img.blob, img.nome);
@@ -2462,20 +2585,220 @@ async function compartilharRG() {
   } finally { btn.disabled = false; }
 }
 
-/* No APK a WebView ignora window.print: gera frente e verso e abre a
-   folha nativa do Android, onde aparecem Imprimir / Salvar. Na web,
-   o CSS de impressão empilha as duas faces. */
-async function imprimirRG() {
-  if (!ehNativo()) { await renderRG(); window.print(); return; }
+/* ──────────────────────────────────────────
+   PDF COMPLETO (A4, offline, jsPDF vendorizado)
+   ────────────────────────────────────────── */
+let jsPdfPromise = null;
+function carregarJsPdf() {
+  if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+  if (!jsPdfPromise) {
+    jsPdfPromise = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = './vendor/jspdf.umd.min.js';
+      sc.onload = () => (window.jspdf && window.jspdf.jsPDF)
+        ? resolve(window.jspdf.jsPDF) : reject(new Error('jsPDF indisponível'));
+      sc.onerror = () => { jsPdfPromise = null; reject(new Error('jsPDF indisponível')); };
+      document.head.appendChild(sc);
+    });
+  }
+  return jsPdfPromise;
+}
+
+function ultimaDose(vacinaId) {
+  const doses = vacApp.filter(a => a.vacinaId === vacinaId && parseLocalDate(a.data))
+    .sort((a, b) => parseLocalDate(a.data) - parseLocalDate(b.data));
+  return doses.length ? doses[doses.length - 1] : null;
+}
+
+function nomeArquivoPDF() {
+  const nome = (pet.nome || 'pet').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'') || 'pet';
+  return 'RG_' + nome + '_completo.pdf';
+}
+
+/* Monta o documento; separado para poder testar com dados sintéticos. */
+function montarDocumentoPDF(jsPDF, imagens) {
+  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  const L = 15, R = 195, W = R - L;
+  let y = 15;
+  const roxo = [101, 71, 184], escuro = [26, 26, 46], cinza = [90, 90, 116];
+
+  const novaPaginaSePreciso = (altura) => {
+    if (y + altura > 278) { doc.addPage(); y = 16; return true; }
+    return false;
+  };
+  const tituloSecao = (texto) => {
+    novaPaginaSePreciso(12);
+    doc.setFillColor(238, 238, 245); doc.roundedRect(L, y, W, 8, 2, 2, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...roxo);
+    doc.text(texto, L + 4, y + 5.5);
+    y += 11;
+  };
+  const linhasDados = (pares) => {
+    const itens = pares.filter(([, v]) => v !== '' && v !== null && v !== undefined);
+    const colW = W / 2;
+    for (let i = 0; i < itens.length; i += 2) {
+      const grupo = itens.slice(i, i + 2);
+      const alturas = grupo.map(([, valor]) => doc.splitTextToSize(String(valor), colW - 8).length);
+      const altura = Math.max(9, Math.max(...alturas) * 4.2 + 4.6);
+      novaPaginaSePreciso(altura);
+      grupo.forEach(([rotulo, valor], j) => {
+        const x = L + j * colW;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...cinza);
+        doc.text(rotulo.toUpperCase(), x + 2, y);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...escuro);
+        doc.text(doc.splitTextToSize(String(valor), colW - 8), x + 2, y + 4.6);
+      });
+      y += altura;
+    }
+    y += 2;
+  };
+
+  // Cabeçalho
+  doc.setFillColor(...roxo); doc.roundedRect(L, y, W, 17, 3, 3, 'F');
+  doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(17);
+  doc.text('RG do Pet', L + 6, y + 8);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
+  doc.text('Documento digital e relatório de saúde de ' + (pet.nome || 'meu pet'), L + 6, y + 13.5);
+  doc.setFontSize(9);
+  doc.text('Nº ' + (pet.rgNumero || '—'), R - 6, y + 8, { align: 'right' });
+  doc.text(new Date().toLocaleDateString('pt-BR'), R - 6, y + 15.5, { align: 'right' });
+  y += 21;
+
+  // Frente e verso
+  const imgW = 70, imgH = imgW * 3 / 4; const imgX = L + (W - (imgW * 2 + 6)) / 2;
+  (imagens || []).slice(0, 2).forEach((img, i) => {
+    if (img && img.dataUrl) {
+      try { doc.addImage(img.dataUrl, 'JPEG', imgX + i * (imgW + 6), y, imgW, imgH); } catch(e) {}
+    }
+  });
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...cinza);
+  doc.text('Frente do RG', imgX + imgW / 2, y + imgH + 4.5, { align: 'center' });
+  doc.text('Verso do RG', imgX + imgW + 6 + imgW / 2, y + imgH + 4.5, { align: 'center' });
+  y += imgH + 8;
+
+  tituloSecao('Dados do pet');
+  linhasDados([
+    ['Nome', pet.nome || '—'],
+    ['Espécie', pet.especie === 'gato' ? 'Gato' : 'Cão'],
+    ['Raça', pet.raca],
+    ['Sexo', pet.sexo === 'macho' ? 'Macho' : pet.sexo === 'femea' ? 'Fêmea' : ''],
+    ['Nascimento', fmtDate(pet.dataNascimento) + (pet.dataNascimento && pet.nascimentoEstimado ? ' (estimado)' : '')],
+    ['Idade', calcAge(pet.dataNascimento)],
+    ['Tamanho', TAM[pet.tamanho] || ''],
+    ['Peso', pet.pesoKg ? pet.pesoKg + ' kg' : ''],
+    ['Cor', pet.cor],
+    ['Castrado', pet.castrado === 'sim' ? 'Sim' : pet.castrado === 'nao' ? 'Não' : ''],
+    ['Microchip', pet.microchip],
+    ['Número do RG', pet.rgNumero]
+  ]);
+
+  tituloSecao('Tutor e contato de emergência');
+  linhasDados([
+    ['Tutor', pet.tutorNome],
+    ['Telefone / WhatsApp', pet.tutorTelefone],
+    ['Cidade', pet.tutorCidade]
+  ]);
+
+  tituloSecao('Vacinas');
+  const colunas = [L + 2, L + 62, L + 92, L + 124, L + 154];
+  const cabecalhoTabela = () => {
+    doc.setFillColor(...roxo); doc.rect(L, y - 4.5, W, 7, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+    ['Vacina', 'Tipo', 'Situação', 'Última dose', 'Próxima'].forEach((t, i) => doc.text(t, colunas[i], y));
+    y += 5;
+  };
+  cabecalhoTabela();
+  const rotuloStatus = { ok: 'Em dia', warn: 'A vencer', late: 'Atrasada', soon: 'Aguardar' };
+  CATALOGO.filter(v => v.especie.includes(pet.especie)).forEach((vac, idx) => {
+    const r = calcStatus(vac, vacApp);
+    const ultima = ultimaDose(vac.id);
+    const nomeLinhas = doc.splitTextToSize(vac.nome, 56);
+    const altura = Math.max(5.8, nomeLinhas.length * 3.7 + 1.4);
+    if (novaPaginaSePreciso(altura + 4)) cabecalhoTabela();
+    if (idx % 2 === 0) { doc.setFillColor(246, 246, 250); doc.rect(L, y - 4.2, W, altura, 'F'); }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(...escuro);
+    doc.text(nomeLinhas, colunas[0], y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(vac.essencial ? 'Essencial' : 'Opcional', colunas[1], y);
+    doc.text(rotuloStatus[r.status] || r.status, colunas[2], y);
+    doc.text(ultima ? fmtDate(ultima.data) : 'Sem registro', colunas[3], y);
+    doc.text(r.proxima ? fmtDate(r.proxima) : '—', colunas[4], y);
+    y += altura;
+  });
+  y += 4;
+  doc.setFontSize(8.5); doc.setTextColor(...cinza);
+  const aviso = doc.splitTextToSize('Datas calculadas pelo app a partir dos registros informados. Confirme sempre o esquema vacinal com o médico-veterinário.', W);
+  novaPaginaSePreciso(aviso.length * 4 + 4);
+  doc.text(aviso, L, y); y += aviso.length * 4 + 4;
+
+  if (String(pet.anotacoes || '').trim()) {
+    tituloSecao('Notas');
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); doc.setTextColor(...escuro);
+    doc.splitTextToSize(String(pet.anotacoes).trim(), W - 4).forEach(linha => {
+      novaPaginaSePreciso(6); doc.text(linha, L + 2, y); y += 5.2;
+    });
+    y += 4;
+  }
+
+  const total = doc.getNumberOfPages();
+  for (let i = 1; i <= total; i++) {
+    doc.setPage(i);
+    doc.setDrawColor(220, 220, 232); doc.line(L, 286, R, 286);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...cinza);
+    doc.text('RG do Pet · Nº ' + (pet.rgNumero || '—') + ' · Emitido em ' + new Date().toLocaleDateString('pt-BR'), L, 291);
+    doc.text('Página ' + i + ' de ' + total, R, 291, { align: 'right' });
+  }
+  return doc;
+}
+
+async function gerarPDFBlob() {
+  const [jsPDF, imagens] = await Promise.all([carregarJsPdf(), capturarFacesRG()]);
+  const doc = montarDocumentoPDF(jsPDF, imagens);
+  return { blob: doc.output('blob'), nome: nomeArquivoPDF() };
+}
+
+function imprimirRG() { abrirSheet('modal-pdf'); }
+
+async function salvarPDFAparelho() {
+  fecharSheet(null, 'modal-pdf');
   const btn = document.getElementById('btn-imprimir-rg');
   btn.disabled = true;
   try {
-    const imagens = await capturarFacesRG();
-    toast('Escolha Imprimir ou Salvar na folha do Android.');
-    await compartilharArquivosNativo(imagens, 'Imprimir RG do Pet');
+    const pdf = await gerarPDFBlob();
+    if (ehNativo()) {
+      const onde = await salvarArquivosComPermissao([pdf], 'Salvar PDF do RG do Pet',
+        'Relatório completo de ' + (pet.nome || 'meu pet'));
+      toast(onde === 'documentos' ? 'PDF salvo em Documentos! 📄' : 'Escolha onde salvar o PDF na folha que abriu.');
+    } else {
+      baixarBlob(pdf.blob, pdf.nome);
+      toast('PDF baixado! 📄');
+    }
   } catch(err) {
-    if (err && !/cancel/i.test(String(err.message || '')))
-      toast('Não foi possível preparar a impressão' + motivoErro(err) + '.');
+    if (!/cancel/i.test(String(err && err.message || '')))
+      toast('Não foi possível gerar o PDF' + motivoErro(err) + '.');
+  } finally { btn.disabled = false; }
+}
+
+async function enviarPDF() {
+  fecharSheet(null, 'modal-pdf');
+  const btn = document.getElementById('btn-imprimir-rg');
+  btn.disabled = true;
+  try {
+    const pdf = await gerarPDFBlob();
+    if (ehNativo()) {
+      toast('Escolha Imprimir, Salvar ou enviar na folha do Android.');
+      await compartilharArquivosNativo([pdf], 'PDF do RG do Pet',
+        'Relatório completo de ' + (pet.nome || 'meu pet'));
+    } else if (navigator.canShare && navigator.canShare({ files: [new File([pdf.blob], pdf.nome, { type: 'application/pdf' })] })) {
+      await navigator.share({ files: [new File([pdf.blob], pdf.nome, { type: 'application/pdf' })],
+        title: 'PDF do RG do Pet', text: 'Relatório completo de ' + (pet.nome || 'meu pet') });
+    } else {
+      baixarBlob(pdf.blob, pdf.nome);
+      toast('PDF baixado! 📄');
+    }
+  } catch(err) {
+    if (err && err.name !== 'AbortError' && !/cancel/i.test(String(err.message || '')))
+      toast('Não foi possível enviar o PDF' + motivoErro(err) + '.');
   } finally { btn.disabled = false; }
 }
 
@@ -2550,17 +2873,59 @@ function validarBackup(dados) {
   return { pet: petLimpo, vacinas };
 }
 
-async function exportarBackup() {
+function abrirOpcoesBackup() { abrirSheet('modal-backup'); }
+
+async function montarArquivoBackup() {
+  await persistPet(null);
+  vacApp = await dbGetAll('vac_app');
+  return {
+    blob: new Blob([JSON.stringify(montarBackup(pet, vacApp), null, 2)], { type: 'application/json' }),
+    nome: 'rg-pet-backup-' + hojeISO() + '.json'
+  };
+}
+
+async function salvarBackupAparelho() {
+  fecharSheet(null, 'modal-backup');
   try {
-    await persistPet(null);
-    vacApp = await dbGetAll('vac_app');
-    const blob = new Blob([JSON.stringify(montarBackup(pet, vacApp), null, 2)], { type:'application/json' });
-    baixarBlob(blob, 'rg-pet-backup-' + hojeISO() + '.json');
-    toast('Backup exportado! 💾');
+    const arquivo = await montarArquivoBackup();
+    if (ehNativo()) {
+      const onde = await salvarArquivosComPermissao([arquivo], 'Salvar backup do RG do Pet',
+        'Backup do RG do Pet de ' + (pet.nome || 'meu pet'));
+      toast(onde === 'documentos'
+        ? 'Backup salvo em Documentos! 💾'
+        : 'Escolha onde salvar o backup na folha que abriu.');
+    } else {
+      baixarBlob(arquivo.blob, arquivo.nome);
+      toast('Backup baixado! 💾');
+    }
   } catch(err) {
-    toast('Não foi possível exportar o backup.');
+    if (!/cancel/i.test(String(err && err.message || '')))
+      toast('Não foi possível salvar o backup' + motivoErro(err) + '.');
   }
 }
+
+async function enviarBackup() {
+  fecharSheet(null, 'modal-backup');
+  try {
+    const arquivo = await montarArquivoBackup();
+    if (ehNativo()) {
+      await compartilharArquivosNativo([arquivo], 'Backup do RG do Pet',
+        'Backup do RG do Pet de ' + (pet.nome || 'meu pet') + ' — guarde este arquivo para restaurar depois.');
+      toast('Backup pronto para enviar. 💾');
+    } else if (navigator.canShare && navigator.canShare({ files: [new File([arquivo.blob], arquivo.nome, { type: 'application/json' })] })) {
+      await navigator.share({ files: [new File([arquivo.blob], arquivo.nome, { type: 'application/json' })],
+        title: 'Backup do RG do Pet', text: 'Backup do RG do Pet de ' + (pet.nome || 'meu pet') });
+    } else {
+      baixarBlob(arquivo.blob, arquivo.nome);
+      toast('Compartilhamento indisponível aqui — backup baixado. 💾');
+    }
+  } catch(err) {
+    if (err && err.name !== 'AbortError' && !/cancel/i.test(String(err.message || '')))
+      toast('Não foi possível enviar o backup' + motivoErro(err) + '.');
+  }
+}
+
+async function exportarBackup() { abrirOpcoesBackup(); }
 
 async function importarBackup(e) {
   const f = e.target.files[0];
@@ -2986,6 +3351,176 @@ async function obCompartilhar() {
 }
 
 /* ──────────────────────────────────────────
+   NOTIFICAÇÕES DE VACINA (12:30 e 19:30)
+   Só quando há essencial vencendo em até 45 dias,
+   atrasada ou sem registro. IDs fixos, sem duplicar.
+   ────────────────────────────────────────── */
+const NOTIF_HORARIOS = [{ hora: 12, minuto: 30 }, { hora: 19, minuto: 30 }];
+const NOTIF_IDS = [451230, 451930];
+const NOTIF_CHAVE = 'rgpet_notificacoes_ativadas';
+
+function notificacoesAtivadas() {
+  try { return localStorage.getItem(NOTIF_CHAVE) === '1'; } catch(e) { return false; }
+}
+function definirNotificacoesAtivadas(valor) {
+  try { localStorage.setItem(NOTIF_CHAVE, valor ? '1' : '0'); } catch(e) {}
+}
+
+/* Próxima ocorrência de cada horário a partir de `agora`. */
+function proximosHorariosNotificacao(agora) {
+  const base = agora ? new Date(agora) : new Date();
+  return NOTIF_HORARIOS.map(({ hora, minuto }) => {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate(), hora, minuto, 0, 0);
+    if (d <= base) d.setDate(d.getDate() + 1);
+    return d;
+  });
+}
+
+function precisaLembreteVacina(est) {
+  return !!est && ['vencendo', 'atrasada', 'sem-registro'].includes(est.estado);
+}
+
+function textoNotificacaoVacina(est) {
+  const nome = est.petNome || 'Seu pet';
+  if (est.estado === 'atrasada')
+    return { titulo: '🚨 Vacina atrasada de ' + nome, corpo: est.detalhe + '. Agende com o veterinário.' };
+  if (est.estado === 'sem-registro')
+    return { titulo: '🐾 Vacina sem registro de ' + nome, corpo: est.detalhe + '.' };
+  return { titulo: '💉 Vacina de ' + nome + ' chegando', corpo: est.detalhe + '. Não deixe passar.' };
+}
+
+async function cancelarNotificacoesVacina() {
+  const plugin = pluginCapacitor('LocalNotifications');
+  if (!plugin || !ehNativo()) return;
+  try { await plugin.cancel({ notifications: NOTIF_IDS.map(id => ({ id })) }); } catch(e) {}
+}
+
+async function reagendarNotificacoes() {
+  if (!ehNativo()) { renderCardNotificacoes(); return; }
+  const plugin = pluginCapacitor('LocalNotifications');
+  if (!plugin) { renderCardNotificacoes(); return; }
+  try {
+    if (db) vacApp = await dbGetAll('vac_app');
+    const est = calcularEstadoWidget();
+    if (!notificacoesAtivadas() || !precisaLembreteVacina(est)) {
+      await cancelarNotificacoesVacina();
+      renderCardNotificacoes();
+      return;
+    }
+    const perm = await plugin.checkPermissions();
+    if (!perm || perm.display !== 'granted') { renderCardNotificacoes(); return; }
+    const texto = textoNotificacaoVacina(est);
+    await cancelarNotificacoesVacina();
+    await plugin.schedule({
+      notifications: NOTIF_HORARIOS.map((h, i) => ({
+        id: NOTIF_IDS[i],
+        title: texto.titulo,
+        body: texto.corpo,
+        schedule: { on: { hour: h.hora, minute: h.minuto }, allowWhileIdle: true },
+        extra: { origem: 'vacinas', estado: est.estado }
+      }))
+    });
+  } catch(e) { /* lembrete é acessório: nunca quebra o app */ }
+  renderCardNotificacoes();
+}
+
+let notifTimer = null;
+function agendarReagendamentoNotificacoes() {
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(reagendarNotificacoes, 700);
+}
+
+async function alternarNotificacoes(ligar) {
+  const toggle = document.getElementById('notif-toggle');
+  if (!ehNativo()) {
+    toggle.checked = false;
+    toast('Os lembretes funcionam no aplicativo Android instalado.');
+    renderCardNotificacoes();
+    return;
+  }
+  const plugin = pluginCapacitor('LocalNotifications');
+  if (!plugin) { toggle.checked = false; toast('Notificações indisponíveis neste aparelho.'); return; }
+  if (!ligar) {
+    definirNotificacoesAtivadas(false);
+    await cancelarNotificacoesVacina();
+    toast('Lembretes de vacina desligados.');
+    renderCardNotificacoes();
+    return;
+  }
+  try {
+    toast('O Android vai pedir permissão para enviar notificações.');
+    const perm = await plugin.requestPermissions();
+    if (!perm || perm.display !== 'granted') {
+      definirNotificacoesAtivadas(false);
+      toggle.checked = false;
+      toast('Permissão negada. Para ativar depois, permita notificações do RG do Pet nas configurações do Android.');
+      renderCardNotificacoes();
+      return;
+    }
+    definirNotificacoesAtivadas(true);
+    if (db) vacApp = await dbGetAll('vac_app');
+    const est = calcularEstadoWidget();
+    await reagendarNotificacoes();
+    toast(precisaLembreteVacina(est)
+      ? 'Lembretes ativados: todo dia às 12:30 e às 19:30. 🔔'
+      : 'Lembretes ativados. Quando uma vacina entrar nos 45 dias, avisamos às 12:30 e às 19:30. 🔔');
+  } catch(e) {
+    definirNotificacoesAtivadas(false);
+    toggle.checked = false;
+    toast('Não foi possível ativar as notificações' + motivoErro(e) + '.');
+    renderCardNotificacoes();
+  }
+}
+
+async function abrirAjusteAlarmeExato() {
+  const plugin = pluginCapacitor('LocalNotifications');
+  if (!plugin || !plugin.changeExactNotificationSetting) return;
+  try { await plugin.changeExactNotificationSetting(); } catch(e) {}
+  setTimeout(renderCardNotificacoes, 800);
+}
+
+async function renderCardNotificacoes() {
+  const toggle = document.getElementById('notif-toggle');
+  const status = document.getElementById('notif-status');
+  const btnExato = document.getElementById('btn-notif-exato');
+  if (!toggle || !status) return;
+  const ativadas = notificacoesAtivadas();
+  toggle.checked = ativadas;
+  if (btnExato) btnExato.style.display = 'none';
+  if (!ehNativo()) {
+    toggle.disabled = true;
+    status.textContent = 'Disponível no aplicativo Android: lembretes diários às 12:30 e às 19:30.';
+    return;
+  }
+  toggle.disabled = false;
+  const plugin = pluginCapacitor('LocalNotifications');
+  if (!plugin) { status.textContent = 'Notificações indisponíveis neste aparelho.'; return; }
+  try {
+    const perm = await plugin.checkPermissions();
+    const concedida = perm && perm.display === 'granted';
+    const est = calcularEstadoWidget();
+    if (ativadas && concedida) {
+      status.textContent = precisaLembreteVacina(est)
+        ? 'Ativados ✅ Lembrando todo dia às 12:30 e às 19:30 enquanto houver vacina para cuidar.'
+        : 'Ativados ✅ Tudo em dia agora; avisamos às 12:30 e às 19:30 quando uma vacina entrar nos 45 dias.';
+    } else if (ativadas && !concedida) {
+      status.textContent = 'Ativados no app, mas o Android está bloqueando. Permita notificações do RG do Pet nas configurações do aparelho.';
+    } else {
+      status.textContent = 'Desligados. Ligue para o app pedir a permissão e lembrar às 12:30 e às 19:30.';
+    }
+    if (ativadas && concedida && plugin.checkExactNotificationSetting) {
+      const exato = await plugin.checkExactNotificationSetting();
+      if (exato && exato.exact_alarm !== 'granted' && btnExato) {
+        btnExato.style.display = 'block';
+        status.textContent += ' Sem alarmes exatos, o Android pode atrasar alguns minutos.';
+      }
+    }
+  } catch(e) {
+    status.textContent = 'Lembretes diários às 12:30 e às 19:30 quando houver vacina vencendo, atrasada ou sem registro.';
+  }
+}
+
+/* ──────────────────────────────────────────
    WIDGET DE VACINAS (tela inicial, 45 dias)
    calcStatus é a fonte da verdade; aqui só
    resumimos as essenciais para o widget.
@@ -3080,12 +3615,44 @@ function renderSugestaoWidget() {
     '🐾 ' + (est.petNome || 'Meu pet') + ' · vacinas';
   document.getElementById('widget-preview-titulo').textContent = est.titulo;
   document.getElementById('widget-preview-detalhe').textContent = est.detalhe;
+  const foto = document.getElementById('widget-preview-foto');
+  const pata = document.getElementById('widget-preview-pata');
+  if (foto && pata) {
+    if (pet.foto) { foto.src = pet.foto; foto.style.display = 'block'; pata.style.display = 'none'; }
+    else { foto.removeAttribute('src'); foto.style.display = 'none'; pata.style.display = 'block'; }
+  }
 }
 
 function dispensarSugestaoWidget() {
   try { localStorage.setItem('rgpet_widget_sugestao_dispensada', '1'); } catch(e) {}
   document.getElementById('widget-sugestao').style.display = 'none';
   toast('Sugestão dispensada. O widget continua em Meus Pets.');
+}
+
+/* Miniatura quadrada da foto para o widget (256px, JPEG).
+   Cache pela própria foto para não reprocessar a cada atualização. */
+let widgetFotoCache = { origem: '', base64: '' };
+function miniaturaFotoWidget() {
+  if (!pet.foto) { widgetFotoCache = { origem: '', base64: '' }; return Promise.resolve(''); }
+  if (widgetFotoCache.origem === pet.foto) return Promise.resolve(widgetFotoCache.base64);
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const lado = Math.min(img.naturalWidth, img.naturalHeight);
+        const canvas = document.createElement('canvas');
+        canvas.width = 256; canvas.height = 256;
+        canvas.getContext('2d').drawImage(img,
+          (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado,
+          0, 0, 256, 256);
+        const base64 = canvas.toDataURL('image/jpeg', 0.78).split(',')[1] || '';
+        widgetFotoCache = { origem: pet.foto, base64 };
+        resolve(base64);
+      } catch(e) { resolve(''); }
+    };
+    img.onerror = () => resolve('');
+    img.src = pet.foto;
+  });
 }
 
 let widgetTimer = null;
@@ -3102,7 +3669,8 @@ async function atualizarWidgetAgora() {
       vacinaNome: est.vacinaNome,
       titulo: est.titulo,
       detalhe: est.detalhe,
-      proximaEpoch: est.proximaEpoch
+      proximaEpoch: est.proximaEpoch,
+      fotoBase64: await miniaturaFotoWidget()
     });
   } catch(e) { /* widget é acessório: nunca quebra o app */ }
 }
@@ -3150,6 +3718,7 @@ function atualizarAlertaVacinas() {
   });
   document.getElementById('nav-dot-vac').style.display = urgente ? 'block' : 'none';
   agendarAtualizacaoWidget();
+  agendarReagendamentoNotificacoes();
 }
 
 async function init() {
@@ -3164,6 +3733,7 @@ async function init() {
     }
     atualizarAlertaVacinas();
     renderSugestaoWidget();
+    renderCardNotificacoes();
     goScreen('rg');
     if (deveMostrarOnboarding(pet)) abrirOnboarding(pet.onboardingEtapa || 0);
   } catch(err) {

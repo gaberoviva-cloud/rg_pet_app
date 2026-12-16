@@ -50,4 +50,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lembretes de vacina nos horários certos (12:30 e 19:30).
+         POST_NOTIFICATIONS e RECEIVE_BOOT_COMPLETED vêm do plugin
+         @capacitor/local-notifications. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 </manifest>

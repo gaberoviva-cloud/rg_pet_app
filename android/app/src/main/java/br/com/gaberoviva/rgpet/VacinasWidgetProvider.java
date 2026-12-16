@@ -7,7 +7,17 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
 import android.widget.RemoteViews;
+
+import java.io.File;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -29,6 +39,8 @@ public class VacinasWidgetProvider extends AppWidgetProvider {
     public static final String KEY_TITULO = "titulo";
     public static final String KEY_DETALHE = "detalhe";
     public static final String KEY_PROXIMA_EPOCH = "proximaEpoch";
+    public static final String KEY_FOTO_ARQUIVO = "fotoArquivo";
+    public static final String FOTO_NOME = "widget_pet.jpg";
 
     private static final long DIA_MS = 86400000L;
     private static final int JANELA_DIAS = 45;
@@ -116,6 +128,16 @@ public class VacinasWidgetProvider extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_titulo, titulo);
         views.setTextViewText(R.id.widget_detalhe, detalhe);
 
+        Bitmap foto = carregarFotoCircular(context, prefs.getString(KEY_FOTO_ARQUIVO, ""));
+        if (foto != null) {
+            views.setImageViewBitmap(R.id.widget_foto, foto);
+            views.setViewVisibility(R.id.widget_foto, View.VISIBLE);
+            views.setViewVisibility(R.id.widget_pata, View.GONE);
+        } else {
+            views.setViewVisibility(R.id.widget_foto, View.GONE);
+            views.setViewVisibility(R.id.widget_pata, View.VISIBLE);
+        }
+
         Intent abrirApp = new Intent(context, MainActivity.class);
         abrirApp.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pending = PendingIntent.getActivity(
@@ -124,5 +146,34 @@ public class VacinasWidgetProvider extends AppWidgetProvider {
         views.setOnClickPendingIntent(R.id.widget_root, pending);
 
         manager.updateAppWidget(appWidgetId, views);
+    }
+
+    /* Foto redonda no canto superior direito; bitmap pequeno (192px)
+       para não estourar o limite de memória do RemoteViews. */
+    private static Bitmap carregarFotoCircular(Context context, String nomeArquivo) {
+        try {
+            if (nomeArquivo == null || nomeArquivo.isEmpty()) return null;
+            File arquivo = new File(context.getFilesDir(), nomeArquivo);
+            if (!arquivo.exists()) return null;
+            Bitmap original = BitmapFactory.decodeFile(arquivo.getAbsolutePath());
+            if (original == null) return null;
+            int lado = Math.min(original.getWidth(), original.getHeight());
+            Bitmap quadrada = Bitmap.createBitmap(original,
+                    (original.getWidth() - lado) / 2, (original.getHeight() - lado) / 2, lado, lado);
+            Bitmap reduzida = Bitmap.createScaledBitmap(quadrada, 192, 192, true);
+            Bitmap circular = Bitmap.createBitmap(192, 192, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(circular);
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            paint.setShader(new BitmapShader(reduzida, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+            canvas.drawCircle(96f, 96f, 94f, paint);
+            Paint borda = new Paint(Paint.ANTI_ALIAS_FLAG);
+            borda.setStyle(Paint.Style.STROKE);
+            borda.setStrokeWidth(5f);
+            borda.setColor(0xE6FFFFFF);
+            canvas.drawCircle(96f, 96f, 92f, borda);
+            return circular;
+        } catch (Exception e) {
+            return null;
+        }
     }
 }

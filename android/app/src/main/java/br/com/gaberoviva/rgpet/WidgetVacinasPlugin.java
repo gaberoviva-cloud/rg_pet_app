@@ -5,6 +5,10 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.util.Base64;
+
+import java.io.File;
+import java.io.FileOutputStream;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -32,6 +36,24 @@ public class WidgetVacinasPlugin extends Plugin {
         editor.putString(VacinasWidgetProvider.KEY_TITULO, dados.optString("titulo", "RG do Pet"));
         editor.putString(VacinasWidgetProvider.KEY_DETALHE, dados.optString("detalhe", ""));
         editor.putLong(VacinasWidgetProvider.KEY_PROXIMA_EPOCH, dados.optLong("proximaEpoch", 0L));
+        // Foto miniatura em arquivo interno (não incha SharedPreferences).
+        // Vazia = pet sem foto: apaga o arquivo para o widget voltar à patinha.
+        String fotoBase64 = dados.optString("fotoBase64", "");
+        File fotoArquivo = new File(context.getFilesDir(), VacinasWidgetProvider.FOTO_NOME);
+        try {
+            if (fotoBase64 != null && !fotoBase64.isEmpty()) {
+                byte[] bytes = Base64.decode(fotoBase64, Base64.DEFAULT);
+                FileOutputStream saida = new FileOutputStream(fotoArquivo);
+                saida.write(bytes);
+                saida.close();
+                editor.putString(VacinasWidgetProvider.KEY_FOTO_ARQUIVO, VacinasWidgetProvider.FOTO_NOME);
+            } else {
+                if (fotoArquivo.exists()) fotoArquivo.delete();
+                editor.putString(VacinasWidgetProvider.KEY_FOTO_ARQUIVO, "");
+            }
+        } catch (Exception e) {
+            editor.putString(VacinasWidgetProvider.KEY_FOTO_ARQUIVO, "");
+        }
         editor.apply();
         VacinasWidgetProvider.atualizarTodos(context);
         call.resolve();

@@ -1,6 +1,6 @@
 # RG do Pet — app Android (Capacitor)
 
-Mesmo app web (pasta `www/`, v1.3.0 (etapa 1: onboarding + RG como primeira aba)) dentro de uma casca nativa
+Mesmo app web (pasta `www/`, v1.4.0) dentro de uma casca nativa
 Android via Capacitor. O APK é compilado na nuvem pelo GitHub Actions —
 não precisa de PC.
 
@@ -31,3 +31,7 @@ app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
   trocar de versão, exporte o backup JSON dentro do próprio app.
 - O service worker do PWA não roda dentro do APK (guard no `index.html`),
   para nunca prender o app numa versão velha.
+- A v1.4.0 traz RG 4:3 frente/verso sem sobreposição, widget com foto do pet,
+  backup com opção de salvar ou enviar, PDF A4 completo e lembretes de vacina
+  todos os dias às 12:30 e às 19:30 quando houver vacina vencendo em até
+  45 dias, atrasada ou sem registro (com permissão de notificação do Android).
