@@ -1,0 +1,33 @@
+# RG do Pet — app Android (Capacitor)
+
+Mesmo app web (pasta `www/`, v1.2.1 (etapa 1: onboarding + RG como primeira aba)) dentro de uma casca nativa
+Android via Capacitor. O APK é compilado na nuvem pelo GitHub Actions —
+não precisa de PC.
+
+## Como gerar o APK pelo celular
+
+1. Crie um repositório novo no GitHub (ex.: `rg_pet_app`) e suba **todo o
+   conteúdo desta pasta** (incluindo a pasta oculta `.github`).
+2. Ao subir na branch `main`, o workflow **Build APK** roda sozinho
+   (aba **Actions** do repositório). Também dá pra rodar na mão em
+   Actions → Build APK → Run workflow.
+3. Quando terminar (ícone verde), abra a execução e baixe o artefato
+   **rg-do-pet-apk** — dentro vem o `app-debug.apk`.
+4. Instale o APK no celular (o Android vai pedir permissão para instalar
+   de fontes desconhecidas na primeira vez).
+
+## Atualizar o app depois
+
+Edite os arquivos em `www/` (o `index.html` é o app), suba a alteração e
+o Actions gera um APK novo. Para o Android aceitar como atualização (e não
+app separado), mantenha o mesmo `appId` em `capacitor.config.json`.
+
+## Observações
+
+- Este APK é de **debug**: instala e funciona normalmente, mas não serve
+  para publicar na Play Store. Para a loja, o passo seguinte é gerar um
+  AAB assinado com uma chave própria (guardar a chave como senha).
+- Os dados do pet ficam no aparelho (IndexedDB da WebView). Antes de
+  trocar de versão, exporte o backup JSON dentro do próprio app.
+- O service worker do PWA não roda dentro do APK (guard no `index.html`),
+  para nunca prender o app numa versão velha.
