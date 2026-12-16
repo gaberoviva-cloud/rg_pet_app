@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RG do Pet</string>
+    <string name="title_activity_main">RG do Pet</string>
+    <string name="package_name">br.com.gaberoviva.rgpet</string>
+    <string name="custom_url_scheme">br.com.gaberoviva.rgpet</string>
+</resources>
