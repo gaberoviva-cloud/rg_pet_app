@@ -1,6 +1,6 @@
 # RG do Pet — app Android (Capacitor)
 
-Mesmo app web (pasta `www/`, v1.2.1 (etapa 1: onboarding + RG como primeira aba)) dentro de uma casca nativa
+Mesmo app web (pasta `www/`, v1.3.0 (etapa 1: onboarding + RG como primeira aba)) dentro de uma casca nativa
 Android via Capacitor. O APK é compilado na nuvem pelo GitHub Actions —
 não precisa de PC.
 
